@@ -1,13 +1,77 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
-  <title>TriovateAi</title>
+  <title>TriovateAI Technologies | Autonomous Enterprise AI Systems</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#2563EB',
+              deepblue: '#1D4ED8',
+              navy: '#050814',
+              surface: '#0B1226',
+              surfaceHighlight: '#111C3D',
+              cyan: '#06B6D4',
+              neonCyan: '#22D3EE',
+              accent: '#38BDF8',
+              emerald: '#10B981',
+              violet: '#8B5CF6',
+              amber: '#F59E0B',
+              rose: '#F43F5E',
+              border: '#1E293B'
+            }
+          },
+          animation: {
+            'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+            'radar-spin': 'radarSpin 6s linear infinite',
+            'float': 'float 5s ease-in-out infinite',
+            'scan-line': 'scanLine 3s linear infinite',
+            'laser-flow': 'laserFlow 2.5s linear infinite'
+          },
+          keyframes: {
+            glowPulse: {
+              '0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+              '50%': { opacity: '0.65', transform: 'scale(1.05)' }
+            },
+            radarSpin: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' }
+            },
+            scanLine: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(200%)' }
+            },
+            laserFlow: {
+              '0%': { strokeDashoffset: '100' },
+              '100%': { strokeDashoffset: '0' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="bg-[#050814] text-slate-100 antialiased overflow-x-hidden selection:bg-[#06B6D4] selection:text-[#050814]">
   <app-root></app-root>
 </body>
 </html>
