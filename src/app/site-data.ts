@@ -29,7 +29,7 @@ export interface RouteMeta {
 
 export interface ServiceDetail {
   route: AppRoute;
-  slug: string;
+  slug: 'ai-automation' | 'senior-engineering-pods' | 'custom-ai-erp';
   name: string;
   shortName: string;
   h1: string;
@@ -37,7 +37,7 @@ export interface ServiceDetail {
   intro: string;
   whoItHelps: string;
   typicalTimeline: string;
-  indicativePricing: string;
+  engagementNote: string;
   image: string;
   imageAlt: string;
   problems: string[];
@@ -52,7 +52,7 @@ export interface ServiceDetail {
 
 export interface IndustryDetail {
   route: AppRoute;
-  slug: string;
+  slug: 'education' | 'construction' | 'healthcare' | 'corporate-offices';
   name: string;
   h1: string;
   summary: string;
@@ -85,6 +85,7 @@ export interface InsightGuide {
   title: string;
   category: 'AI Automation' | 'Operations' | 'Engineering Pods' | 'AI-ERP';
   readingTime: string;
+  publishedDate: string;
   summary: string;
   sections: { heading: string; body: string }[];
 }
@@ -104,9 +105,9 @@ export const SITE_CONFIG = {
   address: 'Plot #901, Flat #302, DSR Tranquil, Ayyappa Society Main Road, Madhapur, Hyderabad 500081, Telangana, India',
   legalLastUpdated: 'January 2027',
   ogImage: '/images/og-triovateai.jpg',
-  videoPoster: '/images/video-poster-intro.jpg',
   videoSrc: '/media/triovateai-intro-2min.mp4',
-  videoCaptions: '/media/triovateai-intro-captions.vtt'
+  videoPoster: '/media/triovateai-intro-poster.jpg',
+  videoCaptions: '/media/triovateai-intro-captions-en.vtt'
 };
 
 export const ROUTE_META: Record<AppRoute, RouteMeta> = {
@@ -166,7 +167,7 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   },
   '/about': {
     title: 'About TriovateAI | Enterprise Discipline, Startup Agility',
-    description: 'TriovateAI is a Hyderabad-based AI and engineering partner led by principal architects, helping organisations automate without replacing core systems.',
+    description: 'TriovateAI is a Hyderabad-based AI and engineering partner led by senior principal architects, helping organisations automate without replacing core systems.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'About' }]
   },
   '/security': {
@@ -226,7 +227,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     intro: 'We connect AI assistants directly to the Enterprise Resource Planning (ERP), Customer Relationship Management (CRM), databases, documents, email and WhatsApp your team already relies on.',
     whoItHelps: 'Operations heads, finance teams, support leads and institution administrators losing hours each week to copy-pasting and repeat enquiries.',
     typicalTimeline: 'Typical pilot in 3–5 weeks, subject to scope, system access and approval rules.',
-    indicativePricing: 'Indicative pilot starting point from ~$3,500 (₹3L). Final scope and pricing confirmed after discovery.',
+    engagementNote: 'Pilot scoped and agreed after a short discovery call.',
     image: '/images/dashboard-ai-automation.webp',
     imageAlt: 'Illustrative AI automation dashboard with enquiry queue, document citations and approval tasks',
     problems: [
@@ -268,7 +269,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { q: 'Do we need to replace our ERP or CRM?', a: 'No. Our first approach is to connect AI workflows to the software you already use.' },
       { q: 'How do you prevent incorrect answers?', a: 'Document assistants are grounded in your approved files with source citations, and sensitive actions require human approval.' }
     ],
-    ctaLabel: 'Book a Workflow Review'
+    ctaLabel: 'Book a Discovery Call'
   },
   {
     route: '/services/senior-engineering-pods',
@@ -279,8 +280,8 @@ export const SERVICES_DATA: ServiceDetail[] = [
     summary: 'Add senior engineers with principal architect oversight, clear delivery cadence and direct accountability. Built for product, platform and automation roadmaps that cannot wait.',
     intro: 'A TriovateAI pod pairs experienced software and AI engineers with direct principal architect oversight, transparent sprint governance and business-first communication.',
     whoItHelps: 'CTOs, product leaders and enterprise IT managers who need senior build capacity without long hiring cycles or junior-heavy agency layers.',
-    typicalTimeline: 'Discovery, pod design and target onboarding plan within 5 business days for agreed roles, subject to access and availability.',
-    indicativePricing: 'Indicative engagement from ~$3,800/month per dedicated senior engineer. Final scope and pricing confirmed after discovery.',
+    typicalTimeline: 'Discovery, pod design and onboarding plan agreed based on role availability and system access.',
+    engagementNote: 'Engagement model agreed after a short discovery call.',
     image: '/images/dashboard-senior-pod-delivery.webp',
     imageAlt: 'Illustrative senior engineering pod delivery dashboard with roadmap, reviews and release status',
     problems: [
@@ -322,7 +323,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { q: 'Can a pod work alongside our internal IT team?', a: 'Yes. Pods integrate into your existing tools, code review standards and sprint rituals.' },
       { q: 'Who owns the code written by the pod?', a: 'Custom deliverables are built for 100% client IP ownership, subject to the signed agreement and standard open-source components.' }
     ],
-    ctaLabel: 'Discuss a Senior Pod'
+    ctaLabel: 'Book a Discovery Call'
   },
   {
     route: '/services/custom-ai-erp',
@@ -334,7 +335,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     intro: 'When disconnected spreadsheets and legacy tools can no longer keep up, we build modular AI-assisted ERP platforms tailored to education, construction, healthcare and corporate offices.',
     whoItHelps: 'School/college directors, hospital administrators, construction principals and multi-branch business owners seeking one unified system.',
     typicalTimeline: 'Phased rollout beginning with discovery and priority module launch; timeline confirmed after workflow review.',
-    indicativePricing: 'Indicative institutional rollout starting ~₹1.5L–₹3L depending on modules and campus/branch scope. Final pricing confirmed after discovery.',
+    engagementNote: 'Phased rollout and commercial scope agreed after discovery.',
     image: '/images/dashboard-custom-ai-erp.webp',
     imageAlt: 'Illustrative custom AI-ERP dashboard with ledgers, scheduling, approvals and reports',
     problems: [
@@ -376,7 +377,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { q: 'Can we roll out module by module instead of all at once?', a: 'Yes. Phased rollouts reduce disruption and let your staff see value within weeks.' },
       { q: 'Will our staff need technical training?', a: 'No. Interfaces are designed in plain business language with guided staff onboarding.' }
     ],
-    ctaLabel: 'Plan an AI-ERP Discovery'
+    ctaLabel: 'Book a Discovery Call'
   }
 ];
 
@@ -413,11 +414,11 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       'Official prospectus grounding so assistants never invent fee or policy terms',
       'Mandatory counselor review for exceptions, scholarships, or sensitive cases'
     ],
-    pilotStartingPoint: 'Start with a 3–5 week Admissions & Fee Enquiry Assistant pilot on WhatsApp and web before expanding into full campus ERP modules.',
+    pilotStartingPoint: 'Begin with a focused 3–5 week Admissions & Fee Enquiry Assistant pilot on WhatsApp and web before expanding into full campus ERP modules.',
     targetBenchmarks: [
-      { label: 'Routine Enquiry Load', value: '45–60% less', note: 'Target pilot benchmark, subject to volume' },
-      { label: 'Enquiry Coverage', value: '24/7', note: 'Automated first response with staff escalation' },
-      { label: 'Fee Reconciliation', value: 'Real-time', note: 'Automated ledger checks with finance approval' }
+      { label: 'Routine Enquiry Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
+      { label: 'Enquiry Coverage', value: 'Always-on', note: 'Automated first response with staff escalation' },
+      { label: 'Fee Reconciliation', value: 'Streamlined', note: 'Automated ledger checks with finance approval' }
     ],
     faqs: [
       { q: 'Can the assistant answer parents in regional languages?', a: 'Yes, multilingual support can be configured based on your approved institutional content.' },
@@ -456,11 +457,11 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       'Audit trail linking every bill to site progress records and supporting PDFs',
       'Role-based access separating site engineers, procurement and finance'
     ],
-    pilotStartingPoint: 'Start with a Vendor Invoice & Contractor Bill Verification pilot or Tender Document Search assistant.',
+    pilotStartingPoint: 'Begin with a Vendor Invoice & Contractor Bill Verification pilot or Tender Document Search assistant.',
     targetBenchmarks: [
-      { label: 'BOQ & Quote Review', value: 'Faster prep', note: 'Target pilot benchmark with engineer sign-off' },
-      { label: 'Approval Turnaround', value: 'Up to 50% faster', note: 'Target benchmark via automated PO routing' },
-      { label: 'Site Material View', value: 'Live sync', note: 'Consolidated across active project stores' }
+      { label: 'BOQ & Quote Review', value: 'Faster prep', note: 'Illustrative target benchmark with engineer sign-off' },
+      { label: 'Approval Turnaround', value: 'Clearer routing', note: 'Target benchmark via automated PO tracking' },
+      { label: 'Site Material View', value: 'Unified view', note: 'Consolidated across active project stores' }
     ],
     faqs: [
       { q: 'Can site supervisors submit updates easily on mobile?', a: 'Yes, workflows can capture structured updates from mobile forms or WhatsApp with approval checks.' }
@@ -498,9 +499,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       'No autonomous clinical diagnosis or medical advice to patients',
       'Mandatory clinician or billing-officer review before any record is finalised'
     ],
-    pilotStartingPoint: 'Start with a Front-Desk Appointment Assistant or Insurance/TPA Document Pre-Check pilot.',
+    pilotStartingPoint: 'Begin with a Front-Desk Appointment Assistant or Insurance/TPA Document Pre-Check pilot.',
     targetBenchmarks: [
-      { label: 'Front-Desk Load', value: 'Up to 40% less', note: 'Target pilot benchmark for routine queries' },
+      { label: 'Front-Desk Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
       { label: 'Claim Pre-Checks', value: 'Automated', note: 'Flags missing documents before TPA submission' },
       { label: 'Pharmacy Alerts', value: 'Proactive', note: 'Batch expiry and reorder tracking' }
     ],
@@ -540,9 +541,9 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       'Complete approval logs for finance and HR audits',
       'Human sign-off required for policy exceptions and disbursements'
     ],
-    pilotStartingPoint: 'Start with a Cited Internal Policy & IT Helpdesk Assistant or Finance Approval Router.',
+    pilotStartingPoint: 'Begin with a Cited Internal Policy & IT Helpdesk Assistant or Finance Approval Router.',
     targetBenchmarks: [
-      { label: 'Approval Cycles', value: 'Faster routing', note: 'Target pilot benchmark via automated reminders' },
+      { label: 'Approval Cycles', value: 'Faster routing', note: 'Illustrative target benchmark via automated reminders' },
       { label: 'Policy Lookups', value: 'Instant cited', note: 'Grounded in approved HR/IT handbooks' },
       { label: 'Branch Reporting', value: 'Unified view', note: 'Role-governed operational dashboards' }
     ],
@@ -561,7 +562,7 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'A WhatsApp and web assistant answers common questions from the approved prospectus and routes scholarship or special-needs cases directly to counselors.',
     systems: ['WhatsApp Business', 'School Website', 'Prospectus PDFs', 'Admissions Sheet / ERP'],
     humanControls: 'Counselor escalation for fee waivers, exceptions and final admission confirmation.',
-    targetBenchmark: 'Target pilot benchmark: 45–60% reduction in routine front-desk enquiry handling.',
+    targetBenchmark: 'Illustrative target: lower routine front-desk enquiry handling time (not guaranteed).',
     typicalPilot: '3–5 weeks'
   },
   {
@@ -572,7 +573,7 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Staff ask plain-language questions; the assistant returns cited answers from approved documents and drafts CRM summaries for one-click approval.',
     systems: ['Existing CRM', 'SOP & Policy PDFs', 'Ticketing System'],
     humanControls: 'Source citations shown on every answer; human review required before sending external replies.',
-    targetBenchmark: 'Target pilot benchmark: 40–50% faster internal lookup and ticket preparation.',
+    targetBenchmark: 'Illustrative target: faster internal lookup and consistent ticket preparation.',
     typicalPilot: '3–5 weeks'
   },
   {
@@ -583,7 +584,7 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Extracts line items, checks against Purchase Orders and BOQ milestones, flags variances and routes for finance approval.',
     systems: ['Email / WhatsApp', 'Accounting / ERP', 'BOQ Spreadsheets'],
     humanControls: 'Mandatory project manager and finance sign-off before payment release.',
-    targetBenchmark: 'Target pilot benchmark: up to 50% faster bill verification with full audit trail.',
+    targetBenchmark: 'Illustrative target: faster bill verification with a complete audit trail.',
     typicalPilot: '4–5 weeks'
   },
   {
@@ -594,7 +595,7 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Routes operational patient enquiries and runs an automated document completeness check prior to TPA submission.',
     systems: ['Hospital Management System', 'Appointment Desk', 'Billing Documents'],
     humanControls: 'No automated medical advice; billing officers review all flagged claim exceptions.',
-    targetBenchmark: 'Target pilot benchmark: fewer preventable claim rejections and lower front-desk load.',
+    targetBenchmark: 'Illustrative target: fewer preventable claim rejections and lower front-desk load.',
     typicalPilot: '4–6 weeks'
   },
   {
@@ -605,7 +606,7 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Answers policy questions with handbook citations and logs structured IT/HR tickets for approval when action is needed.',
     systems: ['HR Policies', 'Email / Chat', 'IT Ticketing'],
     humanControls: 'Role-based document access; HR/IT approves all policy exceptions and access grants.',
-    targetBenchmark: 'Target pilot benchmark: faster employee response with complete ticket logs.',
+    targetBenchmark: 'Illustrative target: faster employee response with complete ticket logs.',
     typicalPilot: '3–4 weeks'
   },
   {
@@ -616,7 +617,7 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Matches incoming payment references, flags mismatches for accounts staff and schedules approved parent reminders.',
     systems: ['Fee Ledger', 'Bank Statements', 'WhatsApp / Email'],
     humanControls: 'Accounts team approves exception matches and waiver adjustments.',
-    targetBenchmark: 'Target pilot benchmark: significant reduction in month-end reconciliation effort.',
+    targetBenchmark: 'Illustrative target: lower month-end reconciliation effort.',
     typicalPilot: '3–5 weeks'
   }
 ];
@@ -627,6 +628,7 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
     title: 'Where to start with AI without replacing your ERP',
     category: 'AI Automation',
     readingTime: '4 min read',
+    publishedDate: 'January 2027',
     summary: 'How to pick one repetitive workflow, baseline current effort, add human approval rules and prove value before scaling.',
     sections: [
       {
@@ -639,7 +641,7 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
       },
       {
         heading: '3. Design human approval and citations upfront',
-        body: 'Require source citations for document answers and human sign-off for financial or sensitive actions. Measure exception rates during a 3–5 week pilot before expanding.'
+        body: 'Require source citations for document answers and human sign-off for financial or sensitive actions. Measure exception rates during a focused pilot before expanding.'
       }
     ]
   },
@@ -648,6 +650,7 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
     title: 'Five workflows to automate first',
     category: 'Operations',
     readingTime: '3 min read',
+    publishedDate: 'January 2027',
     summary: 'The five highest-clarity starting points for businesses and institutions adopting practical AI.',
     sections: [
       {
@@ -669,6 +672,7 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
     title: 'How to judge an AI pilot',
     category: 'AI-ERP',
     readingTime: '4 min read',
+    publishedDate: 'January 2027',
     summary: 'A practical checklist for evaluating accuracy, exception rates, staff adoption, auditability and total cost.',
     sections: [
       {
@@ -681,7 +685,7 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
       },
       {
         heading: 'Confirm IP ownership and scale path',
-        body: 'Before expanding, confirm who owns custom code, how ongoing support works and what the next adjacent workflow will cost.'
+        body: 'Before expanding, confirm who owns custom code, how ongoing support works and what the next adjacent workflow requires.'
       }
     ]
   }
@@ -713,12 +717,11 @@ export const HOME_FAQS = [
     a: 'Our current focus is education, construction, healthcare and corporate/enterprise operations, plus B2B teams with repetitive document, enquiry and approval workflows.'
   },
   {
-    q: 'How is pricing decided?',
-    a: 'After discovery, based on workflow complexity, integrations, data readiness, security needs and support. Indicative ranges are not quotes.'
+    q: 'How is commercial scope decided?',
+    a: 'Commercial terms and timelines are confirmed in writing after a short discovery call, based on workflow complexity, integrations, data readiness and security requirements.'
   },
   {
     q: 'What is Trio?',
     a: 'Trio is our multilingual voice assistant demo. It can answer questions about TriovateAI services and help you start a discovery conversation. Please do not share confidential information with the demo.'
   }
 ];
-

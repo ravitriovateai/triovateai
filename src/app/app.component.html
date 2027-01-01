@@ -1,16 +1,15 @@
-<!-- Skip to main content for keyboard/screen-reader accessibility -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<div class="min-h-screen flex flex-col justify-between bg-[#050B18] text-[#F4F8FF] arch-grid relative overflow-x-hidden pb-24 sm:pb-8">
+<div class="min-h-screen flex flex-col justify-between bg-[#050B18] text-[#F4F8FF] arch-grid relative overflow-x-hidden">
 
-  <!-- ================= STICKY HEADER ================= -->
-  <header [ngClass]="headerScrolled() ? 'bg-[#050B18]/95 border-b border-sky-300/20 shadow-2xl' : 'bg-[#050B18]/80 border-b border-sky-300/10'"
+  <!-- ================= STICKY HEADER (360px SAFE) ================= -->
+  <header [ngClass]="headerScrolled() ? 'bg-[#050B18]/95 border-b border-sky-300/20 shadow-xl' : 'bg-[#050B18]/85 border-b border-sky-300/10'"
           class="sticky top-0 z-40 backdrop-blur-xl transition-all">
-    <div class="triovate-container h-[72px] flex items-center justify-between gap-3">
+    <div class="triovate-container h-[68px] sm:h-[72px] flex items-center justify-between gap-2">
       
       <!-- Brand Wordmark -->
-      <a href="/" (click)="navigate('/', $event)" class="flex items-center gap-3 shrink-0" aria-label="TriovateAI Home">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" class="w-9 h-9 shrink-0" aria-hidden="true">
+      <a href="/" (click)="navigate('/', $event)" class="flex items-center gap-2.5 min-w-0 shrink" aria-label="TriovateAI Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0" aria-hidden="true">
           <defs>
             <linearGradient id="tvHeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#14D8C4"/>
@@ -24,14 +23,14 @@
           <rect x="51" y="40" width="11" height="40" rx="3.5" fill="#14D8C4"/>
           <circle cx="79" cy="21" r="4.5" fill="#38BDF8"/>
         </svg>
-        <div class="leading-tight">
-          <div class="text-lg font-extrabold tracking-wide text-white">TRIOVATE<span class="text-[#14D8C4]">AI</span></div>
-          <div class="hidden sm:block text-[10px] font-mono-label tracking-[0.16em] text-[#9FB3CC] uppercase">Enterprise Software &amp; AI</div>
+        <div class="leading-tight truncate">
+          <div class="text-base sm:text-lg font-extrabold tracking-wide text-white">TRIOVATE<span class="text-[#14D8C4]">AI</span></div>
+          <div class="hidden sm:block text-[10px] font-mono-label tracking-[0.16em] text-[#B6C7DE] uppercase">Enterprise Software &amp; AI</div>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-5 text-sm text-[#C7D6EA]">
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-5 text-sm text-[#D3E0F0]">
         <a href="/services" (click)="navigate('/services', $event)" [ngClass]="{'nav-active': currentRoute().startsWith('/services')}" class="hover:text-white transition-colors">Services</a>
         <a href="/industries" (click)="navigate('/industries', $event)" [ngClass]="{'nav-active': currentRoute().startsWith('/industries')}" class="hover:text-white transition-colors">Industries</a>
         <a href="/work" (click)="navigate('/work', $event)" [ngClass]="{'nav-active': currentRoute() === '/work'}" class="hover:text-white transition-colors">Work</a>
@@ -42,17 +41,18 @@
         <a href="/contact" (click)="navigate('/contact', $event)" [ngClass]="{'nav-active': currentRoute() === '/contact'}" class="hover:text-white transition-colors">Contact</a>
       </nav>
 
-      <!-- Header Actions -->
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="/demo" (click)="navigate('/demo', $event)" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-[#14D8C4] hover:underline px-2 py-2">
-          <span>Try Trio</span>
+      <!-- Header Actions (Compact on 360px so Hamburger never clips) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/demo" (click)="navigate('/demo', $event)" class="hidden md:inline-flex items-center text-sm font-semibold text-[#14D8C4] hover:underline px-2 py-2">
+          Try Trio
         </a>
-        <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary !min-h-[42px] !px-4 !text-xs sm:!text-sm">
-          Book a Discovery Call
+        <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary !min-h-[40px] !px-3.5 sm:!px-4 !text-xs sm:!text-sm whitespace-nowrap">
+          <span class="sm:hidden">Book a Call</span>
+          <span class="hidden sm:inline">Book a Discovery Call</span>
         </a>
         <button type="button" (click)="mobileMenuOpen.set(!mobileMenuOpen())"
                 [attr.aria-expanded]="mobileMenuOpen()" aria-label="Toggle navigation menu"
-                class="xl:hidden w-11 h-11 rounded-xl border border-sky-300/25 bg-[#0D213F] text-white flex items-center justify-center cursor-pointer">
+                class="xl:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-sky-300/25 bg-[#0D213F] text-white flex items-center justify-center shrink-0 cursor-pointer">
           <i class="fa-solid" [ngClass]="mobileMenuOpen() ? 'fa-xmark' : 'fa-bars'"></i>
         </button>
       </div>
@@ -77,7 +77,7 @@
 
     <!-- INNER PAGE BREADCRUMB -->
     <div *ngIf="currentRoute() !== '/' && getActiveMeta().breadcrumb?.length" class="triovate-container pt-6">
-      <nav aria-label="Breadcrumb" class="text-xs font-mono-label text-[#9FB3CC] flex flex-wrap items-center gap-2">
+      <nav aria-label="Breadcrumb" class="text-xs font-mono-label text-[#B6C7DE] flex flex-wrap items-center gap-2">
         <ng-container *ngFor="let crumb of getActiveMeta().breadcrumb; let last = last">
           <a *ngIf="crumb.path && !last" [href]="crumb.path" (click)="navigate(crumb.path, $event)" class="hover:text-[#14D8C4]">{{ crumb.label }}</a>
           <span *ngIf="!crumb.path || last" class="text-[#F4F8FF]">{{ crumb.label }}</span>
@@ -91,23 +91,23 @@
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/'">
 
-      <!-- 1. Hero -->
+      <!-- 1. Hero (Dark Navy) -->
       <section class="section-pad">
         <div class="triovate-container">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5 min-w-0">
               <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0D213F] border border-sky-300/25 text-xs font-mono-label uppercase tracking-wider text-[#14D8C4]">
                 AI automation &bull; Senior engineering pods &bull; Custom AI-ERP
               </div>
-              <h1 class="text-[clamp(2.35rem,4.8vw,3.9rem)] font-extrabold leading-[1.08] tracking-tight text-white">
+              <h1 class="text-[clamp(2.1rem,4.6vw,3.75rem)] font-extrabold leading-[1.1] tracking-tight text-white">
                 Practical AI that works with the systems you already use
               </h1>
-              <p class="text-lg text-[#C7D6EA] max-w-[60ch]">
+              <p class="text-base sm:text-lg text-[#D3E0F0] max-w-[60ch]">
                 TriovateAI helps businesses and institutions reduce manual work, respond faster and make confident decisions — without replacing their core software.
               </p>
-              <div class="flex flex-wrap items-center gap-4 pt-2">
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
                 <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
-                <button type="button" (click)="scrollToHomeVideo($event)" class="btn-secondary">
+                <button *ngIf="videoAvailable()" type="button" (click)="scrollToHomeVideo($event)" class="btn-secondary">
                   <i class="fa-solid fa-play text-xs text-[#14D8C4]"></i> Watch 2-Minute Intro
                 </button>
                 <a href="/demo" (click)="navigate('/demo', $event)" class="text-sm font-semibold text-[#14D8C4] hover:underline py-2 px-1">
@@ -116,43 +116,48 @@
               </div>
             </div>
 
-            <!-- Hero Visual (uses real WebP if supplied, tasteful SVG dashboard fallback otherwise) -->
-            <div class="lg:col-span-6">
+            <!-- Hero Product UI Mockup -->
+            <div class="lg:col-span-6 min-w-0">
               <div class="surface-card p-4 sm:p-5 overflow-hidden">
                 <img *ngIf="isImageAvailable('/images/hero-ai-workflow-dashboard.webp')"
                      src="/images/hero-ai-workflow-dashboard.webp"
                      (error)="markImageBroken('/images/hero-ai-workflow-dashboard.webp')"
                      alt="Illustrative TriovateAI workflow dashboard connecting ERP, CRM, documents and WhatsApp with human approval"
                      width="1200" height="800"
-                     class="w-full aspect-[3/2] object-cover rounded-2xl" />
+                     class="w-full aspect-[3/2] object-cover rounded-xl" />
                 <div *ngIf="!isImageAvailable('/images/hero-ai-workflow-dashboard.webp')"
-                     class="rounded-2xl bg-[#071224] border border-sky-300/20 p-5 sm:p-6 space-y-5">
-                  <div class="flex items-center justify-between border-b border-sky-300/15 pb-3">
-                    <span class="text-xs font-mono-label text-[#14D8C4] uppercase">Illustrative Workflow Command View</span>
-                    <span class="text-xs font-mono-label text-[#9FB3CC]">Human-in-the-loop active</span>
+                     aria-label="Illustrative TriovateAI workflow dashboard mockup"
+                     class="rounded-xl bg-[#071224] border border-sky-300/20 p-4 sm:p-5 space-y-4">
+                  <div class="flex items-center justify-between border-b border-sky-300/15 pb-3 text-xs">
+                    <span class="font-mono-label text-[#14D8C4] uppercase">Illustrative Workflow Command View</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-[#2EE6A8] font-mono-label">Governed</span>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div class="p-3.5 rounded-xl bg-[#0D213F] border border-sky-300/15">
-                      <div class="font-mono-label text-[#9FB3CC]">INPUT CHANNELS</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div class="p-3 rounded-lg bg-[#0D213F] border border-sky-300/15">
+                      <div class="font-mono-label text-[#B6C7DE] text-[11px]">CONNECTED SOURCES</div>
                       <div class="font-bold text-white mt-1">ERP &bull; CRM &bull; Email &bull; WhatsApp</div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-[#102A4F] border border-[#14D8C4]/50">
-                      <div class="font-mono-label text-[#14D8C4]">TRIOVATE AI LAYER</div>
-                      <div class="font-bold text-white mt-1">Cited Search &amp; Routing</div>
+                    <div class="p-3 rounded-lg bg-[#102A4F] border border-[#14D8C4]/50">
+                      <div class="font-mono-label text-[#14D8C4] text-[11px]">AI WORKFLOW LAYER</div>
+                      <div class="font-bold text-white mt-1">Cited Search &amp; Triage</div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-[#0D213F] border border-emerald-400/40">
-                      <div class="font-mono-label text-[#2EE6A8]">GOVERNED OUTPUT</div>
-                      <div class="font-bold text-white mt-1">Human Approval + Audit Log</div>
+                    <div class="p-3 rounded-lg bg-[#0D213F] border border-emerald-400/40">
+                      <div class="font-mono-label text-[#2EE6A8] text-[11px]">HUMAN CONTROL</div>
+                      <div class="font-bold text-white mt-1">Approval + Audit Log</div>
                     </div>
                   </div>
-                  <div class="grid grid-cols-2 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-[#0A1930] border border-sky-300/10">
-                      <div class="text-[#9FB3CC]">Exception Queue</div>
-                      <div class="text-white font-semibold mt-1">Sensitive actions paused for review</div>
+                  <div class="rounded-lg bg-[#050B18] border border-sky-300/15 p-3.5 space-y-2 text-xs">
+                    <div class="flex items-center justify-between text-[#B6C7DE] font-mono-label text-[11px]">
+                      <span>LIVE APPROVAL QUEUE (ILLUSTRATIVE)</span>
+                      <span>CITATIONS VERIFIED</span>
                     </div>
-                    <div class="p-3 rounded-xl bg-[#0A1930] border border-sky-300/10">
-                      <div class="text-[#9FB3CC]">Document Citations</div>
-                      <div class="text-white font-semibold mt-1">Linked to approved source files</div>
+                    <div class="flex items-center justify-between py-1.5 border-t border-sky-300/10">
+                      <span class="text-white">Vendor Invoice #4821 — PO Match</span>
+                      <span class="text-[#2EE6A8] font-mono-label">Ready for Sign-Off</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1.5 border-t border-sky-300/10">
+                      <span class="text-white">Parent Fee Query — Prospectus p.14</span>
+                      <span class="text-[#38BDF8] font-mono-label">Drafted with Citation</span>
                     </div>
                   </div>
                 </div>
@@ -161,7 +166,7 @@
           </div>
 
           <!-- Trust Strip -->
-          <div class="mt-12 pt-6 border-t border-sky-300/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-xs sm:text-sm text-[#C7D6EA]">
+          <div class="mt-10 pt-6 border-t border-sky-300/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs sm:text-sm text-[#D3E0F0]">
             <div class="flex items-center gap-2"><i class="fa-solid fa-plug text-[#14D8C4]"></i> No rip-and-replace</div>
             <div class="flex items-center gap-2"><i class="fa-solid fa-file-contract text-[#14D8C4]"></i> 100% client IP ownership</div>
             <div class="flex items-center gap-2"><i class="fa-solid fa-user-check text-[#14D8C4]"></i> Human approval</div>
@@ -171,40 +176,40 @@
         </div>
       </section>
 
-      <!-- 2. Business Problems -->
-      <section class="section-pad bg-[#071224] border-y border-sky-300/10">
+      <!-- 2. Business Problems (LIGHT CONTRAST SECTION) -->
+      <section class="section-pad light-section">
         <div class="triovate-container">
           <div class="max-w-3xl mb-10">
-            <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Operational Friction</div>
-            <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Where teams lose time every week</h2>
-            <p class="text-[#C7D6EA] mt-3">Most organisations do not need another large software replacement. They need the repetitive work between systems removed.</p>
+            <div class="text-xs font-mono-label uppercase tracking-widest text-[#0F766E] font-bold">Operational Friction</div>
+            <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-[#0A1930] mt-2">Where teams lose time every week</h2>
+            <p class="light-muted mt-3">Most organisations do not need another large software replacement. They need the repetitive work between systems removed.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="surface-card p-6"><h3 class="text-lg font-bold text-white mb-2">Repetitive enquiries</h3><p class="text-sm text-[#C7D6EA]">Staff answer the same fee, service, status and policy questions across phone, email and WhatsApp.</p></div>
-            <div class="surface-card p-6"><h3 class="text-lg font-bold text-white mb-2">Copying data between systems</h3><p class="text-sm text-[#C7D6EA]">Details move manually from PDFs, spreadsheets and messages into ERP and CRM records.</p></div>
-            <div class="surface-card p-6"><h3 class="text-lg font-bold text-white mb-2">Slow document search</h3><p class="text-sm text-[#C7D6EA]">Answers sit inside policies, manuals, contracts and past tickets that are hard to search quickly.</p></div>
-            <div class="surface-card p-6"><h3 class="text-lg font-bold text-white mb-2">Approvals stuck in inboxes</h3><p class="text-sm text-[#C7D6EA]">Requests wait in email threads with no clear owner, status, or audit trail.</p></div>
-            <div class="surface-card p-6"><h3 class="text-lg font-bold text-white mb-2">Reporting delays</h3><p class="text-sm text-[#C7D6EA]">Leaders wait for manual updates instead of seeing current operational information.</p></div>
-            <div class="surface-card p-6"><h3 class="text-lg font-bold text-white mb-2">Senior capacity gaps</h3><p class="text-sm text-[#C7D6EA]">Roadmaps stall when experienced engineers and architect oversight are hard to add quickly.</p></div>
+            <div class="light-card p-6"><h3 class="text-lg font-bold text-[#0A1930] mb-2">Repetitive enquiries</h3><p class="text-sm light-muted">Staff answer the same fee, service, status and policy questions across phone, email and WhatsApp.</p></div>
+            <div class="light-card p-6"><h3 class="text-lg font-bold text-[#0A1930] mb-2">Copying data between systems</h3><p class="text-sm light-muted">Details move manually from PDFs, spreadsheets and messages into ERP and CRM records.</p></div>
+            <div class="light-card p-6"><h3 class="text-lg font-bold text-[#0A1930] mb-2">Slow document search</h3><p class="text-sm light-muted">Answers sit inside policies, manuals, contracts and past tickets that are hard to search quickly.</p></div>
+            <div class="light-card p-6"><h3 class="text-lg font-bold text-[#0A1930] mb-2">Approvals stuck in inboxes</h3><p class="text-sm light-muted">Requests wait in email threads with no clear owner, status, or audit trail.</p></div>
+            <div class="light-card p-6"><h3 class="text-lg font-bold text-[#0A1930] mb-2">Reporting delays</h3><p class="text-sm light-muted">Leaders wait for manual updates instead of seeing current operational information.</p></div>
+            <div class="light-card p-6"><h3 class="text-lg font-bold text-[#0A1930] mb-2">Senior capacity gaps</h3><p class="text-sm light-muted">Roadmaps stall when experienced engineers and architect oversight are hard to add quickly.</p></div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Three Core Offers -->
+      <!-- 3. Three Core Offers (Dark Navy — NO UPFRONT PRICE TAGS) -->
       <section class="section-pad">
         <div class="triovate-container">
           <div class="max-w-3xl mb-10">
             <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Core Services</div>
-            <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Three focused ways we help</h2>
+            <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-white mt-2">Three focused ways we help</h2>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div *ngFor="let svc of services" class="surface-card surface-card-interactive p-7 flex flex-col justify-between gap-6">
               <div class="space-y-3">
                 <h3 class="text-xl font-bold text-white">{{ svc.name }}</h3>
-                <p class="text-sm text-[#C7D6EA]">{{ svc.summary }}</p>
-                <div class="pt-2 text-xs font-mono-label text-[#9FB3CC] space-y-1">
-                  <div><strong class="text-white">Starting point:</strong> {{ svc.typicalTimeline }}</div>
-                  <div><strong class="text-white">Indicative:</strong> {{ svc.indicativePricing }}</div>
+                <p class="text-sm text-[#D3E0F0]">{{ svc.summary }}</p>
+                <div class="pt-2 text-xs text-[#B6C7DE] space-y-1.5">
+                  <div><strong class="text-white">Timeline:</strong> {{ svc.typicalTimeline }}</div>
+                  <div><strong class="text-white">Engagement:</strong> {{ svc.engagementNote }}</div>
                 </div>
               </div>
               <a [href]="svc.route" (click)="navigate(svc.route, $event)" class="text-sm font-bold text-[#14D8C4] hover:underline">
@@ -212,7 +217,6 @@
               </a>
             </div>
           </div>
-          <p class="text-xs text-[#9FB3CC] mt-6">Indicative pilot/engagement pricing is confirmed after discovery. Final scope, inclusions, exclusions and taxes are stated in writing before work begins.</p>
         </div>
       </section>
 
@@ -221,14 +225,14 @@
         <div class="triovate-container">
           <div class="max-w-3xl mb-10">
             <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Delivery Process</div>
-            <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Start small. Prove value. Scale with confidence.</h2>
+            <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-white mt-2">Start small. Prove value. Scale with confidence.</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
-            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">01</div><h3 class="font-bold text-white mt-1">Discover</h3><p class="text-xs text-[#C7D6EA] mt-1">Map one high-friction workflow, systems, data and approval rules.</p></div>
-            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">02</div><h3 class="font-bold text-white mt-1">Pilot</h3><p class="text-xs text-[#C7D6EA] mt-1">Build a focused pilot with success measures agreed upfront.</p></div>
-            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">03</div><h3 class="font-bold text-white mt-1">Integrate</h3><p class="text-xs text-[#C7D6EA] mt-1">Connect to existing systems with access controls and audit logs.</p></div>
-            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">04</div><h3 class="font-bold text-white mt-1">Govern</h3><p class="text-xs text-[#C7D6EA] mt-1">Sensitive actions need human approval; answers cite source files.</p></div>
-            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">05</div><h3 class="font-bold text-white mt-1">Scale</h3><p class="text-xs text-[#C7D6EA] mt-1">Expand to adjacent workflows, teams, or locations once proven.</p></div>
+            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">01</div><h3 class="font-bold text-white mt-1">Discover</h3><p class="text-xs text-[#D3E0F0] mt-1">Map one high-friction workflow, systems, data and approval rules.</p></div>
+            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">02</div><h3 class="font-bold text-white mt-1">Pilot</h3><p class="text-xs text-[#D3E0F0] mt-1">Build a focused pilot with success measures agreed upfront.</p></div>
+            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">03</div><h3 class="font-bold text-white mt-1">Integrate</h3><p class="text-xs text-[#D3E0F0] mt-1">Connect to existing systems with access controls and audit logs.</p></div>
+            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">04</div><h3 class="font-bold text-white mt-1">Govern</h3><p class="text-xs text-[#D3E0F0] mt-1">Sensitive actions need human approval; answers cite source files.</p></div>
+            <div class="surface-card p-5"><div class="text-xs font-mono-label text-[#14D8C4]">05</div><h3 class="font-bold text-white mt-1">Scale</h3><p class="text-xs text-[#D3E0F0] mt-1">Expand to adjacent workflows, teams, or locations once proven.</p></div>
           </div>
 
           <!-- Workflow Diagram -->
@@ -236,16 +240,16 @@
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
                 <h3 class="text-lg font-bold text-white">AI layer on your existing systems</h3>
-                <p class="text-xs text-[#9FB3CC]">Existing ERP, CRM, documents, email and WhatsApp stay intact.</p>
+                <p class="text-xs text-[#B6C7DE]">Existing ERP, CRM, documents, email and WhatsApp stay intact.</p>
               </div>
               <div class="inline-flex rounded-xl bg-[#050B18] border border-sky-300/20 p-1 text-xs font-mono-label">
-                <button type="button" (click)="heroWorkflowTab.set('overlay')" [ngClass]="heroWorkflowTab() === 'overlay' ? 'bg-[#2E7CF6] text-white' : 'text-[#C7D6EA]'" class="px-3 py-1.5 rounded-lg cursor-pointer">Overlay AI</button>
-                <button type="button" (click)="heroWorkflowTab.set('erp')" [ngClass]="heroWorkflowTab() === 'erp' ? 'bg-[#2E7CF6] text-white' : 'text-[#C7D6EA]'" class="px-3 py-1.5 rounded-lg cursor-pointer">Custom AI-ERP</button>
+                <button type="button" (click)="heroWorkflowTab.set('overlay')" [ngClass]="heroWorkflowTab() === 'overlay' ? 'bg-[#2E7CF6] text-white' : 'text-[#D3E0F0]'" class="px-3 py-1.5 rounded-lg cursor-pointer">Overlay AI</button>
+                <button type="button" (click)="heroWorkflowTab.set('erp')" [ngClass]="heroWorkflowTab() === 'erp' ? 'bg-[#2E7CF6] text-white' : 'text-[#D3E0F0]'" class="px-3 py-1.5 rounded-lg cursor-pointer">Custom AI-ERP</button>
               </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
               <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15">
-                <div class="text-xs font-mono-label text-[#9FB3CC]">1. SOURCES</div>
+                <div class="text-xs font-mono-label text-[#B6C7DE]">1. SOURCES</div>
                 <div class="font-bold text-white mt-1">{{ heroWorkflowTab() === 'overlay' ? 'Existing ERP / CRM / Email / WhatsApp' : 'Institutional Enquiries, Ledgers & Schedules' }}</div>
               </div>
               <div class="p-4 rounded-xl bg-[#0A1930] border border-[#14D8C4]/50">
@@ -265,27 +269,27 @@
         </div>
       </section>
 
-      <!-- 5. Pilot Scenarios Preview -->
-      <section class="section-pad">
+      <!-- 5. Pilot Scenarios Preview (LIGHT CONTRAST SECTION) -->
+      <section class="section-pad light-section">
         <div class="triovate-container">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div class="max-w-2xl">
-              <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Illustrative Workflows</div>
-              <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Pilot scenarios we can start with</h2>
-              <p class="text-sm text-[#9FB3CC] mt-2">Illustrative scenarios with target benchmarks. Measured client results are shared only with permission.</p>
+              <div class="text-xs font-mono-label uppercase tracking-widest text-[#0F766E] font-bold">Illustrative Workflows</div>
+              <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-[#0A1930] mt-2">Pilot scenarios we can start with</h2>
+              <p class="text-sm light-muted mt-2">Illustrative scenarios with target benchmarks. Measured client results are shared only with permission.</p>
             </div>
-            <a href="/work" (click)="navigate('/work', $event)" class="text-sm font-bold text-[#14D8C4] hover:underline">See all pilot scenarios &rarr;</a>
+            <a href="/work" (click)="navigate('/work', $event)" class="text-sm font-bold text-[#1D4ED8] hover:underline">See all pilot scenarios &rarr;</a>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div *ngFor="let sc of pilotScenarios.slice(0, 3)" class="surface-card p-6 flex flex-col justify-between gap-4">
+            <div *ngFor="let sc of pilotScenarios.slice(0, 3)" class="light-card p-6 flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
-                <span class="inline-block px-2.5 py-1 rounded-full bg-[#050B18] border border-sky-300/20 text-[11px] font-mono-label text-[#14D8C4]">{{ sc.sector }} &bull; Illustrative Pilot</span>
-                <h3 class="text-lg font-bold text-white">{{ sc.title }}</h3>
-                <p class="text-sm text-[#C7D6EA]">{{ sc.workflow }}</p>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[11px] font-mono-label text-[#1D4ED8]">{{ sc.sector }} &bull; Illustrative Pilot</span>
+                <h3 class="text-lg font-bold text-[#0A1930]">{{ sc.title }}</h3>
+                <p class="text-sm light-muted">{{ sc.workflow }}</p>
               </div>
-              <div class="pt-3 border-t border-sky-300/15 text-xs text-[#9FB3CC] space-y-1">
-                <div><strong class="text-white">Safeguard:</strong> {{ sc.humanControls }}</div>
-                <div class="text-[#2EE6A8]">{{ sc.targetBenchmark }}</div>
+              <div class="pt-3 border-t border-slate-200 text-xs light-muted space-y-1">
+                <div><strong class="text-[#0A1930]">Safeguard:</strong> {{ sc.humanControls }}</div>
+                <div class="text-[#0F766E] font-semibold">{{ sc.targetBenchmark }}</div>
               </div>
             </div>
           </div>
@@ -293,12 +297,12 @@
       </section>
 
       <!-- 6. Industries Preview -->
-      <section class="section-pad bg-[#071224] border-y border-sky-300/10">
+      <section class="section-pad">
         <div class="triovate-container">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
               <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Sectors</div>
-              <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Designed around real operations</h2>
+              <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-white mt-2">Designed around real operations</h2>
             </div>
             <a href="/industries" (click)="navigate('/industries', $event)" class="text-sm font-bold text-[#14D8C4] hover:underline">Explore all industries &rarr;</a>
           </div>
@@ -306,7 +310,7 @@
             <a *ngFor="let ind of industries" [href]="ind.route" (click)="navigate(ind.route, $event)" class="surface-card surface-card-interactive p-6 flex flex-col justify-between gap-4">
               <div>
                 <h3 class="text-lg font-bold text-white">{{ ind.name }}</h3>
-                <p class="text-sm text-[#C7D6EA] mt-2">{{ ind.summary }}</p>
+                <p class="text-sm text-[#D3E0F0] mt-2">{{ ind.summary }}</p>
               </div>
               <span class="text-xs font-mono-label text-[#14D8C4]">View workflows &rarr;</span>
             </a>
@@ -315,100 +319,60 @@
       </section>
 
       <!-- 7. Why TriovateAI (Anonymous Leadership & Governance) -->
-      <section class="section-pad">
+      <section class="section-pad bg-[#071224] border-y border-sky-300/10">
         <div class="triovate-container">
-          <div class="surface-card p-8 sm:p-10">
+          <div class="surface-card p-7 sm:p-10">
             <div class="max-w-3xl">
               <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Principal Leadership &amp; Governance</div>
-              <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Enterprise discipline. Startup agility.</h2>
-              <p class="text-[#C7D6EA] mt-4">
-                TriovateAI is led by principal architects with 25+ years of enterprise delivery experience. Every engagement is designed for business outcomes first: clear pilot scope, senior oversight, human control, security-minded architecture and 100% client IP ownership for custom work, subject to contract.
+              <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-white mt-2">Enterprise discipline. Startup agility.</h2>
+              <p class="text-[#D3E0F0] mt-4">
+                TriovateAI is led by senior principal architects with deep enterprise delivery experience. Every engagement is designed for business outcomes first: clear pilot scope, senior oversight, human control, security-minded architecture and 100% client IP ownership for custom work, subject to contract.
               </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8 text-sm">
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Principal architect oversight</strong><span class="text-[#9FB3CC]">Direct senior review on every engagement.</span></div>
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Transparent pilot scope</strong><span class="text-[#9FB3CC]">Written deliverables, exclusions and timelines.</span></div>
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Security-minded delivery</strong><span class="text-[#9FB3CC]">Least-privilege access, citations and audit logs.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Principal architect oversight</strong><span class="text-[#B6C7DE]">Direct senior review on every engagement.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Transparent pilot scope</strong><span class="text-[#B6C7DE]">Written deliverables, exclusions and timelines.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Security-minded delivery</strong><span class="text-[#B6C7DE]">Least-privilege access, citations and audit logs.</span></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 8. Illustrative Pilot Planning Estimator -->
-      <section class="section-pad bg-[#071224] border-y border-sky-300/10">
-        <div class="triovate-container max-w-4xl">
-          <div class="surface-card p-6 sm:p-10">
-            <div class="text-center max-w-2xl mx-auto mb-8">
-              <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Illustrative Planning Tool</div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Plan a pilot around one workflow</h2>
-              <p class="text-sm text-[#C7D6EA] mt-2">Move the slider to see an illustrative annual effort-reduction estimate. Not a quote or guarantee; actual targets are agreed during discovery.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div>
-                <label for="spend-slider" class="block text-sm font-semibold text-white mb-2">
-                  Current monthly operations / engineering spend:
-                  <span class="font-mono-label text-[#14D8C4]">${{ monthlySpend() | number }}</span>
-                </label>
-                <input id="spend-slider" type="range" min="15000" max="250000" step="5000"
-                       [ngModel]="monthlySpend()" (ngModelChange)="monthlySpend.set($event)"
-                       class="w-full h-2.5 bg-[#050B18] rounded-lg cursor-pointer accent-[#14D8C4]" />
-                <div class="flex justify-between text-xs font-mono-label text-[#9FB3CC] mt-2">
-                  <span>$15,000</span><span>$125,000</span><span>$250,000</span>
-                </div>
-                <p class="text-xs text-[#9FB3CC] mt-4">Assumptions: illustrative 35% efficiency scenario across repetitive manual tasks or pod delivery. Final baseline and scope agreed in writing.</p>
-              </div>
-              <div class="p-6 rounded-2xl bg-[#050B18] border border-sky-300/20 text-center">
-                <div class="text-xs font-mono-label uppercase text-[#9FB3CC]">Illustrative Annual Estimate</div>
-                <div class="text-3xl sm:text-4xl font-extrabold font-mono-label text-[#2EE6A8] my-2">${{ illustrativeAnnualSavings() | number }}</div>
-                <div class="text-xs text-[#9FB3CC] mb-5">Illustrative estimate only &bull; Not a quote</div>
-                <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary w-full">Discuss Pilot Scope</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. Intro Video Section (Lazy-Loaded) -->
-      <section id="intro-video" class="section-pad">
+      <!-- 8. Intro Video Section (ONLY RENDERED WHEN REAL MP4 EXISTS) -->
+      <section *ngIf="videoAvailable()" id="intro-video" class="section-pad">
         <div class="triovate-container max-w-4xl">
           <div class="text-center max-w-2xl mx-auto mb-8">
             <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">2-Minute Overview</div>
-            <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">See TriovateAI in 2 minutes</h2>
-            <p class="text-sm text-[#C7D6EA] mt-2">A short introduction to how we help organisations reduce manual work, add senior engineering capacity and build purpose-built AI-ERP.</p>
+            <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-white mt-2">See TriovateAI in 2 minutes</h2>
+            <p class="text-sm text-[#D3E0F0] mt-2">A short introduction to how we help organisations reduce manual work, add senior engineering capacity and build purpose-built AI-ERP.</p>
           </div>
           <div class="surface-card p-3 sm:p-4">
             <div class="relative aspect-video rounded-2xl overflow-hidden bg-[#071224] border border-sky-300/20 flex items-center justify-center">
               <ng-container *ngIf="!videoPlaying()">
                 <img *ngIf="isImageAvailable(site.videoPoster)" [src]="site.videoPoster" (error)="markImageBroken(site.videoPoster)"
-                     alt="TriovateAI 2-minute introduction video poster" class="absolute inset-0 w-full h-full object-cover opacity-70" loading="lazy" />
-                <button type="button" (click)="startIntroVideo()" aria-label="Play 2-minute TriovateAI introduction video"
+                     alt="TriovateAI 2-minute introduction video poster" width="1920" height="1080"
+                     class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <button type="button" (click)="videoPlaying.set(true)" aria-label="Play 2-minute TriovateAI introduction video"
                         class="relative z-10 btn-primary !px-7 !py-4">
                   <i class="fa-solid fa-play"></i>
                   <span>Play 2-Minute Intro</span>
                 </button>
               </ng-container>
 
-              <video *ngIf="videoPlaying() && !videoError()" controls preload="none" class="w-full h-full"
-                     [poster]="isImageAvailable(site.videoPoster) ? site.videoPoster : ''"
-                     (error)="videoError.set(true)">
+              <video *ngIf="videoPlaying()" controls playsinline preload="metadata" class="w-full h-full"
+                     [poster]="isImageAvailable(site.videoPoster) ? site.videoPoster : ''">
                 <source [src]="site.videoSrc" type="video/mp4" />
                 <track kind="captions" [src]="site.videoCaptions" srclang="en" label="English captions" default />
                 Your browser does not support HTML5 video.
               </video>
-
-              <div *ngIf="videoError()" class="p-6 text-center space-y-3">
-                <p class="text-sm text-[#C7D6EA]">The intro video file (<code class="font-mono-label text-[#14D8C4]">public/media/triovateai-intro-2min.mp4</code>) has not been uploaded yet.</p>
-                <a href="/demo" (click)="navigate('/demo', $event)" class="btn-secondary">Try Trio Voice Demo Instead</a>
-              </div>
             </div>
 
-            <!-- Accessible Transcript Summary -->
             <div class="mt-4 px-2">
               <button type="button" (click)="videoTranscriptOpen.set(!videoTranscriptOpen())" [attr.aria-expanded]="videoTranscriptOpen()"
                       class="text-xs font-mono-label text-[#14D8C4] hover:underline cursor-pointer">
                 {{ videoTranscriptOpen() ? 'Hide' : 'Read' }} video transcript summary
               </button>
-              <p *ngIf="videoTranscriptOpen()" class="text-sm text-[#C7D6EA] mt-2 leading-relaxed">
+              <p *ngIf="videoTranscriptOpen()" class="text-sm text-[#D3E0F0] mt-2 leading-relaxed">
                 TriovateAI connects practical AI to existing ERP, CRM, documents, email and WhatsApp; provides senior engineering pods with architect oversight; and builds custom AI-ERP for institutions. Pilots start small, keep humans in control of sensitive decisions, maintain audit logs and give clients ownership of custom IP.
               </p>
             </div>
@@ -416,21 +380,21 @@
         </div>
       </section>
 
-      <!-- 10. FAQ Accordion -->
-      <section class="section-pad bg-[#071224] border-y border-sky-300/10">
+      <!-- 9. FAQ Accordion (LIGHT CONTRAST SECTION) -->
+      <section class="section-pad light-section">
         <div class="triovate-container max-w-4xl">
           <div class="mb-8">
-            <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Common Questions</div>
-            <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white mt-2">Frequently asked questions</h2>
+            <div class="text-xs font-mono-label uppercase tracking-widest text-[#0F766E] font-bold">Common Questions</div>
+            <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-[#0A1930] mt-2">Frequently asked questions</h2>
           </div>
           <div class="space-y-3">
-            <div *ngFor="let item of homeFaqs; let i = index" class="surface-card overflow-hidden">
+            <div *ngFor="let item of homeFaqs; let i = index" class="light-card overflow-hidden">
               <button type="button" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaqIndex() === i"
-                      class="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-bold text-white cursor-pointer">
+                      class="w-full text-left px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-bold text-[#0A1930] cursor-pointer">
                 <span>{{ item.q }}</span>
-                <i class="fa-solid text-xs text-[#14D8C4]" [ngClass]="openFaqIndex() === i ? 'fa-minus' : 'fa-plus'"></i>
+                <i class="fa-solid text-xs text-[#1D4ED8]" [ngClass]="openFaqIndex() === i ? 'fa-minus' : 'fa-plus'"></i>
               </button>
-              <div *ngIf="openFaqIndex() === i" class="px-6 pb-5 text-sm text-[#C7D6EA] leading-relaxed">
+              <div *ngIf="openFaqIndex() === i" class="px-5 sm:px-6 pb-5 text-sm light-muted leading-relaxed">
                 {{ item.a }}
               </div>
             </div>
@@ -438,15 +402,15 @@
         </div>
       </section>
 
-      <!-- 11. Final CTA -->
+      <!-- 10. Final CTA -->
       <section class="section-pad">
         <div class="triovate-container">
-          <div class="surface-card p-8 sm:p-12 text-center max-w-4xl mx-auto space-y-5">
-            <h2 class="text-[clamp(1.8rem,3.5vw,2.75rem)] font-extrabold text-white">Bring us one repetitive workflow</h2>
-            <p class="text-[#C7D6EA] max-w-2xl mx-auto">
+          <div class="surface-card p-7 sm:p-12 text-center max-w-4xl mx-auto space-y-5">
+            <h2 class="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold text-white">Bring us one repetitive workflow</h2>
+            <p class="text-[#D3E0F0] max-w-2xl mx-auto">
               In a 30-minute discovery call, we will identify whether AI automation, a senior pod, or a custom AI-ERP is the right starting point — and what a safe pilot would look like.
             </p>
-            <div class="flex flex-wrap justify-center gap-4 pt-2">
+            <div class="flex flex-wrap justify-center gap-3.5 pt-2">
               <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
               <a [href]="'mailto:' + site.email" class="btn-secondary">Email {{ site.email }}</a>
               <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="btn-secondary">
@@ -465,39 +429,37 @@
       <div class="triovate-container space-y-12">
         <div class="max-w-3xl space-y-4">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Services</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">Three focused ways to move faster</h1>
-          <p class="text-lg text-[#C7D6EA]">Start with a pilot on existing systems, add senior engineering capacity, or build a purpose-built AI-ERP. Each path begins with discovery, clear safeguards and written scope.</p>
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">Three focused ways to move faster</h1>
+          <p class="text-lg text-[#D3E0F0]">Start with a pilot on existing systems, add senior engineering capacity, or build a purpose-built AI-ERP. Each path begins with discovery, clear safeguards and written scope.</p>
         </div>
 
-        <!-- Decision Helper -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           <a href="/services/ai-automation" (click)="navigate('/services/ai-automation', $event)" class="surface-card surface-card-interactive p-5">
             <div class="text-xs font-mono-label text-[#14D8C4]">IF YOU SAY</div>
             <div class="font-bold text-white mt-1">"Our team copies data and answers repeat questions."</div>
-            <div class="text-xs text-[#9FB3CC] mt-2">&rarr; AI Automation on Existing Systems</div>
+            <div class="text-xs text-[#B6C7DE] mt-2">&rarr; AI Automation on Existing Systems</div>
           </a>
           <a href="/services/senior-engineering-pods" (click)="navigate('/services/senior-engineering-pods', $event)" class="surface-card surface-card-interactive p-5">
             <div class="text-xs font-mono-label text-[#14D8C4]">IF YOU SAY</div>
             <div class="font-bold text-white mt-1">"Our roadmap needs senior engineers now."</div>
-            <div class="text-xs text-[#9FB3CC] mt-2">&rarr; Dedicated Senior Engineering Pods</div>
+            <div class="text-xs text-[#B6C7DE] mt-2">&rarr; Dedicated Senior Engineering Pods</div>
           </a>
           <a href="/services/custom-ai-erp" (click)="navigate('/services/custom-ai-erp', $event)" class="surface-card surface-card-interactive p-5">
             <div class="text-xs font-mono-label text-[#14D8C4]">IF YOU SAY</div>
             <div class="font-bold text-white mt-1">"Our institution needs one governed system."</div>
-            <div class="text-xs text-[#9FB3CC] mt-2">&rarr; Custom AI-ERP for Institutions</div>
+            <div class="text-xs text-[#B6C7DE] mt-2">&rarr; Custom AI-ERP for Institutions</div>
           </a>
         </div>
 
-        <!-- Service Cards -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div *ngFor="let svc of services" class="surface-card p-7 flex flex-col justify-between gap-6">
             <div class="space-y-3">
               <h2 class="text-2xl font-bold text-white">{{ svc.name }}</h2>
-              <p class="text-sm text-[#C7D6EA]">{{ svc.intro }}</p>
-              <div class="text-xs text-[#9FB3CC] space-y-1.5 pt-2">
+              <p class="text-sm text-[#D3E0F0]">{{ svc.intro }}</p>
+              <div class="text-xs text-[#B6C7DE] space-y-1.5 pt-2">
                 <div><strong class="text-white">Best for:</strong> {{ svc.whoItHelps }}</div>
                 <div><strong class="text-white">Timeline:</strong> {{ svc.typicalTimeline }}</div>
-                <div><strong class="text-white">Indicative:</strong> {{ svc.indicativePricing }}</div>
+                <div><strong class="text-white">Engagement:</strong> {{ svc.engagementNote }}</div>
               </div>
             </div>
             <a [href]="svc.route" (click)="navigate(svc.route, $event)" class="btn-primary w-full">Explore {{ svc.shortName }}</a>
@@ -514,20 +476,27 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">{{ svc.name }}</div>
-            <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">{{ svc.h1 }}</h1>
-            <p class="text-lg text-[#C7D6EA]">{{ svc.intro }}</p>
+            <h1 class="text-[clamp(2rem,4.3vw,3.3rem)] font-extrabold text-white leading-tight">{{ svc.h1 }}</h1>
+            <p class="text-lg text-[#D3E0F0]">{{ svc.intro }}</p>
             <div class="flex flex-wrap gap-3 pt-2">
               <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">{{ svc.ctaLabel }}</a>
               <a href="/work" (click)="navigate('/work', $event)" class="btn-secondary">See Pilot Scenarios</a>
             </div>
           </div>
+
+          <!-- Service Product UI Visual -->
           <div class="lg:col-span-5 surface-card p-5">
-            <img *ngIf="isImageAvailable(svc.image)" [src]="svc.image" (error)="markImageBroken(svc.image)" [alt]="svc.imageAlt" class="w-full aspect-[10/7] object-cover rounded-xl" />
-            <div *ngIf="!isImageAvailable(svc.image)" class="rounded-xl bg-[#071224] border border-sky-300/15 p-6 space-y-3 text-sm">
-              <div class="text-xs font-mono-label text-[#14D8C4]">ENGAGEMENT SNAPSHOT</div>
-              <div><strong class="text-white">Best for:</strong> <span class="text-[#C7D6EA]">{{ svc.whoItHelps }}</span></div>
-              <div><strong class="text-white">Timeline:</strong> <span class="text-[#C7D6EA]">{{ svc.typicalTimeline }}</span></div>
-              <div><strong class="text-white">Indicative:</strong> <span class="text-[#C7D6EA]">{{ svc.indicativePricing }}</span></div>
+            <img *ngIf="isImageAvailable(svc.image)" [src]="svc.image" (error)="markImageBroken(svc.image)" [alt]="svc.imageAlt" width="1000" height="700" loading="lazy" class="w-full aspect-[10/7] object-cover rounded-xl" />
+            <div *ngIf="!isImageAvailable(svc.image)" class="rounded-xl bg-[#071224] border border-sky-300/20 p-5 space-y-3.5 text-xs">
+              <div class="flex items-center justify-between border-b border-sky-300/15 pb-2.5">
+                <span class="font-mono-label text-[#14D8C4] uppercase">Illustrative {{ svc.shortName }} View</span>
+                <span class="text-[#2EE6A8] font-mono-label">Governed</span>
+              </div>
+              <div class="space-y-2">
+                <div class="p-3 rounded-lg bg-[#0D213F] border border-sky-300/15"><strong class="text-white block">Target Users</strong><span class="text-[#D3E0F0]">{{ svc.whoItHelps }}</span></div>
+                <div class="p-3 rounded-lg bg-[#0D213F] border border-sky-300/15"><strong class="text-white block">Typical Timeline</strong><span class="text-[#D3E0F0]">{{ svc.typicalTimeline }}</span></div>
+                <div class="p-3 rounded-lg bg-[#050B18] border border-emerald-400/30"><strong class="text-[#2EE6A8] block">Commercial Model</strong><span class="text-[#D3E0F0]">{{ svc.engagementNote }}</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -535,13 +504,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">Problems we solve</h2>
-            <ul class="space-y-2.5 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2.5 text-sm text-[#D3E0F0]">
               <li *ngFor="let p of svc.problems" class="flex gap-2.5"><i class="fa-solid fa-circle-exclamation text-[#38BDF8] mt-1"></i><span>{{ p }}</span></li>
             </ul>
           </div>
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">What we build &amp; provide</h2>
-            <ul class="space-y-2.5 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2.5 text-sm text-[#D3E0F0]">
               <li *ngFor="let w of svc.whatWeBuild" class="flex gap-2.5"><i class="fa-solid fa-circle-check text-[#14D8C4] mt-1"></i><span>{{ w }}</span></li>
             </ul>
           </div>
@@ -552,7 +521,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div *ngFor="let wf of svc.exampleWorkflows" class="surface-card p-6">
               <h3 class="font-bold text-white mb-2">{{ wf.title }}</h3>
-              <p class="text-sm text-[#C7D6EA]">{{ wf.desc }}</p>
+              <p class="text-sm text-[#D3E0F0]">{{ wf.desc }}</p>
             </div>
           </div>
         </div>
@@ -561,12 +530,12 @@
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">How engagement works</h2>
             <div class="space-y-3 text-sm">
-              <div *ngFor="let st of svc.process"><strong class="text-[#14D8C4]">{{ st.step }}:</strong> <span class="text-[#C7D6EA]">{{ st.desc }}</span></div>
+              <div *ngFor="let st of svc.process"><strong class="text-[#14D8C4]">{{ st.step }}:</strong> <span class="text-[#D3E0F0]">{{ st.desc }}</span></div>
             </div>
           </div>
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">Safeguards &amp; deliverables</h2>
-            <ul class="space-y-2 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2 text-sm text-[#D3E0F0]">
               <li *ngFor="let sg of svc.safeguards" class="flex gap-2.5"><i class="fa-solid fa-shield-halved text-[#2EE6A8] mt-1"></i><span>{{ sg }}</span></li>
             </ul>
           </div>
@@ -574,7 +543,7 @@
 
         <div class="surface-card p-8 text-center space-y-4">
           <h2 class="text-2xl font-bold text-white">Ready to scope {{ svc.shortName }}?</h2>
-          <p class="text-sm text-[#C7D6EA]">{{ svc.indicativePricing }}</p>
+          <p class="text-sm text-[#D3E0F0]">{{ svc.engagementNote }}</p>
           <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">{{ svc.ctaLabel }}</a>
         </div>
       </div>
@@ -587,15 +556,15 @@
       <div class="triovate-container space-y-12">
         <div class="max-w-3xl space-y-4">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Industries</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">Built around how your organisation actually runs</h1>
-          <p class="text-lg text-[#C7D6EA]">Practical AI workflows and custom AI-ERP modules tailored for education, construction, healthcare and multi-branch corporate offices.</p>
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">Built around how your organisation actually runs</h1>
+          <p class="text-lg text-[#D3E0F0]">Practical AI workflows and custom AI-ERP modules tailored for education, construction, healthcare and multi-branch corporate offices.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div *ngFor="let ind of industries" class="surface-card p-7 flex flex-col justify-between gap-5">
             <div class="space-y-3">
               <h2 class="text-2xl font-bold text-white">{{ ind.name }}</h2>
-              <p class="text-sm text-[#C7D6EA]">{{ ind.intro }}</p>
-              <div class="text-xs text-[#9FB3CC]"><strong class="text-white">Pilot starting point:</strong> {{ ind.pilotStartingPoint }}</div>
+              <p class="text-sm text-[#D3E0F0]">{{ ind.intro }}</p>
+              <div class="text-xs text-[#B6C7DE]"><strong class="text-white">Pilot starting point:</strong> {{ ind.pilotStartingPoint }}</div>
             </div>
             <a [href]="ind.route" (click)="navigate(ind.route, $event)" class="btn-secondary w-fit">Explore {{ ind.name }} &rarr;</a>
           </div>
@@ -604,28 +573,39 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ROUTES 5a–5d: INDUSTRY DETAIL PAGES -->
+    <!-- ROUTES 5a–5d: INDUSTRY DETAIL PAGES (WITH PRODUCT UI MOCKUP) -->
     <!-- =================================================================== -->
     <section *ngIf="getActiveIndustry() as ind" class="section-pad">
       <div class="triovate-container space-y-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">{{ ind.name }}</div>
-            <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">{{ ind.h1 }}</h1>
-            <p class="text-lg text-[#C7D6EA]">{{ ind.intro }}</p>
+            <h1 class="text-[clamp(2rem,4.3vw,3.3rem)] font-extrabold text-white leading-tight">{{ ind.h1 }}</h1>
+            <p class="text-lg text-[#D3E0F0]">{{ ind.intro }}</p>
             <div class="flex flex-wrap gap-3">
               <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
               <a href="/work" (click)="navigate('/work', $event)" class="btn-secondary">See Pilot Scenarios</a>
             </div>
           </div>
+
+          <!-- Industry Product UI Mockup + Target Benchmarks -->
           <div class="lg:col-span-5 surface-card p-5 space-y-4">
-            <img *ngIf="isImageAvailable(ind.image)" [src]="ind.image" (error)="markImageBroken(ind.image)" [alt]="ind.imageAlt" class="w-full aspect-[10/7] object-cover rounded-xl" />
+            <img *ngIf="isImageAvailable(ind.image)" [src]="ind.image" (error)="markImageBroken(ind.image)" [alt]="ind.imageAlt" width="1000" height="700" loading="lazy" class="w-full aspect-[10/7] object-cover rounded-xl" />
+            <div *ngIf="!isImageAvailable(ind.image)" class="rounded-xl bg-[#071224] border border-sky-300/20 p-4 space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-sky-300/15 pb-2">
+                <span class="font-mono-label text-[#14D8C4] uppercase">{{ ind.name }} Module Preview</span>
+                <span class="text-[#B6C7DE] font-mono-label">Illustrative UI</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div *ngFor="let mod of ind.modules" class="p-2.5 rounded-lg bg-[#0D213F] border border-sky-300/15 text-white font-medium">{{ mod }}</div>
+              </div>
+            </div>
             <div class="text-xs font-mono-label text-[#14D8C4]">TARGET PILOT BENCHMARKS (ILLUSTRATIVE)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
-              <div *ngFor="let bm of ind.targetBenchmarks" class="p-3.5 rounded-xl bg-[#071224] border border-sky-300/15">
-                <div class="text-xs text-[#9FB3CC]">{{ bm.label }}</div>
-                <div class="text-xl font-extrabold text-[#2EE6A8] font-mono-label">{{ bm.value }}</div>
-                <div class="text-xs text-[#9FB3CC]">{{ bm.note }}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+              <div *ngFor="let bm of ind.targetBenchmarks" class="p-3 rounded-xl bg-[#071224] border border-sky-300/15">
+                <div class="text-xs text-[#B6C7DE]">{{ bm.label }}</div>
+                <div class="text-lg font-extrabold text-[#2EE6A8] font-mono-label">{{ bm.value }}</div>
+                <div class="text-xs text-[#B6C7DE]">{{ bm.note }}</div>
               </div>
             </div>
           </div>
@@ -634,13 +614,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">Daily operational pains</h2>
-            <ul class="space-y-2.5 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2.5 text-sm text-[#D3E0F0]">
               <li *ngFor="let p of ind.pains" class="flex gap-2.5"><i class="fa-solid fa-circle-exclamation text-[#38BDF8] mt-1"></i><span>{{ p }}</span></li>
             </ul>
           </div>
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">Workflows we automate</h2>
-            <ul class="space-y-2.5 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2.5 text-sm text-[#D3E0F0]">
               <li *ngFor="let w of ind.workflows" class="flex gap-2.5"><i class="fa-solid fa-circle-check text-[#14D8C4] mt-1"></i><span>{{ w }}</span></li>
             </ul>
           </div>
@@ -649,13 +629,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">Modules &amp; capabilities</h2>
-            <ul class="space-y-2 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2 text-sm text-[#D3E0F0]">
               <li *ngFor="let m of ind.modules">&bull; {{ m }}</li>
             </ul>
           </div>
           <div class="surface-card p-7">
             <h2 class="text-xl font-bold text-white mb-4">Sector safeguards</h2>
-            <ul class="space-y-2 text-sm text-[#C7D6EA]">
+            <ul class="space-y-2 text-sm text-[#D3E0F0]">
               <li *ngFor="let s of ind.safeguards" class="flex gap-2.5"><i class="fa-solid fa-shield-halved text-[#2EE6A8] mt-1"></i><span>{{ s }}</span></li>
             </ul>
           </div>
@@ -663,7 +643,7 @@
 
         <div class="surface-card p-8 text-center space-y-4">
           <h2 class="text-2xl font-bold text-white">Recommended starting pilot</h2>
-          <p class="text-sm text-[#C7D6EA] max-w-2xl mx-auto">{{ ind.pilotStartingPoint }}</p>
+          <p class="text-sm text-[#D3E0F0] max-w-2xl mx-auto">{{ ind.pilotStartingPoint }}</p>
           <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
         </div>
       </div>
@@ -676,17 +656,16 @@
       <div class="triovate-container space-y-10">
         <div class="max-w-3xl space-y-4">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Work &amp; Pilot Scenarios</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">Pilot scenarios we can start with</h1>
-          <div class="p-4 rounded-xl bg-[#0D213F] border border-[#14D8C4]/40 text-sm text-[#C7D6EA]">
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">Pilot scenarios we can start with</h1>
+          <div class="p-4 rounded-xl bg-[#0D213F] border border-[#14D8C4]/40 text-sm text-[#D3E0F0]">
             <strong class="text-white">Transparency note:</strong> These are illustrative pilot scenarios and target benchmarks based on common operational workflows. Measured client results are published only with explicit client permission.
           </div>
         </div>
 
-        <!-- Filter Chips -->
         <div class="flex flex-wrap gap-2">
           <button *ngFor="let f of ['All', 'Education', 'Enterprise Ops', 'Construction', 'Healthcare']" type="button"
                   (click)="workFilter.set($any(f))"
-                  [ngClass]="workFilter() === f ? 'bg-[#14D8C4] text-[#050B18] font-bold' : 'bg-[#0D213F] text-[#C7D6EA] border border-sky-300/20'"
+                  [ngClass]="workFilter() === f ? 'bg-[#14D8C4] text-[#050B18] font-bold' : 'bg-[#0D213F] text-[#D3E0F0] border border-sky-300/20'"
                   class="px-4 py-2 rounded-full text-xs font-mono-label cursor-pointer">
             {{ f }}
           </button>
@@ -696,13 +675,13 @@
           <div *ngFor="let sc of getFilteredScenarios()" class="surface-card p-7 space-y-3">
             <div class="flex items-center justify-between text-xs font-mono-label">
               <span class="text-[#14D8C4]">{{ sc.sector }}</span>
-              <span class="text-[#9FB3CC]">Illustrative Pilot &bull; {{ sc.typicalPilot }}</span>
+              <span class="text-[#B6C7DE]">Illustrative Pilot &bull; {{ sc.typicalPilot }}</span>
             </div>
             <h2 class="text-xl font-bold text-white">{{ sc.title }}</h2>
-            <p class="text-sm text-[#C7D6EA]"><strong class="text-white">Problem:</strong> {{ sc.problem }}</p>
-            <p class="text-sm text-[#C7D6EA]"><strong class="text-white">Workflow:</strong> {{ sc.workflow }}</p>
-            <p class="text-sm text-[#C7D6EA]"><strong class="text-white">Systems connected:</strong> {{ sc.systems.join(', ') }}</p>
-            <p class="text-sm text-[#C7D6EA]"><strong class="text-white">Human controls:</strong> {{ sc.humanControls }}</p>
+            <p class="text-sm text-[#D3E0F0]"><strong class="text-white">Problem:</strong> {{ sc.problem }}</p>
+            <p class="text-sm text-[#D3E0F0]"><strong class="text-white">Workflow:</strong> {{ sc.workflow }}</p>
+            <p class="text-sm text-[#D3E0F0]"><strong class="text-white">Systems connected:</strong> {{ sc.systems.join(', ') }}</p>
+            <p class="text-sm text-[#D3E0F0]"><strong class="text-white">Human controls:</strong> {{ sc.humanControls }}</p>
             <p class="text-xs font-mono-label text-[#2EE6A8] pt-1">{{ sc.targetBenchmark }}</p>
           </div>
         </div>
@@ -716,35 +695,34 @@
       <div class="triovate-container space-y-12">
         <div class="max-w-3xl space-y-4">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">About TriovateAI</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">Enterprise discipline. Startup agility.</h1>
-          <p class="text-lg text-[#C7D6EA]">
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">Enterprise discipline. Startup agility.</h1>
+          <p class="text-lg text-[#D3E0F0]">
             TriovateAI was created to help organisations gain practical AI outcomes without long replacement programmes. From Hyderabad, we serve businesses and institutions in India and globally with agreed working-hours overlap.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7 surface-card p-8 space-y-4">
+          <div class="lg:col-span-7 surface-card p-7 sm:p-8 space-y-4">
             <h2 class="text-2xl font-bold text-white">Principal Leadership &amp; Governance</h2>
-            <p class="text-sm text-[#C7D6EA] leading-relaxed">
-              Engagements are governed directly by principal architects with 25+ years of enterprise delivery experience. Founders remain anonymous publicly for now; clients receive named engagement leads, clear escalation paths and governance contacts during onboarding.
+            <p class="text-sm text-[#D3E0F0] leading-relaxed">
+              Engagements are governed directly by senior principal architects with deep enterprise delivery experience. Founders remain anonymous publicly for now; clients receive named engagement leads, clear escalation paths and governance contacts during onboarding.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 text-sm">
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Business outcomes first</strong><span class="text-[#9FB3CC]">Technology serves measurable operational clarity.</span></div>
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Pilot before scale</strong><span class="text-[#9FB3CC]">Start with one workflow, prove value, then expand.</span></div>
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Human control</strong><span class="text-[#9FB3CC]">Your team approves sensitive decisions.</span></div>
-              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Client IP ownership</strong><span class="text-[#9FB3CC]">Custom deliverables belong to you per contract.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Business outcomes first</strong><span class="text-[#B6C7DE]">Technology serves measurable operational clarity.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Pilot before scale</strong><span class="text-[#B6C7DE]">Start with one workflow, prove value, then expand.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Human control</strong><span class="text-[#B6C7DE]">Your team approves sensitive decisions.</span></div>
+              <div class="p-4 rounded-xl bg-[#050B18] border border-sky-300/15"><strong class="text-white block">Client IP ownership</strong><span class="text-[#B6C7DE]">Custom deliverables belong to you per contract.</span></div>
             </div>
           </div>
 
-          <div class="lg:col-span-5 surface-card p-8 space-y-4 text-sm">
+          <div class="lg:col-span-5 surface-card p-7 sm:p-8 space-y-4 text-sm">
             <h2 class="text-xl font-bold text-white">Company Transparency</h2>
-            <div><strong class="text-white block">Legal Entity:</strong> <span class="text-[#C7D6EA]">{{ site.companyName }}</span></div>
-	    <div><strong class="text-white block">MCA CIN:</strong> <span class="font-mono-label text-[#14D8C4]">{{ site.cin }}</span></div>
-            <div><strong class="text-white block">Registered Office:</strong> <span class="text-[#C7D6EA]">{{ site.address }}</span></div>
+            <div><strong class="text-white block">Legal Entity:</strong> <span class="text-[#D3E0F0]">{{ site.companyName }}</span></div>
+            <div><strong class="text-white block">MCA CIN:</strong> <span class="font-mono-label text-[#14D8C4]">{{ site.cin }}</span></div>
+            <div><strong class="text-white block">Registered Office:</strong> <span class="text-[#D3E0F0]">{{ site.address }}</span></div>
             <div><strong class="text-white block">Enquiries:</strong> <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a></div>
             <div><strong class="text-white block">Careers:</strong> <a [href]="'mailto:' + site.careersEmail" class="text-[#14D8C4] underline">{{ site.careersEmail }}</a></div>
             <div><strong class="text-white block">LinkedIn:</strong> <a [href]="site.linkedinHref" target="_blank" rel="noopener noreferrer" class="text-[#38BDF8] underline">TriovateAI Company Page</a></div>
-            <!-- CONTENT-TO-SUPPLY: Add MCA CIN / GSTIN / MSME registration numbers here once confirmed for public display -->
             <div class="pt-3 flex flex-wrap gap-3">
               <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
               <a href="/careers" (click)="navigate('/careers', $event)" class="btn-secondary">Careers</a>
@@ -761,20 +739,20 @@
       <div class="triovate-container space-y-10">
         <div class="max-w-3xl space-y-4">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Security &amp; Governance</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">AI you can govern, audit and trust</h1>
-          <p class="text-lg text-[#C7D6EA]">We design AI workflows with least-privilege access, human approval for sensitive actions, source citations, audit logs and clear IP ownership. Final architecture depends on your systems, data sensitivity and contract.</p>
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">AI you can govern, audit and trust</h1>
+          <p class="text-lg text-[#D3E0F0]">We design AI workflows with least-privilege access, human approval for sensitive actions, source citations, audit logs and clear IP ownership. Final architecture depends on your systems, data sensitivity and contract.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
-          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Least-privilege access</h2><p class="text-[#C7D6EA]">Integrations receive only the permissions needed for the agreed workflow, aligned to your existing role structure.</p></div>
-          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Human approval</h2><p class="text-[#C7D6EA]">Financial entries, external communications and exception cases pause for explicit staff review.</p></div>
-          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Source citations</h2><p class="text-[#C7D6EA]">Document search assistants show the exact approved file and passage used to answer each query.</p></div>
-          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Audit logs</h2><p class="text-[#C7D6EA]">Every automated action, approval and escalation is recorded for operational review.</p></div>
-          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Client IP ownership</h2><p class="text-[#C7D6EA]">Custom code and workflow configurations are built for 100% client IP ownership, subject to contract.</p></div>
-          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Private deployment options</h2><p class="text-[#C7D6EA]">Where feasible, systems can be deployed inside your controlled cloud environment with agreed backup and monitoring rules.</p></div>
+          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Least-privilege access</h2><p class="text-[#D3E0F0]">Integrations receive only the permissions needed for the agreed workflow, aligned to your existing role structure.</p></div>
+          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Human approval</h2><p class="text-[#D3E0F0]">Financial entries, external communications and exception cases pause for explicit staff review.</p></div>
+          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Source citations</h2><p class="text-[#D3E0F0]">Document search assistants show the exact approved file and passage used to answer each query.</p></div>
+          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Audit logs</h2><p class="text-[#D3E0F0]">Every automated action, approval and escalation is recorded for operational review.</p></div>
+          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Client IP ownership</h2><p class="text-[#D3E0F0]">Custom code and workflow configurations are built for 100% client IP ownership, subject to contract.</p></div>
+          <div class="surface-card p-6"><h2 class="font-bold text-white text-base mb-2">Private deployment options</h2><p class="text-[#D3E0F0]">Where feasible, systems can be deployed inside your controlled cloud environment with agreed backup and monitoring rules.</p></div>
         </div>
 
-        <div class="surface-card p-7 text-sm text-[#C7D6EA] space-y-2">
+        <div class="surface-card p-7 text-sm text-[#D3E0F0] space-y-2">
           <h2 class="text-lg font-bold text-white">Honesty on certifications</h2>
           <p>We do not display third-party certification badges that we do not hold. Security commitments, data handling boundaries and subprocessor lists are documented in writing in each client proposal and contract.</p>
           <p>Security enquiries or responsible disclosures: <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a></p>
@@ -788,15 +766,15 @@
     <section *ngIf="currentRoute() === '/insights'" class="section-pad">
       <div class="triovate-container space-y-10">
         <div class="max-w-3xl space-y-4">
-          <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Insights</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">Practical notes for business and institution leaders</h1>
-          <p class="text-lg text-[#C7D6EA]">Plain-language guides on starting safe AI pilots, structuring senior engineering pods and evaluating custom AI-ERP.</p>
+          <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Insights &amp; Guides</div>
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">Practical notes for business and institution leaders</h1>
+          <p class="text-lg text-[#D3E0F0]">Plain-language guides on starting safe AI pilots, structuring senior engineering pods and evaluating custom AI-ERP.</p>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <button *ngFor="let c of ['All', 'AI Automation', 'Operations', 'Engineering Pods', 'AI-ERP']" type="button"
                   (click)="insightFilter.set($any(c))"
-                  [ngClass]="insightFilter() === c ? 'bg-[#14D8C4] text-[#050B18] font-bold' : 'bg-[#0D213F] text-[#C7D6EA] border border-sky-300/20'"
+                  [ngClass]="insightFilter() === c ? 'bg-[#14D8C4] text-[#050B18] font-bold' : 'bg-[#0D213F] text-[#D3E0F0] border border-sky-300/20'"
                   class="px-4 py-2 rounded-full text-xs font-mono-label cursor-pointer">
             {{ c }}
           </button>
@@ -805,29 +783,28 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <article *ngFor="let guide of getFilteredInsights()" class="surface-card p-6 flex flex-col justify-between gap-5">
             <div class="space-y-2.5">
-              <div class="text-xs font-mono-label text-[#14D8C4]">{{ guide.category }} &bull; {{ guide.readingTime }}</div>
+              <div class="text-xs font-mono-label text-[#14D8C4]">{{ guide.category }} &bull; {{ guide.readingTime }} &bull; {{ guide.publishedDate }}</div>
               <h2 class="text-xl font-bold text-white">{{ guide.title }}</h2>
-              <p class="text-sm text-[#C7D6EA]">{{ guide.summary }}</p>
+              <p class="text-sm text-[#D3E0F0]">{{ guide.summary }}</p>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-sky-300/15 text-xs">
-              <span class="text-[#9FB3CC]">By TriovateAI Team</span>
+              <span class="text-[#B6C7DE]">By TriovateAI Team</span>
               <button type="button" (click)="activeGuide.set(guide)" class="font-bold text-[#14D8C4] hover:underline cursor-pointer">Read guide &rarr;</button>
             </div>
           </article>
         </div>
 
-        <!-- Expanded Guide Reader -->
-        <div *ngIf="activeGuide() as g" class="surface-card p-8 space-y-5 border-[#14D8C4]/50">
+        <div *ngIf="activeGuide() as g" class="surface-card p-7 sm:p-8 space-y-5 border-[#14D8C4]/50">
           <div class="flex items-start justify-between gap-4 border-b border-sky-300/15 pb-4">
             <div>
-              <div class="text-xs font-mono-label text-[#14D8C4]">{{ g.category }} &bull; {{ g.readingTime }} &bull; TriovateAI Team</div>
+              <div class="text-xs font-mono-label text-[#14D8C4]">{{ g.category }} &bull; {{ g.readingTime }} &bull; {{ g.publishedDate }} &bull; TriovateAI Team</div>
               <h2 class="text-2xl font-bold text-white mt-1">{{ g.title }}</h2>
             </div>
-            <button type="button" (click)="activeGuide.set(null)" aria-label="Close guide" class="text-[#9FB3CC] hover:text-white p-2 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <button type="button" (click)="activeGuide.set(null)" aria-label="Close guide" class="text-[#B6C7DE] hover:text-white p-2 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
           </div>
           <div *ngFor="let sec of g.sections" class="space-y-1.5">
             <h3 class="text-lg font-bold text-white">{{ sec.heading }}</h3>
-            <p class="text-sm text-[#C7D6EA] leading-relaxed">{{ sec.body }}</p>
+            <p class="text-sm text-[#D3E0F0] leading-relaxed">{{ sec.body }}</p>
           </div>
         </div>
       </div>
@@ -840,18 +817,18 @@
       <div class="triovate-container max-w-4xl space-y-10">
         <div class="space-y-4">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Careers</div>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-extrabold text-white leading-tight">Build practical AI with senior engineers</h1>
-          <p class="text-lg text-[#C7D6EA]">We look for engineers and problem-solvers who care about business outcomes, clean architecture, security and clear communication.</p>
+          <h1 class="text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold text-white leading-tight">Build practical AI with senior engineers</h1>
+          <p class="text-lg text-[#D3E0F0]">We look for engineers and problem-solvers who care about business outcomes, clean architecture, security and clear communication.</p>
         </div>
 
         <div class="surface-card p-8 space-y-4">
           <h2 class="text-xl font-bold text-white">Open roles</h2>
-          <p class="text-sm text-[#C7D6EA]">
+          <p class="text-sm text-[#D3E0F0]">
             No open roles are listed right now. If your experience fits senior software engineering, AI workflow automation, or AI-ERP delivery, write to
             <a [href]="'mailto:' + site.careersEmail" class="text-[#14D8C4] underline font-semibold">{{ site.careersEmail }}</a>
             with your profile and areas of strength.
           </p>
-          <p class="text-xs text-[#9FB3CC]">
+          <p class="text-xs text-[#B6C7DE]">
             Privacy notice: We will use your application details only to assess suitability and contact you about opportunities. See our
             <a href="/privacy" (click)="navigate('/privacy', $event)" class="text-[#14D8C4] underline">Privacy Policy</a>.
           </p>
@@ -860,26 +837,26 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 11: CONTACT & OUTLOOK DISCOVERY BOOKING (/contact) -->
+    <!-- ROUTE 11: CONTACT & CALENDAR-INVITE BOOKING (/contact — 360px SAFE) -->
     <!-- =================================================================== -->
-    <section *ngIf="currentRoute() === '/contact'" class="section-pad">
+    <section *ngIf="currentRoute() === '/contact'" class="section-pad pb-28 sm:pb-20">
       <div class="triovate-container">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5 space-y-6">
-            <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Contact &amp; Booking</div>
-            <h1 class="text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold text-white leading-tight">Book a discovery call</h1>
-            <p class="text-[#C7D6EA]">Tell us one repetitive workflow, pod requirement, or AI-ERP goal. We will review your note and meet for a focused 30-minute discovery call.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6 min-w-0">
+            <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Contact &amp; Calendar-Invite Booking</div>
+            <h1 class="text-[clamp(2rem,4.2vw,3.1rem)] font-extrabold text-white leading-tight">Book a discovery call</h1>
+            <p class="text-[#D3E0F0]">Tell us one repetitive workflow, pod requirement, or AI-ERP goal. Choose your preferred slot to generate an Outlook calendar invite or download an .ICS file.</p>
 
             <div class="surface-card p-6 space-y-3 text-sm">
               <div class="text-xs font-mono-label text-[#14D8C4]">WHAT HAPPENS NEXT</div>
-              <ol class="space-y-2 text-[#C7D6EA] list-decimal list-inside">
-                <li>We review your workflow or engineering scope.</li>
-                <li>30-minute discovery call with senior leadership.</li>
-                <li>Written pilot, pod, or AI-ERP options with safeguards and indicative investment.</li>
+              <ol class="space-y-2 text-[#D3E0F0] list-decimal list-inside">
+                <li>You generate and send the calendar invite to {{ site.email }}.</li>
+                <li>We meet for a focused 30-minute workflow discovery call.</li>
+                <li>We share written pilot, pod, or AI-ERP options with safeguards.</li>
               </ol>
             </div>
 
-            <div class="surface-card p-6 space-y-2.5 text-sm text-[#C7D6EA]">
+            <div class="surface-card p-6 space-y-2.5 text-sm text-[#D3E0F0]">
               <div><strong class="text-white">Email:</strong> <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a></div>
               <div><strong class="text-white">Phone / WhatsApp:</strong> <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="text-[#2EE6A8] underline">{{ site.phoneDisplay }}</a></div>
               <div><strong class="text-white">Office:</strong> {{ site.address }}</div>
@@ -887,31 +864,31 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 surface-card p-6 sm:p-8">
+          <div class="lg:col-span-7 surface-card p-5 sm:p-8 overflow-hidden min-w-0">
             <form (ngSubmit)="submitOutlookDiscoveryBooking()" class="space-y-4" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="c-name" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">Your name *</label>
+                <div class="min-w-0">
+                  <label for="c-name" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">Your name *</label>
                   <input id="c-name" type="text" [(ngModel)]="booking.fullName" name="fullName" autocomplete="name" required
-                         class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm" />
+                         class="w-full h-12 px-3.5 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm" />
                 </div>
-                <div>
-                  <label for="c-email" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">Work email *</label>
+                <div class="min-w-0">
+                  <label for="c-email" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">Work email *</label>
                   <input id="c-email" type="email" [(ngModel)]="booking.workEmail" name="workEmail" autocomplete="email" required
-                         class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm" />
+                         class="w-full h-12 px-3.5 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="c-company" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">Company or institution *</label>
+                <div class="min-w-0">
+                  <label for="c-company" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">Company or institution *</label>
                   <input id="c-company" type="text" [(ngModel)]="booking.company" name="company" autocomplete="organization" required
-                         class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm" />
+                         class="w-full h-12 px-3.5 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm" />
                 </div>
-                <div>
-                  <label for="c-interest" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">I am interested in *</label>
+                <div class="min-w-0">
+                  <label for="c-interest" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">I am interested in *</label>
                   <select id="c-interest" [(ngModel)]="booking.interest" name="interest"
-                          class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm">
+                          class="w-full h-12 px-3.5 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm">
                     <option value="AI Automation on Existing Systems">AI Automation on Existing Systems</option>
                     <option value="Dedicated Senior Engineering Pod">Dedicated Senior Engineering Pod</option>
                     <option value="Custom AI-ERP">Custom AI-ERP</option>
@@ -923,20 +900,20 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label for="c-date" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">Preferred date (optional)</label>
-                  <input id="c-date" type="date" [(ngModel)]="booking.date" name="date"
-                         class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm font-mono-label" />
+                <div class="min-w-0">
+                  <label for="c-date" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">Preferred date *</label>
+                  <input id="c-date" type="date" [(ngModel)]="booking.date" name="date" required
+                         class="w-full h-12 px-3 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm font-mono-label" />
                 </div>
-                <div>
-                  <label for="c-time" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">Time ({{ booking.timezone }})</label>
-                  <input id="c-time" type="time" [(ngModel)]="booking.time" name="time"
-                         class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm font-mono-label" />
+                <div class="min-w-0">
+                  <label for="c-time" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">Time ({{ booking.timezone }}) *</label>
+                  <input id="c-time" type="time" [(ngModel)]="booking.time" name="time" required
+                         class="w-full h-12 px-3 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm font-mono-label" />
                 </div>
-                <div>
-                  <label for="c-dur" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">Duration</label>
+                <div class="min-w-0">
+                  <label for="c-dur" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">Duration</label>
                   <select id="c-dur" [(ngModel)]="booking.durationMinutes" name="duration"
-                          class="w-full h-12 px-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm font-mono-label">
+                          class="w-full h-12 px-3 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm font-mono-label">
                     <option [ngValue]="15">15 min</option>
                     <option [ngValue]="30">30 min</option>
                     <option [ngValue]="45">45 min</option>
@@ -945,11 +922,11 @@
                 </div>
               </div>
 
-              <div>
-                <label for="c-purpose" class="block text-xs font-semibold text-[#C7D6EA] mb-1.5">How can we help? *</label>
+              <div class="min-w-0">
+                <label for="c-purpose" class="block text-xs font-semibold text-[#D3E0F0] mb-1.5">How can we help? *</label>
                 <textarea id="c-purpose" rows="4" [(ngModel)]="booking.purpose" name="purpose" required
                           placeholder="Briefly describe the workflow, pod need, or AI-ERP scope. Please do not include confidential or personal data."
-                          class="w-full p-4 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm"></textarea>
+                          class="w-full p-3.5 rounded-xl bg-[#050B18] border border-sky-300/25 text-white text-sm"></textarea>
               </div>
 
               <div *ngIf="bookingStatus() as st" role="alert"
@@ -961,7 +938,7 @@
               <div class="flex flex-col sm:flex-row gap-3 pt-1">
                 <button type="submit" class="btn-primary flex-1">
                   <i class="fa-brands fa-microsoft"></i>
-                  <span>Book a Discovery Call (Outlook)</span>
+                  <span>Open Outlook Calendar Invite</span>
                 </button>
                 <button type="button" (click)="downloadIcsInvite()" class="btn-secondary">
                   <i class="fa-solid fa-calendar-plus text-[#14D8C4]"></i>
@@ -969,8 +946,8 @@
                 </button>
               </div>
 
-              <p class="text-xs text-[#9FB3CC]">
-                We will use your details only to respond to your enquiry and arrange the call. See our
+              <p class="text-xs text-[#B6C7DE] leading-relaxed">
+                Calendar-invite booking creates a draft invite between your email and {{ site.email }}. We use your details only to arrange the call. See our
                 <a href="/privacy" (click)="navigate('/privacy', $event)" class="text-[#14D8C4] underline">Privacy Policy</a>.
               </p>
             </form>
@@ -986,14 +963,13 @@
       <div class="triovate-container space-y-8">
         <div class="max-w-3xl space-y-3">
           <div class="text-xs font-mono-label uppercase tracking-widest text-[#14D8C4]">Interactive Voice Demo</div>
-          <h1 class="text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold text-white">Try Trio, our AI voice assistant</h1>
-          <p class="text-[#C7D6EA]">Ask Trio about AI automation on existing systems, senior engineering pods, custom AI-ERP, pilot timelines, or booking a discovery call.</p>
-          <p class="text-xs text-[#9FB3CC] p-3.5 rounded-xl bg-[#0D213F] border border-sky-300/20">
+          <h1 class="text-[clamp(2rem,4.2vw,3.1rem)] font-extrabold text-white">Try Trio, our AI voice assistant</h1>
+          <p class="text-[#D3E0F0]">Ask Trio about AI automation on existing systems, senior engineering pods, custom AI-ERP, pilot timelines, or booking a discovery call.</p>
+          <p class="text-xs text-[#B6C7DE] p-3.5 rounded-xl bg-[#0D213F] border border-sky-300/20">
             <strong>Microphone &amp; privacy note:</strong> Your browser will ask for microphone permission when starting voice mode. Please do not share confidential, personal, or financial information with the demo.
           </p>
         </div>
 
-        <!-- Preserved Existing Trio Voice Component -->
         <div class="surface-card p-4 sm:p-6 overflow-hidden">
           <app-demo></app-demo>
         </div>
@@ -1001,26 +977,25 @@
         <div class="surface-card p-6 flex flex-wrap items-center justify-between gap-4 text-sm">
           <div>
             <strong class="text-white">Prefer text or a direct call?</strong>
-            <span class="text-[#C7D6EA] ml-1">Book a 30-minute workflow review with our team.</span>
+            <span class="text-[#D3E0F0] ml-1">Book a 30-minute workflow review with our team.</span>
           </div>
           <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
         </div>
       </div>
     </section>
 
-        <!-- =================================================================== -->
-    <!-- ROUTE 13a: PRIVACY POLICY (/privacy) -->
+    <!-- =================================================================== -->
+    <!-- ROUTES 13a–13c: LEGAL PAGES (/privacy, /terms, /cookies) -->
     <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/privacy'" class="section-pad">
-      <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#C7D6EA]">
+      <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#D3E0F0]">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Privacy Policy</h1>
-        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }} &bull; MCA CIN: {{ site.cin }}</p>
+        <p class="text-xs font-mono-label text-[#B6C7DE]">Last updated: {{ site.legalLastUpdated }} &bull; MCA CIN: {{ site.cin }}</p>
         <div class="surface-card p-7 space-y-5 leading-relaxed">
           <div>
             <h2 class="text-lg font-bold text-white mb-1.5">1. Entity &amp; Scope</h2>
             <p>This Privacy Policy explains how <strong class="text-white">{{ site.companyName }}</strong> (Corporate Identification Number: <span class="font-mono-label text-[#14D8C4]">{{ site.cin }}</span>), with its registered office at {{ site.address }}, collects, uses, stores and protects personal data when you visit {{ site.domain }}, submit an enquiry, book a discovery call, or use the Trio voice demo. We handle personal data in alignment with applicable Indian data protection principles, including the Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
           </div>
-
           <div>
             <h2 class="text-lg font-bold text-white mb-1.5">2. Information We Collect</h2>
             <ul class="list-disc list-inside space-y-1">
@@ -1029,63 +1004,43 @@
               <li><strong class="text-white">Technical &amp; Preference Data:</strong> Essential browser storage for your cookie consent choice, and optional aggregated analytics only if enabled and consented to.</li>
             </ul>
           </div>
-
           <div>
             <h2 class="text-lg font-bold text-white mb-1.5">3. Purpose &amp; Lawful Use</h2>
             <p>We use your information strictly to respond to business enquiries, schedule requested discovery calls (including generating Outlook calendar drafts or .ICS files), evaluate career applications sent to {{ site.careersEmail }}, and maintain website security. We do not sell, rent, or trade personal data to third parties, and we do not use client enquiries to train public AI models.</p>
           </div>
-
           <div>
-            <h2 class="text-lg font-bold text-white mb-1.5">4. Data Sharing &amp; Storage</h2>
-            <p>Information may be processed by trusted infrastructure providers (such as web hosting, email, or calendar services) strictly for operating our website and communications, under appropriate confidentiality and security obligations. We retain enquiry records only as long as reasonably necessary for business communication or statutory compliance.</p>
-          </div>
-
-          <div>
-            <h2 class="text-lg font-bold text-white mb-1.5">5. Your Rights &amp; Grievance Contact</h2>
-            <p>You may request access to, correction of, or deletion of your personal data, or withdraw consent at any time, by emailing our Privacy &amp; Grievance Contact at <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a>. We aim to acknowledge and address valid requests promptly.</p>
+            <h2 class="text-lg font-bold text-white mb-1.5">4. Your Rights &amp; Grievance Contact</h2>
+            <p>You may request access to, correction of, or deletion of your personal data, or withdraw consent at any time, by emailing our Privacy &amp; Grievance Contact at <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- ROUTE 13b: TERMS OF USE (/terms) -->
-    <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/terms'" class="section-pad">
-      <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#C7D6EA]">
+      <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#D3E0F0]">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Terms of Use</h1>
-        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }} &bull; MCA CIN: {{ site.cin }}</p>
+        <p class="text-xs font-mono-label text-[#B6C7DE]">Last updated: {{ site.legalLastUpdated }} &bull; MCA CIN: {{ site.cin }}</p>
         <div class="surface-card p-7 space-y-5 leading-relaxed">
           <div>
             <h2 class="text-lg font-bold text-white mb-1.5">1. Informational Purpose Only</h2>
-            <p>Content on {{ site.domain }} is provided by <strong class="text-white">{{ site.companyName }}</strong> (CIN: {{ site.cin }}) for general business information. Nothing on this website constitutes a binding commercial offer, fixed quote, or performance guarantee. Indicative pricing, timelines and target pilot benchmarks are illustrative until confirmed in a mutually signed Statement of Work (SOW) or Master Services Agreement (MSA).</p>
+            <p>Content on {{ site.domain }} is provided by <strong class="text-white">{{ site.companyName }}</strong> (CIN: {{ site.cin }}) for general business information. Nothing on this website constitutes a binding commercial offer, fixed quote, or performance guarantee. Timelines and target pilot benchmarks are illustrative until confirmed in a mutually signed Statement of Work (SOW) or Master Services Agreement (MSA).</p>
           </div>
-
           <div>
             <h2 class="text-lg font-bold text-white mb-1.5">2. Acceptable Use &amp; Trio Demo Limitations</h2>
             <p>You agree not to misuse this website, attempt unauthorised access, or submit unlawful or confidential third-party data. The Trio voice assistant is an informational demonstration tool and does not provide legal, medical, financial, or binding contractual advice.</p>
           </div>
-
           <div>
-            <h2 class="text-lg font-bold text-white mb-1.5">3. Intellectual Property</h2>
-            <p>All website copy, branding, diagrams and design assets belong to {{ site.companyName }}. Intellectual property ownership for custom client software, AI workflows and engineering deliverables is governed exclusively by the signed client contract.</p>
-          </div>
-
-          <div>
-            <h2 class="text-lg font-bold text-white mb-1.5">4. Governing Law &amp; Jurisdiction</h2>
-            <p>These Terms are governed by the laws of India. Any disputes arising from use of this website are subject to the exclusive jurisdiction of the competent courts in {{ site.jurisdiction }}.</p>
+            <h2 class="text-lg font-bold text-white mb-1.5">3. Intellectual Property &amp; Governing Law</h2>
+            <p>Website copy, branding and visual assets belong to {{ site.companyName }}. Custom client deliverables are governed exclusively by signed client agreements. These Terms are governed by the laws of India, subject to the jurisdiction of competent courts in {{ site.jurisdiction }}.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- ROUTE 13c: COOKIE & DATA NOTICE (/cookies) -->
-    <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/cookies'" class="section-pad">
-      <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#C7D6EA]">
+      <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#D3E0F0]">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Cookie &amp; Data Notice</h1>
-        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }}</p>
+        <p class="text-xs font-mono-label text-[#B6C7DE]">Last updated: {{ site.legalLastUpdated }}</p>
         <div class="surface-card p-7 space-y-4 leading-relaxed">
           <h2 class="text-lg font-bold text-white">1. Essential Storage vs. Optional Analytics</h2>
           <p>We use essential browser storage solely to remember your cookie consent preference. Optional analytics scripts are not loaded unless configured and explicitly accepted by you.</p>
@@ -1094,7 +1049,7 @@
             <button type="button" (click)="setCookieConsent('accepted')" class="btn-primary !min-h-[40px] !text-xs">Accept optional analytics</button>
             <button type="button" (click)="setCookieConsent('rejected')" class="btn-secondary !min-h-[40px] !text-xs">Reject optional analytics</button>
           </div>
-          <p class="text-xs text-[#9FB3CC]">Current preference: <strong class="text-white">{{ cookieConsent() }}</strong></p>
+          <p class="text-xs text-[#B6C7DE]">Current preference: <strong class="text-white">{{ cookieConsent() }}</strong></p>
         </div>
       </div>
     </section>
@@ -1106,7 +1061,7 @@
       <div class="triovate-container max-w-2xl text-center space-y-6">
         <div class="text-xs font-mono-label text-[#14D8C4]">404</div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">This page could not be found</h1>
-        <p class="text-[#C7D6EA]">The link may be outdated or moved. Use one of the pages below to continue.</p>
+        <p class="text-[#D3E0F0]">The link may be outdated or moved. Use one of the pages below to continue.</p>
         <div class="flex flex-wrap justify-center gap-3">
           <a href="/" (click)="navigate('/', $event)" class="btn-primary">Home</a>
           <a href="/services" (click)="navigate('/services', $event)" class="btn-secondary">Services</a>
@@ -1118,17 +1073,16 @@
 
   </main>
 
-  <!-- ================= MULTI-COLUMN FOOTER ================= -->
-  <footer class="bg-[#071224] border-t border-sky-300/15 pt-14 pb-10 text-sm text-[#C7D6EA]">
+  <!-- ================= MULTI-COLUMN FOOTER (SAFE BOTTOM PADDING FOR TRIO PILL) ================= -->
+  <footer class="bg-[#071224] border-t border-sky-300/15 pt-12 pb-28 sm:pb-16 text-sm text-[#D3E0F0]">
     <div class="triovate-container">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8">
         <div class="lg:col-span-2 space-y-3">
           <div class="text-lg font-extrabold text-white">TRIOVATE<span class="text-[#14D8C4]">AI</span></div>
-          <p class="text-xs text-[#9FB3CC] max-w-xs">Practical AI on your existing systems, senior engineering pods and custom AI-ERP for institutions.</p>
-          <div class="text-xs text-[#9FB3CC] space-y-1 pt-2">
+          <p class="text-[13px] text-[#B6C7DE] max-w-xs">Practical AI on your existing systems, senior engineering pods and custom AI-ERP for institutions.</p>
+          <div class="text-[13px] text-[#B6C7DE] space-y-1.5 pt-1">
             <div>{{ site.address }}</div>
             <div><a [href]="'mailto:' + site.email" class="text-[#14D8C4] hover:underline">{{ site.email }}</a></div>
-<div>&copy; {{ currentYear }} {{ site.companyName }} (CIN: {{ site.cin }}). All rights reserved.</div>
             <div><a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ site.phoneDisplay }} (WhatsApp)</a></div>
             <div><a [href]="site.linkedinHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a></div>
           </div>
@@ -1136,7 +1090,7 @@
 
         <div>
           <h3 class="text-xs font-mono-label uppercase text-white mb-3">Company</h3>
-          <ul class="space-y-2 text-xs">
+          <ul class="space-y-2 text-[13px]">
             <li><a href="/about" (click)="navigate('/about', $event)" class="hover:text-white">About</a></li>
             <li><a href="/work" (click)="navigate('/work', $event)" class="hover:text-white">Work / Pilots</a></li>
             <li><a href="/security" (click)="navigate('/security', $event)" class="hover:text-white">Security</a></li>
@@ -1147,7 +1101,7 @@
 
         <div>
           <h3 class="text-xs font-mono-label uppercase text-white mb-3">Services</h3>
-          <ul class="space-y-2 text-xs">
+          <ul class="space-y-2 text-[13px]">
             <li><a href="/services" (click)="navigate('/services', $event)" class="hover:text-white">All Services</a></li>
             <li><a href="/services/ai-automation" (click)="navigate('/services/ai-automation', $event)" class="hover:text-white">AI Automation</a></li>
             <li><a href="/services/senior-engineering-pods" (click)="navigate('/services/senior-engineering-pods', $event)" class="hover:text-white">Senior Pods</a></li>
@@ -1157,7 +1111,7 @@
 
         <div>
           <h3 class="text-xs font-mono-label uppercase text-white mb-3">Industries</h3>
-          <ul class="space-y-2 text-xs">
+          <ul class="space-y-2 text-[13px]">
             <li><a href="/industries/education" (click)="navigate('/industries/education', $event)" class="hover:text-white">Education</a></li>
             <li><a href="/industries/construction" (click)="navigate('/industries/construction', $event)" class="hover:text-white">Construction</a></li>
             <li><a href="/industries/healthcare" (click)="navigate('/industries/healthcare', $event)" class="hover:text-white">Healthcare</a></li>
@@ -1167,7 +1121,7 @@
 
         <div>
           <h3 class="text-xs font-mono-label uppercase text-white mb-3">Resources &amp; Legal</h3>
-          <ul class="space-y-2 text-xs">
+          <ul class="space-y-2 text-[13px]">
             <li><a href="/insights" (click)="navigate('/insights', $event)" class="hover:text-white">Insights</a></li>
             <li><a href="/demo" (click)="navigate('/demo', $event)" class="hover:text-white">Try Trio Demo</a></li>
             <li><a href="/privacy" (click)="navigate('/privacy', $event)" class="hover:text-white">Privacy Policy</a></li>
@@ -1177,23 +1131,26 @@
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-sky-300/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#9FB3CC]">
-        <div>&copy; {{ currentYear }} {{ site.companyName }}. All rights reserved.</div>
+      <div class="mt-10 pt-6 border-t border-sky-300/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-[13px] text-[#B6C7DE]">
+        <div>&copy; {{ currentYear }} {{ site.companyName }} (CIN: {{ site.cin }}). All rights reserved.</div>
         <div>Careers: <a [href]="'mailto:' + site.careersEmail" class="hover:text-white">{{ site.careersEmail }}</a></div>
       </div>
     </div>
   </footer>
 
   <!-- ================= COMPACT FLOATING "ASK TRIO" PILL ================= -->
-  <div *ngIf="currentRoute() !== '/demo'" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+  <div *ngIf="currentRoute() !== '/demo'"
+       style="bottom: max(12px, env(safe-area-inset-bottom)); right: 12px;"
+       class="fixed z-40 flex flex-col items-end gap-2">
     <div *ngIf="trioQuickPanelOpen()" role="dialog" aria-label="Trio Quick Actions"
          class="w-72 rounded-2xl bg-[#0D213F] border border-sky-300/30 shadow-2xl p-4 space-y-2.5 text-xs">
       <div class="flex items-center justify-between">
         <span class="font-bold text-white">Trio &amp; Quick Contact</span>
-        <button type="button" (click)="trioQuickPanelOpen.set(false)" aria-label="Close quick panel" class="text-[#9FB3CC] hover:text-white p-1 cursor-pointer">
+        <button type="button" (click)="trioQuickPanelOpen.set(false)" aria-label="Close quick panel" class="text-[#B6C7DE] hover:text-white p-1 cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
+      <p class="text-[11px] text-[#B6C7DE]">Voice mode asks for microphone permission. Please do not share confidential data.</p>
       <a href="/demo" (click)="navigate('/demo', $event)" class="btn-primary w-full !min-h-[40px] !text-xs">
         <i class="fa-solid fa-microphone"></i> Open Trio Voice Demo
       </a>
@@ -1207,16 +1164,16 @@
 
     <button type="button" (click)="trioQuickPanelOpen.set(!trioQuickPanelOpen())"
             [attr.aria-expanded]="trioQuickPanelOpen()" aria-label="Ask Trio"
-            class="h-11 px-4 rounded-full bg-[#0D213F]/95 border border-[#14D8C4]/60 text-white shadow-xl flex items-center gap-2 text-xs font-bold font-mono-label cursor-pointer">
+            class="h-11 w-11 sm:w-auto sm:px-4 rounded-full bg-[#0D213F]/95 border border-[#14D8C4]/60 text-white shadow-xl flex items-center justify-center gap-2 text-xs font-bold font-mono-label cursor-pointer">
       <i class="fa-solid fa-microphone text-[#14D8C4]"></i>
-      <span>Ask Trio</span>
+      <span class="hidden sm:inline">Ask Trio</span>
     </button>
   </div>
 
   <!-- ================= HONEST COOKIE CONSENT BANNER ================= -->
   <div *ngIf="cookieConsent() === 'unset'" role="region" aria-label="Cookie consent"
-       class="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 rounded-2xl bg-[#0D213F] border border-sky-300/30 p-4 shadow-2xl text-xs space-y-3">
-    <p class="text-[#C7D6EA]">
+       class="fixed bottom-4 left-4 right-16 sm:right-auto sm:max-w-md z-50 rounded-2xl bg-[#0D213F] border border-sky-300/30 p-4 shadow-2xl text-xs space-y-3">
+    <p class="text-[#D3E0F0]">
       We use essential storage for site preferences and optional analytics only with your consent. See our
       <a href="/cookies" (click)="navigate('/cookies', $event)" class="text-[#14D8C4] underline">Cookie &amp; Data Notice</a>.
     </p>

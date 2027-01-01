@@ -1,4 +1,4 @@
-import { Component, signal, computed, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DemoComponent } from './demo/demo.component';
@@ -57,32 +57,28 @@ export class AppComponent implements OnInit, OnDestroy {
   openFaqIndex = signal<number | null>(0);
   heroWorkflowTab = signal<'overlay' | 'erp'>('overlay');
 
-  // Lazy-Loaded Video State
+  // Video Availability & Playback State (hides CTA + player if MP4 not present)
+  videoAvailable = signal<boolean>(false);
   videoPlaying = signal<boolean>(false);
   videoTranscriptOpen = signal<boolean>(false);
-  videoError = signal<boolean>(false);
 
-  // Asset Fallback Tracking (never shows broken image icons if WebP not yet added)
+  // Asset Fallback Tracking
   brokenImages = signal<Record<string, boolean>>({});
 
-  // Illustrative Effort & Cost Estimator
-  monthlySpend = signal<number>(50000);
-  illustrativeAnnualSavings = computed(() => Math.round(this.monthlySpend() * 12 * 0.35));
-
-  // Cookie Consent Banner (honest Accept / Reject)
+  // Cookie Consent Banner
   cookieConsent = signal<'unset' | 'accepted' | 'rejected'>('unset');
 
   // Compact Trio Launcher State
   trioQuickPanelOpen = signal<boolean>(false);
 
-  // Discovery Call / Contact & Outlook Booking State
+  // Calendar-Invite Booking State (no prefilled date/time so it never looks confirmed)
   booking: DiscoveryCallBooking = {
     fullName: '',
     workEmail: '',
     company: '',
     interest: 'AI Automation on Existing Systems',
     date: '',
-    time: '15:00',
+    time: '',
     durationMinutes: 30,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
     subject: 'TriovateAI Discovery Call — Workflow & Scope Review',
@@ -106,10 +102,10 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.initDefaultDate();
     this.loadCookiePreference();
     this.handleLegacyHashRedirects();
     this.syncRouteFromLocation();
+    this.checkVideoAvailability();
     window.addEventListener('popstate', this.popstateHandler);
   }
 
@@ -117,9 +113,14 @@ export class AppComponent implements OnInit, OnDestroy {
     window.removeEventListener('popstate', this.popstateHandler);
   }
 
-  private initDefaultDate() {
-    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    this.booking.date = tomorrow.toISOString().split('T')[0];
+  private async checkVideoAvailability() {
+    try {
+      const res = await fetch(this.site.videoSrc, { method: 'HEAD' });
+      const contentType = res.headers.get('content-type') || '';
+      this.videoAvailable.set(res.ok && contentType.includes('video'));
+    } catch {
+      this.videoAvailable.set(false);
+    }
   }
 
   private loadCookiePreference() {
@@ -161,16 +162,14 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private syncRouteFromLocation() {
-    let path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     const resolved: AppRoute = this.validRoutes.has(path as AppRoute) ? (path as AppRoute) : '/404';
     this.currentRoute.set(resolved);
     this.updateSeoMetadata(resolved);
   }
 
   navigate(route: AppRoute, event?: Event) {
-    if (event) {
-      event.preventDefault();
-    }
+    if (event) event.preventDefault();
     this.mobileMenuOpen.set(false);
     this.trioQuickPanelOpen.set(false);
     this.activeGuide.set(null);
@@ -185,6 +184,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   scrollToHomeVideo(event?: Event) {
     if (event) event.preventDefault();
+    if (!this.videoAvailable()) return;
     if (this.currentRoute() !== '/') {
       this.navigate('/');
       setTimeout(() => {
@@ -229,12 +229,7 @@ export class AppComponent implements OnInit, OnDestroy {
     return !this.brokenImages()[src];
   }
 
-  startIntroVideo() {
-    this.videoError.set(false);
-    this.videoPlaying.set(true);
-  }
-
-  // ================= OUTLOOK & .ICS DISCOVERY CALL BOOKING =================
+  // ================= OUTLOOK / .ICS CALENDAR-INVITE BOOKING =================
   private validateBooking(): string | null {
     const b = this.booking;
     if (!b.fullName.trim()) return 'Please enter your name.';
@@ -243,13 +238,12 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     if (!b.company.trim()) return 'Please enter your company or institution name.';
     if (!b.purpose.trim()) return 'Please share a brief note on how we can help.';
+    if (!b.date || !b.time) return 'Please choose a preferred date and time to generate the calendar invite.';
     return null;
   }
 
   private buildCalendarWindow() {
-    const dateStr = this.booking.date || new Date(Date.now() + 86400000).toISOString().split('T')[0];
-    const timeStr = this.booking.time || '15:00';
-    const start = new Date(`${dateStr}T${timeStr}:00`);
+    const start = new Date(`${this.booking.date}T${this.booking.time}:00`);
     const safeStart = isNaN(start.getTime()) ? new Date(Date.now() + 86400000) : start;
     const end = new Date(safeStart.getTime() + this.booking.durationMinutes * 60000);
     const compact = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
@@ -295,7 +289,7 @@ export class AppComponent implements OnInit, OnDestroy {
     window.open(outlookUrl.toString(), '_blank', 'noopener,noreferrer');
     this.bookingStatus.set({
       type: 'success',
-      text: `Outlook event draft opened for ${this.site.email} and ${b.workEmail.trim()}. You can also download the .ICS file below or email ${this.site.email} directly.`
+      text: `Outlook calendar invite draft opened for ${this.site.email} and ${b.workEmail.trim()}. Please click Send in Outlook to confirm, or download the .ICS file below.`
     });
   }
 
@@ -335,7 +329,7 @@ export class AppComponent implements OnInit, OnDestroy {
       `ORGANIZER;CN="TriovateAI":mailto:${this.site.email}`,
       `ATTENDEE;CN="TriovateAI":mailto:${this.site.email}`,
       `ATTENDEE;CN="${esc(b.fullName.trim())}";RSVP=TRUE:mailto:${b.workEmail.trim()}`,
-      'STATUS:CONFIRMED',
+      'STATUS:TENTATIVE',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -344,7 +338,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `TriovateAI-Discovery-Call-${b.date || 'invite'}.ics`;
+    a.download = `TriovateAI-Discovery-Call-${b.date}.ics`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -352,7 +346,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.bookingStatus.set({
       type: 'success',
-      text: `Calendar invite (.ics) downloaded for ${this.site.email} and ${b.workEmail.trim()}.`
+      text: `Calendar invite (.ics) downloaded for ${this.site.email} and ${b.workEmail.trim()}. Open it in Outlook, Apple Calendar, or Google Calendar to send.`
     });
   }
 
