@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.triovateai.com/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.triovateai.com/demo</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://www.triovateai.com/</loc></url>
+  <url><loc>https://www.triovateai.com/services</loc></url>
+  <url><loc>https://www.triovateai.com/services/ai-automation</loc></url>
+  <url><loc>https://www.triovateai.com/services/senior-engineering-pods</loc></url>
+  <url><loc>https://www.triovateai.com/services/custom-ai-erp</loc></url>
+  <url><loc>https://www.triovateai.com/industries</loc></url>
+  <url><loc>https://www.triovateai.com/industries/education</loc></url>
+  <url><loc>https://www.triovateai.com/industries/construction</loc></url>
+  <url><loc>https://www.triovateai.com/industries/healthcare</loc></url>
+  <url><loc>https://www.triovateai.com/industries/corporate-offices</loc></url>
+  <url><loc>https://www.triovateai.com/work</loc></url>
+  <url><loc>https://www.triovateai.com/about</loc></url>
+  <url><loc>https://www.triovateai.com/security</loc></url>
+  <url><loc>https://www.triovateai.com/insights</loc></url>
+  <url><loc>https://www.triovateai.com/careers</loc></url>
+  <url><loc>https://www.triovateai.com/contact</loc></url>
+  <url><loc>https://www.triovateai.com/demo</loc></url>
+  <url><loc>https://www.triovateai.com/privacy</loc></url>
+  <url><loc>https://www.triovateai.com/terms</loc></url>
+  <url><loc>https://www.triovateai.com/cookies</loc></url>
 </urlset>

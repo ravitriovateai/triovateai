@@ -1,74 +1,163 @@
 :host {
+  --bg-950: #050B18;
+  --bg-900: #071224;
+  --bg-850: #0A1930;
+  --surface: #0D213F;
+  --surface-2: #102A4F;
+  --surface-3: #14325E;
+  --border: rgba(148, 197, 255, 0.16);
+  --border-strong: rgba(148, 197, 255, 0.34);
+  --text: #F4F8FF;
+  --text-2: #C7D6EA;
+  --muted: #9FB3CC;
+  --teal: #14D8C4;
+  --blue: #2E7CF6;
+  --electric: #38BDF8;
+  --violet: #7C6CFF;
+  --success: #2EE6A8;
+  --warning: #FFC24B;
+  --danger: #FF6B7A;
+  --gradient-primary: linear-gradient(135deg, #14D8C4 0%, #2E7CF6 55%, #7C6CFF 100%);
+
   display: block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #f8fafc;
+  background-color: var(--bg-950);
+  color: var(--text);
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
 }
 
-.font-mono {
-  font-family: 'JetBrains Mono', monospace;
+.font-mono-label {
+  font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* Executive Light/Dark Hybrid Surface Palette */
-.hybrid-shell {
-  background:
-    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
-    linear-gradient(180deg, #0F172A 0%, #162036 38%, #1B2742 72%, #0F172A 100%);
+.triovate-container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
-/* Elevated Slate-Glass Card for Dark Sections */
-.dribbble-glass {
-  background: linear-gradient(155deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.92) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+@media (min-width: 768px) {
+  .triovate-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
 }
 
-.dribbble-glass:hover {
+.section-pad {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0FA99B 0%, #2563EB 60%, #5B50E6 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 32px rgba(46, 124, 246, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.96;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px rgba(46, 124, 246, 0.36);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: rgba(13, 33, 63, 0.85);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.16s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--electric);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(16, 42, 79, 0.72) 0%, rgba(10, 25, 48, 0.92) 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
   transform: translateY(-2px);
-  border-color: rgba(34, 211, 238, 0.45);
-  box-shadow: 0 22px 50px rgba(14, 165, 233, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Daylight Pearl-Mist Contrast Card (Light/Dark Hybrid Break) */
-.daylight-card {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
-  border: 1px solid #CBD5E1;
-  color: #0F172A;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+.arch-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(148, 197, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 197, 255, 0.04) 1px, transparent 1px);
 }
 
-.daylight-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 24px 50px rgba(37, 99, 235, 0.16);
+.nav-active {
+  color: var(--teal) !important;
+  font-weight: 700;
 }
 
-/* Animated Gradient Accent Strip */
-@keyframes pulseSweep {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Accessible focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 2px;
 }
 
-.animated-gradient-bar {
-  background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981, #3b82f6);
-  background-size: 300% 300%;
-  animation: pulseSweep 5s ease infinite;
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--blue);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
 }
 
-/* Custom Scrollbar for Copilot */
-#chatMessages::-webkit-scrollbar {
-  width: 4px;
+.skip-link:focus {
+  left: 16px;
 }
 
-#chatMessages::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
-}
-
-#chatMessages::-webkit-scrollbar-thumb {
-  background: #06b6d4;
-  border-radius: 4px;
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
