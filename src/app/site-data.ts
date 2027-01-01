@@ -2,6 +2,7 @@ export type AppRoute =
   | '/'
   | '/services'
   | '/services/ai-automation'
+  | '/services/legacy-modernisation'
   | '/services/senior-engineering-pods'
   | '/services/custom-ai-erp'
   | '/industries'
@@ -29,7 +30,8 @@ export interface RouteMeta {
 
 export interface ServiceDetail {
   route: AppRoute;
-  slug: 'ai-automation' | 'senior-engineering-pods' | 'custom-ai-erp';
+  slug: 'ai-automation' | 'legacy-modernisation' | 'senior-engineering-pods' | 'custom-ai-erp';
+  priorityTag: string;
   name: string;
   shortName: string;
   h1: string;
@@ -68,7 +70,7 @@ export interface IndustryDetail {
 
 export interface PilotScenario {
   id: string;
-  sector: 'Education' | 'Enterprise Ops' | 'Construction' | 'Healthcare';
+  sector: 'Enterprise Ops' | 'Education' | 'Construction' | 'Healthcare';
   title: string;
   problem: string;
   workflow: string;
@@ -81,7 +83,7 @@ export interface PilotScenario {
 export interface InsightGuide {
   id: string;
   title: string;
-  category: 'AI Automation' | 'Operations' | 'Engineering Pods' | 'AI-ERP';
+  category: 'AI Automation' | 'Modernisation' | 'Operations' | 'Engineering Pods' | 'AI-ERP';
   readingTime: string;
   publishedDate: string;
   summary: string;
@@ -103,6 +105,7 @@ export const SITE_CONFIG = {
   address: 'Plot #901, Flat #302, DSR Tranquil, Ayyappa Society Main Road, Madhapur, Hyderabad 500081, Telangana, India',
   legalLastUpdated: 'January 2027',
   ogImage: '/images/og-triovateai.jpg',
+  modernisationImage: '/images/legacy-modernisation-engine.png',
   videoSrc: '/media/triovateai-intro-2min.mp4',
   videoPoster: '/media/triovateai-intro-poster.jpg',
   videoCaptions: '/media/triovateai-intro-captions-en.vtt'
@@ -110,18 +113,23 @@ export const SITE_CONFIG = {
 
 export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   '/': {
-    title: 'TriovateAI | Practical AI Automation, Senior Engineering Pods & Custom AI-ERP',
-    description: 'TriovateAI helps businesses and institutions reduce manual work with AI on existing systems, senior engineering pods and custom AI-ERP — without replacing core software.'
+    title: 'TriovateAI | AI Automation, Legacy Cloud Modernisation & Senior Engineering Pods',
+    description: 'TriovateAI helps organisations automate repetitive work on existing systems, modernise legacy applications and data to the cloud with in-house Auto-Migrate AI Engines, and add senior engineering capacity.'
   },
   '/services': {
-    title: 'Services | AI Automation, Senior Pods & Custom AI-ERP — TriovateAI',
-    description: 'Choose AI automation on existing systems, dedicated senior engineering pods, or custom AI-ERP for institutions. Clear pilots, governance and client IP ownership.',
+    title: 'Services | AI Automation, Legacy Modernisation, Senior Pods & AI-ERP — TriovateAI',
+    description: 'Primary services in AI automation on existing systems and AI-accelerated legacy-to-cloud modernisation & data migration, alongside senior engineering pods and custom AI-ERP.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Services' }]
   },
   '/services/ai-automation': {
     title: 'AI Automation on Existing Systems | TriovateAI',
     description: 'Connect practical AI assistants to your ERP, CRM, documents, email and WhatsApp to cut repetitive work with human approval and audit logs.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Services', path: '/services' }, { label: 'AI Automation' }]
+  },
+  '/services/legacy-modernisation': {
+    title: 'Legacy Modernisation, Cloud Upgrades & Data Migration | TriovateAI',
+    description: 'Upgrade legacy applications and databases to modern cloud architectures using TriovateAI\'s in-house Auto-Migrate / Modernize AI Engines with principal architect verification.',
+    breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Services', path: '/services' }, { label: 'Legacy Modernisation' }]
   },
   '/services/senior-engineering-pods': {
     title: 'Dedicated Senior Engineering Pods | TriovateAI',
@@ -130,12 +138,12 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   },
   '/services/custom-ai-erp': {
     title: 'Custom AI-ERP for Institutions | TriovateAI',
-    description: 'Custom AI-ERP for education, construction, healthcare and corporate offices with enquiry automation, ledgers, scheduling, approvals and governance.',
+    description: 'Modular AI-ERP for institutions when existing software cannot support operational needs, with role permissions, ledgers, scheduling and audit logs.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Services', path: '/services' }, { label: 'Custom AI-ERP' }]
   },
   '/industries': {
     title: 'Industries | Education, Construction, Healthcare & Corporate Offices — TriovateAI',
-    description: 'AI automation and custom AI-ERP for education, construction, hospitals and corporate offices, designed around real operational workflows.',
+    description: 'AI automation, legacy cloud modernisation and custom operational platforms tailored to real sector workflows.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Industries' }]
   },
   '/industries/education': {
@@ -155,47 +163,47 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   },
   '/industries/corporate-offices': {
     title: 'Corporate Offices & Enterprise Operations AI | TriovateAI',
-    description: 'HR queries, onboarding, finance approvals, IT helpdesk and cited internal document search for multi-branch corporate offices.',
+    description: 'HR queries, onboarding, finance approvals, IT helpdesk, legacy upgrades and cited internal document search for multi-branch corporate offices.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Industries', path: '/industries' }, { label: 'Corporate Offices' }]
   },
   '/pilots': {
-    title: 'Pilots | Illustrative AI Pilot Scenarios — TriovateAI',
-    description: 'Explore six illustrative AI pilot scenarios for admissions, document search, approvals, billing and helpdesks, with human controls and target benchmarks.',
+    title: 'Pilots | Illustrative AI & Modernisation Pilot Scenarios — TriovateAI',
+    description: 'Explore illustrative pilot scenarios covering AI automation, legacy code & data modernisation, admissions, document search, approvals and helpdesks.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Pilots' }]
   },
   '/about': {
     title: 'About TriovateAI | Enterprise Discipline, Startup Agility',
-    description: 'TriovateAI is a Hyderabad-based AI and engineering partner led by senior principal architects, helping organisations automate without replacing core systems.',
+    description: 'TriovateAI is a Hyderabad-based AI and modernisation partner led by senior principal architects.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'About' }]
   },
   '/security': {
     title: 'Security & Governance | TriovateAI',
-    description: 'How TriovateAI designs AI workflows with access control, human approval, source citations, audit logs and client IP ownership.',
+    description: 'How TriovateAI designs AI workflows and cloud migrations with access control, human approval, source citations, audit logs and client IP ownership.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Security & Governance' }]
   },
   '/insights': {
-    title: 'Insights | Practical AI & Operations Guides — TriovateAI',
-    description: 'Plain-language guides on AI automation, senior engineering pods and AI-ERP for business and institution leaders.',
+    title: 'Insights | Practical AI & Modernisation Guides — TriovateAI',
+    description: 'Plain-language guides on AI automation, legacy-to-cloud modernisation, senior engineering pods and AI-ERP.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Insights' }]
   },
   '/careers': {
     title: 'Careers | TriovateAI',
-    description: 'Join TriovateAI to build practical AI automation, senior engineering pods and custom AI-ERP for businesses and institutions.',
+    description: 'Join TriovateAI to build practical AI automation, legacy modernisation engines and senior engineering solutions.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Careers' }]
   },
   '/contact': {
     title: 'Contact & Book a Discovery Call | TriovateAI',
-    description: 'Book a TriovateAI discovery call to identify one repetitive workflow to automate, scope a senior pod, or plan a custom AI-ERP.',
+    description: 'Book a TriovateAI discovery call to scope an AI workflow pilot, legacy-to-cloud modernisation, or senior engineering pod.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Contact' }]
   },
   '/demo': {
     title: 'Try Trio Voice Assistant | TriovateAI Demo',
-    description: 'Try Trio, TriovateAI\'s multilingual voice assistant, and ask about AI automation, senior engineering pods and custom AI-ERP.',
+    description: 'Try Trio, TriovateAI\'s multilingual voice assistant, and ask about AI automation, legacy modernisation and senior engineering pods.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Try Trio Demo' }]
   },
   '/privacy': {
     title: 'Privacy Policy | TriovateAI',
-    description: 'How TriovateAI Technologies Private Limited collects, uses and protects personal information across our website, forms and voice demo.',
+    description: 'How TriovateAI Technologies Private Limited collects, uses and protects personal information.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Privacy Policy' }]
   },
   '/terms': {
@@ -214,10 +222,16 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   }
 };
 
+// Ordered strictly by service priority:
+// 1. AI Automation (Primary)
+// 2. Legacy Modernisation & Cloud Migration (Primary)
+// 3. Senior Engineering Pods (Delivery Capacity)
+// 4. Custom AI-ERP (Least priority / Optional Platform)
 export const SERVICES_DATA: ServiceDetail[] = [
   {
     route: '/services/ai-automation',
     slug: 'ai-automation',
+    priorityTag: 'Primary service',
     name: 'AI Automation on Existing Systems',
     shortName: 'AI Automation',
     h1: 'Reduce manual work without replacing your core software',
@@ -266,20 +280,72 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ctaLabel: 'Book a Discovery Call'
   },
   {
+    route: '/services/legacy-modernisation',
+    slug: 'legacy-modernisation',
+    priorityTag: 'Primary service',
+    name: 'Legacy Modernisation & Cloud Migration',
+    shortName: 'Legacy Modernisation',
+    h1: 'Modernise legacy code and data to the cloud—accelerated by our Auto-Migrate AI Engines',
+    summary: 'Upgrade ageing monoliths, outdated frameworks and legacy databases into modern cloud-native target versions using our in-house Auto-Migrate / Modernize AI Engines and principal architect verification.',
+    intro: 'When legacy applications become costly to maintain, hard to hire for, or unable to scale in the cloud, TriovateAI combines our in-house built Auto-Migrate / Modernize AI Engines with senior architect oversight to automatically convert legacy codebases into clean target-version code and execute low-risk data migrations.',
+    whoItHelps: 'CTOs, VP Engineering and IT heads running older enterprise applications, monolithic codebases, or on-premise databases that need cloud-native upgrades without multi-year rewrite risk.',
+    typicalTimeline: 'Initial codebase assessment & pilot module conversion in 3–5 weeks; phased full rollout scoped after discovery.',
+    engagementNote: 'Scoped after discovery',
+    image: '/images/legacy-modernisation-engine.png',
+    imageAlt: 'TriovateAI Auto-Migrate AI Engine architecture showing legacy systems and data converting into modern cloud target code and cloud databases with architect verification',
+    problems: [
+      'End-of-life frameworks, older Java/.NET/PHP/AngularJS stacks, or monolithic applications creating security and maintenance bottlenecks.',
+      'Manual line-by-line rewrites that stall for quarters, exceed budget, and break undocumented business logic.',
+      'High-risk database migrations where schema mismatches, downtime, or data loss threaten live operations.',
+      'Legacy systems that cannot expose clean APIs for cloud scaling or modern AI workflows.'
+    ],
+    whatWeBuild: [
+      'Automated legacy-to-target code conversion powered by our in-house Auto-Migrate / Modernize AI Engines.',
+      'Cloud-based application upgrades (AWS, Azure, or GCP) with containerised microservices and modern APIs.',
+      'End-to-end database schema modernisation, ETL pipelines, and zero-loss data migrations with automated reconciliation.',
+      'Automated regression and parity test suites to verify that modernised modules match legacy business rules.'
+    ],
+    exampleWorkflows: [
+      { title: 'AI-Assisted Code Conversion', desc: 'Our Auto-Migrate AI Engine parses legacy modules, maps dependencies and generates clean target-version code for principal architect review.' },
+      { title: 'Legacy-to-Cloud Re-Architecture', desc: 'Decouples tightly coupled monoliths into cloud-ready services with CI/CD pipelines, observability and modern security controls.' },
+      { title: 'Governed Data Migration', desc: 'Migrates legacy relational or flat-file databases to modern cloud databases with row-level validation, checksum reconciliation and rollback plans.' }
+    ],
+    process: [
+      { step: '1. Audit & Dependency Map', desc: 'Scan legacy codebase, database schemas and business-critical dependencies; select a low-risk pilot module.' },
+      { step: '2. Auto-Migrate Pilot', desc: 'Run our in-house Auto-Migrate / Modernize AI Engine to convert the pilot module to the target version, followed by architect review.' },
+      { step: '3. Parity & Data Validation', desc: 'Execute automated functional parity tests and trial data migration checks against agreed baselines.' },
+      { step: '4. Phased Cloud Cutover', desc: 'Roll out modernised services incrementally into your cloud environment with full rollback safeguards and documentation.' }
+    ],
+    deliverables: [
+      'Modernised target-version source code committed directly to client repositories',
+      'Validated cloud deployment architecture and Infrastructure-as-Code templates',
+      'Reconciled data migration scripts, validation reports and cutover runbook',
+      'Automated parity test suite and 100% client IP ownership (subject to contract)'
+    ],
+    safeguards: [
+      'Every AI-converted module is reviewed by senior principal architects and validated against automated parity tests',
+      'Private, isolated processing—client source code and database schemas are never used to train public AI models',
+      'Phased strangler-fig rollout and tested rollback plans to protect live operations',
+      'Full audit trail of schema mappings and data reconciliation checks'
+    ],
+    ctaLabel: 'Book a Modernisation Review'
+  },
+  {
     route: '/services/senior-engineering-pods',
     slug: 'senior-engineering-pods',
+    priorityTag: 'Delivery capacity',
     name: 'Dedicated Senior Engineering Pods',
     shortName: 'Senior Pods',
     h1: 'Senior engineering capacity, with clear accountability',
-    summary: 'Add senior engineers with principal architect oversight, clear delivery cadence and direct accountability for product and automation roadmaps.',
-    intro: 'A TriovateAI pod pairs experienced software and AI engineers with direct principal architect oversight, transparent sprint governance and business-first communication.',
+    summary: 'Add senior engineers with principal architect oversight, clear delivery cadence and direct accountability for product, modernisation and AI roadmaps.',
+    intro: 'A TriovateAI pod pairs experienced software, cloud and AI engineers with direct principal architect oversight, transparent sprint governance and business-first communication.',
     whoItHelps: 'CTOs, product leaders and enterprise IT managers who need senior build capacity without long hiring cycles or junior-heavy agency layers.',
     typicalTimeline: 'Discovery, pod design and onboarding plan agreed based on role availability and system access.',
     engagementNote: 'Scoped after discovery',
     image: '/images/dashboard-senior-pod-delivery.webp',
     imageAlt: 'Illustrative senior engineering pod delivery dashboard with roadmap, reviews and release status',
     problems: [
-      'Critical product or automation roadmaps stalled by slow senior hiring.',
+      'Critical product, cloud, or automation roadmaps stalled by slow senior hiring.',
       'Traditional outsourcing teams staffed with junior developers requiring heavy rework.',
       'Poor overlap with US, UK, or global leadership teams causing multi-day delays.',
       'Unclear code ownership, weak architecture reviews and missing documentation.'
@@ -292,7 +358,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     exampleWorkflows: [
       { title: 'Embedded Feature Pod', desc: 'Joins your Jira, GitHub and standups with agreed daily working overlap and weekly architecture reviews.' },
-      { title: 'AI Acceleration Squad', desc: 'Dedicated pod focused on shipping internal AI tools and integrations alongside your core engineering team.' },
+      { title: 'AI & Cloud Acceleration Squad', desc: 'Dedicated pod focused on shipping internal AI tools and cloud upgrades alongside your core engineering team.' },
       { title: 'Fixed-Scope Milestone Delivery', desc: 'Defined deliverables with written scope, acceptance criteria and principal architect sign-off.' }
     ],
     process: [
@@ -318,12 +384,13 @@ export const SERVICES_DATA: ServiceDetail[] = [
   {
     route: '/services/custom-ai-erp',
     slug: 'custom-ai-erp',
+    priorityTag: 'Optional platform',
     name: 'Custom AI-ERP for Institutions',
     shortName: 'Custom AI-ERP',
-    h1: 'Purpose-built AI-ERP for institutions that run on trust',
-    summary: 'One governed platform for enquiries, ledgers, scheduling, approvals and reporting — designed around your institution\'s rules, roles and records.',
-    intro: 'When disconnected spreadsheets and legacy tools can no longer keep up, we build modular AI-assisted ERP platforms tailored to education, construction, healthcare and corporate offices.',
-    whoItHelps: 'School/college directors, hospital administrators, construction principals and multi-branch business owners seeking one unified system.',
+    h1: 'Purpose-built AI-ERP when existing software can no longer keep up',
+    summary: 'Offered as a phased option when disconnected spreadsheets or legacy tools cannot support your rules—one governed platform for enquiries, ledgers, scheduling and approvals.',
+    intro: 'While our primary focus is automating and modernising the systems you already run, we also build modular AI-assisted ERP platforms when an institution genuinely needs a clean, purpose-built system.',
+    whoItHelps: 'School/college directors, hospital administrators, construction principals and multi-branch business owners outgrowing spreadsheets.',
     typicalTimeline: 'Phased rollout beginning with discovery and priority module launch; timeline confirmed after workflow review.',
     engagementNote: 'Scoped after discovery',
     image: '/images/dashboard-custom-ai-erp.webp',
@@ -400,7 +467,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       'Official prospectus grounding so assistants never invent fee or policy terms',
       'Mandatory counselor review for exceptions, scholarships, or sensitive cases'
     ],
-    pilotStartingPoint: 'Begin with a focused 3–5 week Admissions & Fee Enquiry Assistant pilot on WhatsApp and web before expanding into full campus ERP modules.',
+    pilotStartingPoint: 'Begin with a focused 3–5 week Admissions & Fee Enquiry Assistant pilot on WhatsApp and web before expanding into additional modules.',
     targetBenchmarks: [
       { label: 'Routine Enquiry Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
       { label: 'Enquiry Coverage', value: 'Always-on', note: 'Automated first response with staff escalation' },
@@ -489,44 +556,55 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     route: '/industries/corporate-offices',
     slug: 'corporate-offices',
     name: 'Corporate Offices & Enterprise Operations',
-    h1: 'HR, finance and IT workflows that move without inbox chasing',
-    summary: 'Automate HR queries, onboarding, finance approvals, IT helpdesks and internal document search across branches.',
-    intro: 'Growing multi-branch offices accumulate dozens of repetitive internal requests every day. TriovateAI connects directly to your existing email, HR, finance and ticketing tools.',
+    h1: 'Legacy upgrades, HR, finance and IT workflows without inbox chasing',
+    summary: 'Modernise legacy enterprise apps to the cloud and automate HR queries, finance approvals, IT helpdesks and internal document search.',
+    intro: 'Growing multi-branch enterprises often juggle ageing internal software alongside dozens of repetitive daily requests. TriovateAI modernises legacy stacks to the cloud and automates workflows across your existing tools.',
     image: '/images/industry-corporate-offices.webp',
     imageAlt: 'Illustrative corporate operations dashboard for HR, finance approvals and IT helpdesk workflows',
     pains: [
+      'Legacy internal applications and on-premise databases slowing down new features and cloud integration.',
       'HR teams repeatedly answering leave policy, payroll and onboarding questions.',
       'Finance approvals and vendor purchase requests stuck in email threads.',
-      'IT helpdesk teams manually triaging common access and software requests.',
-      'Leadership waiting days for consolidated branch-level operational summaries.'
+      'IT helpdesk teams manually triaging common access and software requests.'
     ],
     workflows: [
+      'Auto-Migrate AI Engine code conversion and cloud database migration for legacy enterprise apps',
       'Internal HR & IT policy assistant with exact document citations',
       'Automated leave, expense and vendor approval routing with escalation reminders',
-      'Plain-English executive reporting across branch databases',
-      'Meeting note action extraction and task follow-up tracking'
+      'Plain-English executive reporting across branch databases'
     ],
     modules: [
+      'Legacy-to-Cloud Code & Data Modernisation',
       'HR & IT Cited Policy Helpdesk',
       'Finance & Vendor Approval Router',
-      'Multi-Branch Executive Reporting Assistant',
-      'Onboarding & Asset Lifecycle Tracker'
+      'Multi-Branch Executive Reporting Assistant'
     ],
     safeguards: [
       'Role-based access so staff only search documents they are authorised to view',
-      'Complete approval logs for finance and HR audits',
-      'Human sign-off required for policy exceptions and disbursements'
+      'Principal architect verification and parity testing on every modernised module',
+      'Complete approval logs for finance and HR audits'
     ],
-    pilotStartingPoint: 'Begin with a Cited Internal Policy & IT Helpdesk Assistant or Finance Approval Router.',
+    pilotStartingPoint: 'Begin with a Legacy Module Auto-Migration pilot, a Cited Policy Helpdesk, or a Finance Approval Router.',
     targetBenchmarks: [
+      { label: 'Code Modernisation', value: 'Accelerated', note: 'Auto-Migrate AI Engine + architect review' },
       { label: 'Approval Cycles', value: 'Faster routing', note: 'Illustrative target benchmark via automated reminders' },
-      { label: 'Policy Lookups', value: 'Instant cited', note: 'Grounded in approved HR/IT handbooks' },
-      { label: 'Branch Reporting', value: 'Unified view', note: 'Role-governed operational dashboards' }
+      { label: 'Policy Lookups', value: 'Instant cited', note: 'Grounded in approved HR/IT handbooks' }
     ]
   }
 ];
 
 export const PILOT_SCENARIOS: PilotScenario[] = [
+  {
+    id: 'legacy-code-cloud-migration',
+    sector: 'Enterprise Ops',
+    title: 'Legacy Module Auto-Migration & Cloud Data Upgrade',
+    problem: 'An ageing enterprise application runs on an end-of-life framework and on-premise database, blocking cloud scaling and creating high maintenance overhead.',
+    workflow: 'Our in-house Auto-Migrate AI Engine analyses dependencies, converts a priority module into clean target-version code, and migrates its schema and data to a cloud database with automated parity tests.',
+    systems: ['Legacy Monolith / Older Stack', 'On-Premise SQL Database', 'AWS / Azure / GCP Cloud Target'],
+    humanControls: 'Principal architect code review, automated functional parity tests, and staged cutover with rollback.',
+    targetBenchmark: 'Illustrative target: significantly faster code conversion and validated data migration without multi-quarter rewrite risk.',
+    typicalPilot: '3–5 weeks'
+  },
   {
     id: 'admissions-whatsapp',
     sector: 'Education',
@@ -581,21 +659,32 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     humanControls: 'Role-based document access; HR/IT approves all policy exceptions and access grants.',
     targetBenchmark: 'Illustrative target: faster employee response with complete ticket logs.',
     typicalPilot: '3–4 weeks'
-  },
-  {
-    id: 'fee-ledger-recon',
-    sector: 'Education',
-    title: 'Fee Ledger Reconciliation & Reminders',
-    problem: 'Accounts teams manually match bank statements against student fee ledgers and send overdue reminders individually.',
-    workflow: 'Matches incoming payment references, flags mismatches for accounts staff and schedules approved parent reminders.',
-    systems: ['Fee Ledger', 'Bank Statements', 'WhatsApp / Email'],
-    humanControls: 'Accounts team approves exception matches and waiver adjustments.',
-    targetBenchmark: 'Illustrative target: lower month-end reconciliation effort.',
-    typicalPilot: '3–5 weeks'
   }
 ];
 
 export const INSIGHT_GUIDES: InsightGuide[] = [
+  {
+    id: 'legacy-to-cloud-ai-engine',
+    title: 'Modernising legacy code to the cloud without a risky big-bang rewrite',
+    category: 'Modernisation',
+    readingTime: '4 min read',
+    publishedDate: 'January 2027',
+    summary: 'How AI-assisted code conversion, dependency mapping and automated parity tests reduce the cost and risk of legacy-to-cloud upgrades.',
+    sections: [
+      {
+        heading: '1. Start with a bounded module, not the entire monolith',
+        body: 'Map dependencies first and isolate one self-contained module or service for pilot conversion. Proving parity on one slice removes guesswork before migrating the rest.'
+      },
+      {
+        heading: '2. Pair Auto-Migrate AI Engines with architect verification',
+        body: 'AI migration engines dramatically speed up boilerplate translation and target-version upgrades, while senior principal architects verify architecture boundaries, security and edge-case business logic.'
+      },
+      {
+        heading: '3. Validate data migration before cutover',
+        body: 'Run dry-run schema conversions, row-level checksum reconciliation and automated regression suites so production cutover is predictable and reversible.'
+      }
+    ]
+  },
   {
     id: 'start-without-replacing-erp',
     title: 'Where to start with AI without replacing your ERP',
@@ -619,38 +708,16 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
     ]
   },
   {
-    id: 'five-workflows-to-automate-first',
-    title: 'Five workflows to automate first',
-    category: 'Operations',
-    readingTime: '3 min read',
-    publishedDate: 'January 2027',
-    summary: 'The five highest-clarity starting points for businesses and institutions adopting practical AI.',
-    sections: [
-      {
-        heading: '1. Repetitive enquiries & status updates',
-        body: 'Fee structures, appointment timings, order status and policy questions consume hours of staff time every week and are ideal for grounded assistants.'
-      },
-      {
-        heading: '2. Document search & invoice routing',
-        body: 'Searching long manuals or extracting fields from vendor invoices and contractor bills delivers immediate time savings when paired with exception queues.'
-      },
-      {
-        heading: '3. Approval reminders & operational summaries',
-        body: 'Automated nudges for pending approvals and plain-English management summaries remove inbox chasing without changing who holds decision authority.'
-      }
-    ]
-  },
-  {
     id: 'how-to-judge-an-ai-pilot',
-    title: 'How to judge an AI pilot',
-    category: 'AI-ERP',
+    title: 'How to judge an AI or modernisation pilot',
+    category: 'Operations',
     readingTime: '4 min read',
     publishedDate: 'January 2027',
-    summary: 'A practical checklist for evaluating accuracy, exception rates, staff adoption, auditability and total cost.',
+    summary: 'A practical checklist for evaluating accuracy, parity, exception rates, staff adoption, auditability and IP ownership.',
     sections: [
       {
         heading: 'Measure business outcome, not demo polish',
-        body: 'A good pilot tracks time saved per task, response speed and how often staff actually use the tool during normal working weeks.'
+        body: 'A good pilot tracks time saved per task, code parity, response speed and how often staff actually use the tool during normal working weeks.'
       },
       {
         heading: 'Check exception rate and auditability',
@@ -658,7 +725,7 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
       },
       {
         heading: 'Confirm IP ownership and scale path',
-        body: 'Before expanding, confirm who owns custom code, how ongoing support works and what the next adjacent workflow requires.'
+        body: 'Before expanding, confirm who owns custom code, how ongoing support works and what the next adjacent workflow or module requires.'
       }
     ]
   }
@@ -667,31 +734,31 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
 export const HOME_FAQS = [
   {
     q: 'Do we need to replace our ERP or CRM?',
-    a: 'No. Our first approach is to connect AI workflows to the systems you already use. Replacement is considered only if the current system cannot support the required outcome.'
+    a: 'No. Our first approach is to connect AI workflows to the systems you already use. When a legacy codebase genuinely needs upgrading to the cloud, we modernise it incrementally rather than forcing a disruptive big-bang replacement.'
+  },
+  {
+    q: 'How does your Auto-Migrate / Modernize AI Engine work?',
+    a: 'Our in-house Auto-Migrate AI Engine analyses legacy codebases and database schemas to accelerate conversion into modern target-version code. Every converted module is verified by principal architects and validated with automated parity and data reconciliation tests.'
   },
   {
     q: 'How quickly can a pilot start?',
-    a: 'A focused pilot typically runs 3–5 weeks after discovery, subject to scope, data/system access and approval rules.'
+    a: 'A focused AI automation or legacy module modernisation pilot typically runs 3–5 weeks after discovery, subject to scope, system access and approval rules.'
   },
   {
     q: 'Who controls sensitive decisions?',
     a: 'Your team does. Sensitive actions are routed for human approval, with context, source citations where relevant and an audit log.'
   },
   {
-    q: 'Who owns the custom work?',
-    a: 'Custom deliverables are built for 100% client IP ownership, subject to the signed agreement and any third-party or open-source components.'
+    q: 'Who owns the custom or modernised code?',
+    a: 'Custom deliverables and modernised target codebases are built for 100% client IP ownership, subject to the signed agreement and any third-party or open-source components.'
   },
   {
     q: 'Can you work with our internal IT team?',
     a: 'Yes. We can lead delivery, work alongside internal teams, or provide a senior pod under agreed governance.'
   },
   {
-    q: 'Which industries do you serve?',
-    a: 'Our current focus is education, construction, healthcare and corporate/enterprise operations, plus B2B teams with repetitive document, enquiry and approval workflows.'
-  },
-  {
     q: 'How is commercial scope decided?',
-    a: 'Commercial terms and timelines are confirmed in writing after a short discovery call, based on workflow complexity, integrations, data readiness and security requirements.'
+    a: 'Commercial terms and timelines are confirmed in writing after a short discovery call, based on workflow or codebase complexity, integrations, data readiness and security requirements.'
   },
   {
     q: 'What is Trio?',
