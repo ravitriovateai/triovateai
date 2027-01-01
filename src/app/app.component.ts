@@ -45,33 +45,24 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly homeFaqs = HOME_FAQS;
   readonly currentYear = new Date().getFullYear();
 
-  // Routing & Layout Signals
   currentRoute = signal<AppRoute>('/');
   mobileMenuOpen = signal<boolean>(false);
   headerScrolled = signal<boolean>(false);
 
-  // Interactive Page States
   workFilter = signal<'All' | 'Education' | 'Enterprise Ops' | 'Construction' | 'Healthcare'>('All');
   insightFilter = signal<'All' | 'AI Automation' | 'Operations' | 'Engineering Pods' | 'AI-ERP'>('All');
   activeGuide = signal<InsightGuide | null>(null);
   openFaqIndex = signal<number | null>(0);
-  heroWorkflowTab = signal<'overlay' | 'erp'>('overlay');
 
-  // Video Availability & Playback State (hides CTA + player if MP4 not present)
+  // Video state preserved untouched
   videoAvailable = signal<boolean>(false);
   videoPlaying = signal<boolean>(false);
   videoTranscriptOpen = signal<boolean>(false);
 
-  // Asset Fallback Tracking
   brokenImages = signal<Record<string, boolean>>({});
-
-  // Cookie Consent Banner
   cookieConsent = signal<'unset' | 'accepted' | 'rejected'>('unset');
-
-  // Compact Trio Launcher State
   trioQuickPanelOpen = signal<boolean>(false);
 
-  // Calendar-Invite Booking State (no prefilled date/time so it never looks confirmed)
   booking: DiscoveryCallBooking = {
     fullName: '',
     workEmail: '',
@@ -152,7 +143,8 @@ export class AppComponent implements OnInit, OnDestroy {
       '#erp-suite': '/services/custom-ai-erp',
       '#leadership': '/about',
       '#about': '/about',
-      '#proof': '/work',
+      '#proof': '/pilots',
+      '#work': '/pilots',
       '#book': '/contact',
       '#contact': '/contact'
     };
@@ -162,7 +154,12 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private syncRouteFromLocation() {
-    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    let path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    // Redirect /work to /pilots cleanly
+    if (path === '/work') {
+      path = '/pilots';
+      window.history.replaceState({}, '', '/pilots');
+    }
     const resolved: AppRoute = this.validRoutes.has(path as AppRoute) ? (path as AppRoute) : '/404';
     this.currentRoute.set(resolved);
     this.updateSeoMetadata(resolved);
@@ -289,7 +286,7 @@ export class AppComponent implements OnInit, OnDestroy {
     window.open(outlookUrl.toString(), '_blank', 'noopener,noreferrer');
     this.bookingStatus.set({
       type: 'success',
-      text: `Outlook calendar invite draft opened for ${this.site.email} and ${b.workEmail.trim()}. Please click Send in Outlook to confirm, or download the .ICS file below.`
+      text: `Outlook calendar invite draft opened for ${this.site.email} and ${b.workEmail.trim()}. Click Send in Outlook to confirm, or download the .ICS file below.`
     });
   }
 
@@ -346,11 +343,10 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.bookingStatus.set({
       type: 'success',
-      text: `Calendar invite (.ics) downloaded for ${this.site.email} and ${b.workEmail.trim()}. Open it in Outlook, Apple Calendar, or Google Calendar to send.`
+      text: `Calendar invite (.ics) downloaded for ${this.site.email} and ${b.workEmail.trim()}.`
     });
   }
 
-  // ================= DYNAMIC SEO, CANONICAL & JSON-LD =================
   private updateSeoMetadata(route: AppRoute) {
     const meta = ROUTE_META[route] || ROUTE_META['/404'];
     document.title = meta.title;

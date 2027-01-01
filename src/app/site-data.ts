@@ -9,7 +9,7 @@ export type AppRoute =
   | '/industries/construction'
   | '/industries/healthcare'
   | '/industries/corporate-offices'
-  | '/work'
+  | '/pilots'
   | '/about'
   | '/security'
   | '/insights'
@@ -46,7 +46,6 @@ export interface ServiceDetail {
   process: { step: string; desc: string }[];
   deliverables: string[];
   safeguards: string[];
-  faqs: { q: string; a: string }[];
   ctaLabel: string;
 }
 
@@ -65,7 +64,6 @@ export interface IndustryDetail {
   safeguards: string[];
   pilotStartingPoint: string;
   targetBenchmarks: { label: string; value: string; note: string }[];
-  faqs: { q: string; a: string }[];
 }
 
 export interface PilotScenario {
@@ -160,10 +158,10 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
     description: 'HR queries, onboarding, finance approvals, IT helpdesk and cited internal document search for multi-branch corporate offices.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Industries', path: '/industries' }, { label: 'Corporate Offices' }]
   },
-  '/work': {
-    title: 'Pilot Scenarios & Practical AI Workflows | TriovateAI',
-    description: 'Explore illustrative AI pilot scenarios for admissions, document search, approvals, billing and helpdesks, with human controls and target benchmarks.',
-    breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Work & Pilot Scenarios' }]
+  '/pilots': {
+    title: 'Pilots | Illustrative AI Pilot Scenarios — TriovateAI',
+    description: 'Explore six illustrative AI pilot scenarios for admissions, document search, approvals, billing and helpdesks, with human controls and target benchmarks.',
+    breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Pilots' }]
   },
   '/about': {
     title: 'About TriovateAI | Enterprise Discipline, Startup Agility',
@@ -202,7 +200,7 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   },
   '/terms': {
     title: 'Terms of Use | TriovateAI',
-    description: 'Terms governing use of the TriovateAI website, indicative information and demo tools.',
+    description: 'Terms governing use of the TriovateAI website and demo tools.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Terms of Use' }]
   },
   '/cookies': {
@@ -223,11 +221,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
     name: 'AI Automation on Existing Systems',
     shortName: 'AI Automation',
     h1: 'Reduce manual work without replacing your core software',
-    summary: 'Connect practical AI assistants to your ERP, CRM, documents, email and WhatsApp. Your team reviews exceptions; routine work moves automatically with citations and audit logs.',
+    summary: 'Connect practical AI assistants to your ERP, CRM, documents, email and WhatsApp. Your team reviews exceptions; routine work moves with citations and audit logs.',
     intro: 'We connect AI assistants directly to the Enterprise Resource Planning (ERP), Customer Relationship Management (CRM), databases, documents, email and WhatsApp your team already relies on.',
     whoItHelps: 'Operations heads, finance teams, support leads and institution administrators losing hours each week to copy-pasting and repeat enquiries.',
     typicalTimeline: 'Typical pilot in 3–5 weeks, subject to scope, system access and approval rules.',
-    engagementNote: 'Pilot scoped and agreed after a short discovery call.',
+    engagementNote: 'Scoped after discovery',
     image: '/images/dashboard-ai-automation.webp',
     imageAlt: 'Illustrative AI automation dashboard with enquiry queue, document citations and approval tasks',
     problems: [
@@ -265,10 +263,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'Source citations to reduce unverified AI outputs',
       'Full action audit logs for management review'
     ],
-    faqs: [
-      { q: 'Do we need to replace our ERP or CRM?', a: 'No. Our first approach is to connect AI workflows to the software you already use.' },
-      { q: 'How do you prevent incorrect answers?', a: 'Document assistants are grounded in your approved files with source citations, and sensitive actions require human approval.' }
-    ],
     ctaLabel: 'Book a Discovery Call'
   },
   {
@@ -277,11 +271,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
     name: 'Dedicated Senior Engineering Pods',
     shortName: 'Senior Pods',
     h1: 'Senior engineering capacity, with clear accountability',
-    summary: 'Add senior engineers with principal architect oversight, clear delivery cadence and direct accountability. Built for product, platform and automation roadmaps that cannot wait.',
+    summary: 'Add senior engineers with principal architect oversight, clear delivery cadence and direct accountability for product and automation roadmaps.',
     intro: 'A TriovateAI pod pairs experienced software and AI engineers with direct principal architect oversight, transparent sprint governance and business-first communication.',
     whoItHelps: 'CTOs, product leaders and enterprise IT managers who need senior build capacity without long hiring cycles or junior-heavy agency layers.',
     typicalTimeline: 'Discovery, pod design and onboarding plan agreed based on role availability and system access.',
-    engagementNote: 'Engagement model agreed after a short discovery call.',
+    engagementNote: 'Scoped after discovery',
     image: '/images/dashboard-senior-pod-delivery.webp',
     imageAlt: 'Illustrative senior engineering pod delivery dashboard with roadmap, reviews and release status',
     problems: [
@@ -319,10 +313,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'No use of client code or data to train external models',
       'Clear escalation path to principal leadership'
     ],
-    faqs: [
-      { q: 'Can a pod work alongside our internal IT team?', a: 'Yes. Pods integrate into your existing tools, code review standards and sprint rituals.' },
-      { q: 'Who owns the code written by the pod?', a: 'Custom deliverables are built for 100% client IP ownership, subject to the signed agreement and standard open-source components.' }
-    ],
     ctaLabel: 'Book a Discovery Call'
   },
   {
@@ -335,7 +325,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     intro: 'When disconnected spreadsheets and legacy tools can no longer keep up, we build modular AI-assisted ERP platforms tailored to education, construction, healthcare and corporate offices.',
     whoItHelps: 'School/college directors, hospital administrators, construction principals and multi-branch business owners seeking one unified system.',
     typicalTimeline: 'Phased rollout beginning with discovery and priority module launch; timeline confirmed after workflow review.',
-    engagementNote: 'Phased rollout and commercial scope agreed after discovery.',
+    engagementNote: 'Scoped after discovery',
     image: '/images/dashboard-custom-ai-erp.webp',
     imageAlt: 'Illustrative custom AI-ERP dashboard with ledgers, scheduling, approvals and reports',
     problems: [
@@ -372,10 +362,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'Human approval gates for financial entries, fee waivers and sensitive notices',
       'Structured audit logs for every edit and approval',
       'Privacy-first data handling aligned to institutional requirements'
-    ],
-    faqs: [
-      { q: 'Can we roll out module by module instead of all at once?', a: 'Yes. Phased rollouts reduce disruption and let your staff see value within weeks.' },
-      { q: 'Will our staff need technical training?', a: 'No. Interfaces are designed in plain business language with guided staff onboarding.' }
     ],
     ctaLabel: 'Book a Discovery Call'
   }
@@ -419,10 +405,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       { label: 'Routine Enquiry Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
       { label: 'Enquiry Coverage', value: 'Always-on', note: 'Automated first response with staff escalation' },
       { label: 'Fee Reconciliation', value: 'Streamlined', note: 'Automated ledger checks with finance approval' }
-    ],
-    faqs: [
-      { q: 'Can the assistant answer parents in regional languages?', a: 'Yes, multilingual support can be configured based on your approved institutional content.' },
-      { q: 'Does it integrate with our existing student database?', a: 'Yes, we can connect onto your existing ERP or build a dedicated campus platform.' }
     ]
   },
   {
@@ -462,9 +444,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       { label: 'BOQ & Quote Review', value: 'Faster prep', note: 'Illustrative target benchmark with engineer sign-off' },
       { label: 'Approval Turnaround', value: 'Clearer routing', note: 'Target benchmark via automated PO tracking' },
       { label: 'Site Material View', value: 'Unified view', note: 'Consolidated across active project stores' }
-    ],
-    faqs: [
-      { q: 'Can site supervisors submit updates easily on mobile?', a: 'Yes, workflows can capture structured updates from mobile forms or WhatsApp with approval checks.' }
     ]
   },
   {
@@ -504,9 +483,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       { label: 'Front-Desk Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
       { label: 'Claim Pre-Checks', value: 'Automated', note: 'Flags missing documents before TPA submission' },
       { label: 'Pharmacy Alerts', value: 'Proactive', note: 'Batch expiry and reorder tracking' }
-    ],
-    faqs: [
-      { q: 'Does the AI give medical advice to patients?', a: 'Never. Patient-facing assistants handle operational enquiries and appointments only; clinical summaries require clinician review.' }
     ]
   },
   {
@@ -546,9 +522,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
       { label: 'Approval Cycles', value: 'Faster routing', note: 'Illustrative target benchmark via automated reminders' },
       { label: 'Policy Lookups', value: 'Instant cited', note: 'Grounded in approved HR/IT handbooks' },
       { label: 'Branch Reporting', value: 'Unified view', note: 'Role-governed operational dashboards' }
-    ],
-    faqs: [
-      { q: 'Can this connect to our existing Microsoft 365, Google Workspace, or ERP?', a: 'Yes, workflows are designed to integrate with your current productivity and ERP stack.' }
     ]
   }
 ];
