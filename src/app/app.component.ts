@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { DemoComponent } from './demo/demo.component';
 import {
   AppRoute,
+  ServiceSlug,
   SITE_CONFIG,
   ROUTE_META,
   SERVICES_DATA,
@@ -11,9 +12,12 @@ import {
   PILOT_SCENARIOS,
   INSIGHT_GUIDES,
   HOME_FAQS,
+  HERO_DIAGRAM_TABS,
+  INTEREST_MAP,
   ServiceDetail,
   IndustryDetail,
-  InsightGuide
+  InsightGuide,
+  HeroDiagramTab
 } from './site-data';
 
 export interface DiscoveryCallBooking {
@@ -43,15 +47,16 @@ export class AppComponent implements OnInit, OnDestroy {
   readonly pilotScenarios = PILOT_SCENARIOS;
   readonly insightGuides = INSIGHT_GUIDES;
   readonly homeFaqs = HOME_FAQS;
+  readonly heroTabs = HERO_DIAGRAM_TABS;
   readonly currentYear = new Date().getFullYear();
 
   currentRoute = signal<AppRoute>('/');
   mobileMenuOpen = signal<boolean>(false);
   headerScrolled = signal<boolean>(false);
 
+  activeHeroTabSlug = signal<ServiceSlug>('ai-automation');
   workFilter = signal<'All' | 'Enterprise Ops' | 'Education' | 'Construction' | 'Healthcare'>('All');
   insightFilter = signal<'All' | 'Modernisation' | 'AI Automation' | 'Operations'>('All');
-  activeGuide = signal<InsightGuide | null>(null);
   openFaqIndex = signal<number | null>(0);
 
   videoAvailable = signal<boolean>(false);
@@ -77,7 +82,7 @@ export class AppComponent implements OnInit, OnDestroy {
   bookingStatus = signal<{ type: 'success' | 'error'; text: string } | null>(null);
 
   private readonly validRoutes = new Set<AppRoute>(Object.keys(ROUTE_META) as AppRoute[]);
-  private popstateHandler = () => this.syncRouteFromLocation();
+  private popstateHandler = () => this.syncRouteFromLocation(false);
 
   @HostListener('window:scroll')
   onScroll() {
@@ -88,13 +93,12 @@ export class AppComponent implements OnInit, OnDestroy {
   onEscape() {
     this.mobileMenuOpen.set(false);
     this.trioQuickPanelOpen.set(false);
-    this.activeGuide.set(null);
   }
 
   ngOnInit() {
     this.loadCookiePreference();
     this.handleLegacyHashRedirects();
-    this.syncRouteFromLocation();
+    this.syncRouteFromLocation(false);
     this.checkVideoAvailability();
     window.addEventListener('popstate', this.popstateHandler);
   }
@@ -140,7 +144,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private handleLegacyHashRedirects() {
     const hash = window.location.hash.toLowerCase();
-    const map: Record<string, AppRoute> = {
+    const map: Record<string, string> = {
       '#services': '/services',
       '#offerings': '/services',
       '#industries': '/industries',
@@ -149,15 +153,54 @@ export class AppComponent implements OnInit, OnDestroy {
       '#about': '/about',
       '#proof': '/pilots',
       '#work': '/pilots',
-      '#book': '/contact',
-      '#contact': '/contact'
+      '#book': '/contact#book-form',
+      '#contact': '/contact#book-form'
     };
     if (map[hash]) {
       window.history.replaceState({}, '', map[hash]);
     }
   }
 
-  private syncRouteFromLocation() {
+  private applyQueryParams(search: string) {
+    const params = new URLSearchParams(search);
+    const interestParam = params.get('interest') as ServiceSlug | null;
+    if (interestParam && INTEREST_MAP[interestParam]) {
+      this.booking.interest = INTEREST_MAP[interestParam];
+    }
+  }
+
+  private scrollToTopInstant() {
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.scrollTop = 0;
+    document.body.scrollTop = 0;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+      html.style.scrollBehavior = prevBehavior;
+    });
+  }
+
+  private scrollToHashOrTop(hash: string) {
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          this.scrollToTopInstant();
+        }
+      }, 40);
+    } else {
+      this.scrollToTopInstant();
+    }
+  }
+
+  private syncRouteFromLocation(forceScroll: boolean) {
     let path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     if (path === '/work') {
       path = '/pilots';
@@ -165,34 +208,58 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     const resolved: AppRoute = this.validRoutes.has(path as AppRoute) ? (path as AppRoute) : '/404';
     this.currentRoute.set(resolved);
+    this.applyQueryParams(window.location.search);
     this.updateSeoMetadata(resolved);
+
+    if (forceScroll) {
+      this.scrollToHashOrTop(window.location.hash);
+    } else if (window.location.hash) {
+      this.scrollToHashOrTop(window.location.hash);
+    }
   }
 
-  navigate(route: AppRoute, event?: Event) {
+  navigate(target: string, event?: Event) {
     if (event) event.preventDefault();
     this.mobileMenuOpen.set(false);
     this.trioQuickPanelOpen.set(false);
-    this.activeGuide.set(null);
 
-    if (window.location.pathname !== route) {
-      window.history.pushState({}, '', route);
+    const parsed = new URL(target, window.location.origin);
+    let path = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    if (path === '/work') path = '/pilots';
+
+    const resolved: AppRoute = this.validRoutes.has(path as AppRoute) ? (path as AppRoute) : '/404';
+    const nextUrl = `${resolved}${parsed.search}${parsed.hash}`;
+
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
     }
-    this.currentRoute.set(route);
-    this.updateSeoMetadata(route);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    this.currentRoute.set(resolved);
+    this.applyQueryParams(parsed.search);
+    this.updateSeoMetadata(resolved);
+    this.scrollToHashOrTop(parsed.hash);
   }
 
   scrollToHomeVideo(event?: Event) {
     if (event) event.preventDefault();
     if (!this.videoAvailable()) return;
     if (this.currentRoute() !== '/') {
-      this.navigate('/');
-      setTimeout(() => {
-        document.getElementById('intro-video')?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
+      this.navigate('/#intro-video');
     } else {
-      document.getElementById('intro-video')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('intro-video')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  getActiveHeroTab(): HeroDiagramTab {
+    return this.heroTabs.find(t => t.slug === this.activeHeroTabSlug()) || this.heroTabs[0];
+  }
+
+  onHeroTabKeydown(event: KeyboardEvent, index: number) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const delta = event.key === 'ArrowRight' ? 1 : -1;
+    const nextIdx = (index + delta + this.heroTabs.length) % this.heroTabs.length;
+    this.activeHeroTabSlug.set(this.heroTabs[nextIdx].slug);
   }
 
   getActiveMeta() {
@@ -205,6 +272,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
   getActiveIndustry(): IndustryDetail | undefined {
     return this.industries.find(i => i.route === this.currentRoute());
+  }
+
+  getActiveInsight(): InsightGuide | undefined {
+    return this.insightGuides.find(g => g.route === this.currentRoute());
+  }
+
+  getRelatedInsights(currentSlug: string): InsightGuide[] {
+    return this.insightGuides.filter(g => g.slug !== currentSlug);
   }
 
   getFilteredScenarios() {

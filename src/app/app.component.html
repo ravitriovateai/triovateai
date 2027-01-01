@@ -33,12 +33,12 @@
         <a href="/industries" (click)="navigate('/industries', $event)" [ngClass]="{'nav-active': currentRoute().startsWith('/industries')}" class="hover:text-white transition-colors">Industries</a>
         <a href="/pilots" (click)="navigate('/pilots', $event)" [ngClass]="{'nav-active': currentRoute() === '/pilots'}" class="hover:text-white transition-colors">Pilots</a>
         <a href="/about" (click)="navigate('/about', $event)" [ngClass]="{'nav-active': currentRoute() === '/about'}" class="hover:text-white transition-colors">About</a>
-        <a href="/insights" (click)="navigate('/insights', $event)" [ngClass]="{'nav-active': currentRoute() === '/insights'}" class="hover:text-white transition-colors">Insights</a>
+        <a href="/insights" (click)="navigate('/insights', $event)" [ngClass]="{'nav-active': currentRoute().startsWith('/insights')}" class="hover:text-white transition-colors">Insights</a>
       </nav>
 
       <!-- Single Primary CTA + Mobile Hamburger -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary !min-h-[40px] !px-3.5 sm:!px-4 !text-xs sm:!text-sm whitespace-nowrap">
+        <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary !min-h-[40px] !px-3.5 sm:!px-4 !text-xs sm:!text-sm whitespace-nowrap">
           <span class="sm:hidden">Book a Call</span>
           <span class="hidden sm:inline">Book a Discovery Call</span>
         </a>
@@ -57,9 +57,9 @@
       <a href="/industries" (click)="navigate('/industries', $event)" [ngClass]="{'nav-active': currentRoute().startsWith('/industries')}" class="block py-3 text-base text-[#F4F8FF] border-b border-sky-300/10">Industries</a>
       <a href="/pilots" (click)="navigate('/pilots', $event)" [ngClass]="{'nav-active': currentRoute() === '/pilots'}" class="block py-3 text-base text-[#F4F8FF] border-b border-sky-300/10">Pilots</a>
       <a href="/about" (click)="navigate('/about', $event)" [ngClass]="{'nav-active': currentRoute() === '/about'}" class="block py-3 text-base text-[#F4F8FF] border-b border-sky-300/10">About</a>
-      <a href="/insights" (click)="navigate('/insights', $event)" [ngClass]="{'nav-active': currentRoute() === '/insights'}" class="block py-3 text-base text-[#F4F8FF] border-b border-sky-300/10">Insights</a>
+      <a href="/insights" (click)="navigate('/insights', $event)" [ngClass]="{'nav-active': currentRoute().startsWith('/insights')}" class="block py-3 text-base text-[#F4F8FF] border-b border-sky-300/10">Insights</a>
       <div class="pt-3">
-        <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary w-full">Book a Discovery Call</a>
+        <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary w-full">Book a Discovery Call</a>
       </div>
     </nav>
   </header>
@@ -83,7 +83,7 @@
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/'">
 
-      <!-- 1. Hero -->
+      <!-- 1. Hero + Restrained 4-Tab Interactive Service Diagram -->
       <section class="section-pad">
         <div class="triovate-container">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -91,14 +91,14 @@
               <p class="text-sm text-[#14D8C4] font-medium">
                 AI automation &amp; Legacy Modernisation &amp; Cloud Migration
               </p>
-              <h1 class="text-[clamp(2.2rem,4.6vw,3.55rem)] font-semibold leading-[1.08] tracking-tight text-white">
+              <h1 class="text-[clamp(2.2rem,4.6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-white">
                 Practical AI automation &amp; cloud modernisation for your systems
               </h1>
               <p class="text-base sm:text-lg text-[#D3E0F0] max-w-[58ch]">
                 TriovateAI automates repetitive work on the systems you already use and upgrades ageing software and databases to the cloud through phased migration, parallel runs and principal architect oversight.
               </p>
               <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
+                <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary">Book a Discovery Call</a>
                 <button *ngIf="videoAvailable()" type="button" (click)="scrollToHomeVideo($event)" class="btn-secondary">
                   <i class="fa-solid fa-play text-xs text-[#14D8C4]"></i> Watch 2-Minute Intro
                 </button>
@@ -108,38 +108,59 @@
               </div>
             </div>
 
-            <!-- Hero Proof Artefact -->
+            <!-- Interactive 4-Tab Service Flow Diagram -->
             <div class="lg:col-span-6 min-w-0">
-              <div class="surface-card p-5 space-y-4">
-                <div class="flex items-center justify-between border-b border-sky-300/15 pb-3 text-xs">
-                  <span class="font-mono-label text-[#B4C5DC]">Illustrative workflow &amp; migration view</span>
-                  <span class="text-[#14D8C4] font-mono-label">Human-in-the-loop</span>
+              <div class="surface-card p-4 sm:p-5 space-y-4">
+                <div role="tablist" aria-label="TriovateAI Services Diagram" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[#050B18] p-1 rounded-lg border border-sky-300/15">
+                  <button *ngFor="let tab of heroTabs; let i = index"
+                          type="button"
+                          role="tab"
+                          [id]="'hero-tab-' + tab.slug"
+                          [attr.aria-selected]="activeHeroTabSlug() === tab.slug"
+                          [attr.aria-controls]="'hero-panel-' + tab.slug"
+                          (click)="activeHeroTabSlug.set(tab.slug)"
+                          (keydown)="onHeroTabKeydown($event, i)"
+                          [ngClass]="activeHeroTabSlug() === tab.slug ? 'bg-[#0B1A33] text-[#14D8C4] border border-[#14D8C4]/45 font-semibold' : 'text-[#D3E0F0] border border-transparent hover:text-white'"
+                          class="px-2 py-2 rounded-md text-xs text-center transition-colors cursor-pointer leading-tight">
+                    {{ tab.label }}
+                  </button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                  <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
-                    <div class="text-[#B4C5DC]">1. Existing &amp; legacy</div>
-                    <div class="font-semibold text-white mt-1">ERP, CRM, Excel, DBs</div>
+
+                <ng-container *ngIf="getActiveHeroTab() as activeTab">
+                  <div role="tabpanel"
+                       [id]="'hero-panel-' + activeTab.slug"
+                       [attr.aria-labelledby]="'hero-tab-' + activeTab.slug"
+                       class="hero-diagram-panel space-y-4">
+
+                    <!-- Subtle SVG Connector Bar (desktop) -->
+                    <svg viewBox="0 0 480 18" class="hidden sm:block w-full h-4" aria-hidden="true">
+                      <line x1="20" y1="9" x2="460" y2="9" stroke="#14D8C4" stroke-opacity="0.45" stroke-width="1.5" class="flow-connector"/>
+                      <circle cx="60" cy="9" r="3" fill="#B4C5DC"/>
+                      <circle cx="180" cy="9" r="3.5" fill="#14D8C4"/>
+                      <circle cx="300" cy="9" r="3" fill="#38BDF8"/>
+                      <circle cx="420" cy="9" r="3.5" fill="#2EE6A8"/>
+                    </svg>
+
+                    <!-- 4 Flow Nodes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      <div *ngFor="let node of activeTab.nodes"
+                           [ngClass]="node.accent ? 'node-accent-pulse border-[#14D8C4]/50' : 'border-sky-300/15'"
+                           class="p-3 rounded-lg bg-[#050B18] border space-y-1">
+                        <div class="font-mono-label text-[11px]" [ngClass]="node.accent ? 'text-[#14D8C4]' : 'text-[#B4C5DC]'">{{ node.step }}</div>
+                        <div class="font-semibold text-white text-[13px]">{{ node.title }}</div>
+                        <div class="text-[#B4C5DC]">{{ node.detail }}</div>
+                      </div>
+                    </div>
+
+                    <!-- One-line Business Outcome + Explore Link -->
+                    <div class="pt-3 border-t border-sky-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                      <p class="text-[#D3E0F0] leading-relaxed">{{ activeTab.outcome }}</p>
+                      <a [href]="activeTab.route" (click)="navigate(activeTab.route, $event)" class="text-[#14D8C4] font-semibold hover:underline whitespace-nowrap shrink-0">
+                        {{ activeTab.ctaLabel }} &rarr;
+                      </a>
+                    </div>
                   </div>
-                  <div class="p-3 rounded-lg bg-[#050B18] border border-[#14D8C4]/40">
-                    <div class="text-[#14D8C4]">2. Governed layer</div>
-                    <div class="font-semibold text-white mt-1">AI Workflows &amp; Cloud Upgrade</div>
-                  </div>
-                  <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
-                    <div class="text-[#B4C5DC]">3. Verified output</div>
-                    <div class="font-semibold text-white mt-1">Modern cloud + audit logs</div>
-                  </div>
-                </div>
-                <div class="rounded-lg bg-[#050B18] border border-sky-300/15 p-3.5 text-xs space-y-2">
-                  <div class="text-[#B4C5DC] font-mono-label">Sample governance queue (redacted / illustrative)</div>
-                  <div class="flex items-center justify-between py-1.5 border-t border-sky-300/10">
-                    <span class="text-white">Billing Module &rarr; Cloud Parallel Run</span>
-                    <span class="text-[#14D8C4] font-mono-label">Reconciliation checked</span>
-                  </div>
-                  <div class="flex items-center justify-between py-1.5 border-t border-sky-300/10">
-                    <span class="text-white">Vendor Invoice #4821 — PO Match</span>
-                    <span class="text-[#D3E0F0] font-mono-label">Awaiting finance sign-off</span>
-                  </div>
-                </div>
+                </ng-container>
               </div>
             </div>
           </div>
@@ -207,7 +228,7 @@
         </div>
       </section>
 
-      <!-- 4. Legacy Modernisation & Cloud Migration — Labelled Before/After Diagram -->
+      <!-- 4. Legacy Modernisation & Cloud Migration — Visual Model Diagram -->
       <section class="section-pad bg-[#071224] border-y border-sky-300/10">
         <div class="triovate-container space-y-8">
           <div class="max-w-3xl space-y-3">
@@ -216,34 +237,22 @@
               Upgrade ageing systems to the cloud through phased migration and parallel runs
             </h2>
             <p class="text-sm sm:text-base text-[#D3E0F0] leading-relaxed">
-              Migrate when the current system can be upgraded safely; rebuild with Custom AI-ERP when the process itself needs redesign. We combine internal AI-assisted code conversion with principal architect review and agreed data reconciliation (record counts, checksums/sample verification, exception report and rollback plan).
+              Migrate when the current system can be upgraded safely; rebuild with
+              <a href="/services/custom-ai-erp" (click)="navigate('/services/custom-ai-erp', $event)" class="text-[#14D8C4] underline">Custom AI-ERP</a>
+              when the process itself needs redesign.
             </p>
           </div>
 
-          <div class="surface-card p-5 sm:p-7 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-300/15 pb-3 text-xs font-mono-label">
-              <span class="text-[#B4C5DC]">Before / after migration architecture (illustrative)</span>
-              <span class="text-[#14D8C4]">Reconciliation &amp; rollback agreed in discovery</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2">
-                <div class="text-xs font-mono-label text-[#B4C5DC]">1. BEFORE</div>
-                <h3 class="font-semibold text-white">Ageing ERP / CRM + Excel</h3>
-                <p class="text-xs text-[#D3E0F0]">Monolithic code, manual spreadsheet workarounds, on-premise databases and slow reporting.</p>
-              </div>
-              <div class="p-4 rounded-lg bg-[#050B18] border border-[#14D8C4]/45 space-y-2">
-                <div class="text-xs font-mono-label text-[#14D8C4]">2. TRANSITION</div>
-                <h3 class="font-semibold text-white">Phased Migration + Parallel Run</h3>
-                <p class="text-xs text-[#D3E0F0]">AI-assisted code upgrade, architect review, side-by-side testing, record counts, checksums/samples and rollback plan.</p>
-              </div>
-              <div class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2">
-                <div class="text-xs font-mono-label text-[#B4C5DC]">3. AFTER</div>
-                <h3 class="font-semibold text-white">Modern Cloud System + AI Automation</h3>
-                <p class="text-xs text-[#D3E0F0]">Scalable cloud architecture, reconciled cloud databases, clean APIs and governed AI workflows.</p>
-              </div>
-            </div>
-            <div class="pt-1">
-              <a href="/services/legacy-modernisation" (click)="navigate('/services/legacy-modernisation', $event)" class="text-sm font-medium text-[#14D8C4] hover:underline">
+          <div class="surface-card p-4 sm:p-6 space-y-4">
+            <img *ngIf="isImageAvailable(site.modernisationDiagram)"
+                 [src]="site.modernisationDiagram"
+                 (error)="markImageBroken(site.modernisationDiagram)"
+                 alt="Before, Transition and After diagram showing Ageing ERP/CRM and Excel moving through phased migration, parallel running, data reconciliation and rollback readiness into a modern cloud system with AI automation"
+                 width="1200" height="440" loading="lazy"
+                 class="w-full h-auto rounded-lg" />
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sky-300/15 text-sm">
+              <span class="text-[#B4C5DC] text-xs">Record counts, checksums/sample verification, exception report and rollback plan agreed in discovery.</span>
+              <a href="/services/legacy-modernisation" (click)="navigate('/services/legacy-modernisation', $event)" class="font-medium text-[#14D8C4] hover:underline">
                 Explore Legacy Modernisation &amp; Cloud Migration &rarr;
               </a>
             </div>
@@ -251,26 +260,33 @@
         </div>
       </section>
 
-      <!-- 5. Pilot Teasers (LIGHT EDITORIAL SECTION — 3 teasers only) -->
+      <!-- 5. Pilot Scenarios Preview (LIGHT EDITORIAL SECTION — CLICKABLE CARDS) -->
       <section class="section-pad light-section">
         <div class="triovate-container">
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div class="max-w-2xl">
-              <p class="text-sm font-medium text-[#0F766E]">Illustrative pilots</p>
-              <h2 class="text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold text-[#0A1930] mt-1">What a first pilot looks like</h2>
-              <p class="text-sm light-muted mt-2">Illustrative workflows with target benchmarks. Measured client results are shared only with permission.</p>
+              <p class="text-sm font-medium text-[#0F766E]">Pilot scenarios</p>
+              <h2 class="text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold text-[#0A1930] mt-1">Example pilot workflows</h2>
+              <p class="text-sm light-muted mt-2">{{ site.pilotDisclaimer }}</p>
             </div>
             <a href="/pilots" (click)="navigate('/pilots', $event)" class="text-sm font-semibold text-[#1D4ED8] hover:underline">View all 6 pilot scenarios &rarr;</a>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div *ngFor="let sc of pilotScenarios.slice(0, 3)" class="light-card p-6 flex flex-col justify-between gap-4">
+            <div *ngFor="let sc of pilotScenarios.slice(0, 3)" class="light-card p-6 flex flex-col justify-between gap-4 hover:border-[#2563EB] transition-colors">
               <div class="space-y-2">
                 <div class="text-xs font-mono-label text-[#0F766E]">{{ sc.sector }} &bull; {{ sc.typicalPilot }}</div>
-                <h3 class="text-base font-semibold text-[#0A1930]">{{ sc.title }}</h3>
+                <h3 class="text-base font-semibold text-[#0A1930]">
+                  <a [href]="sc.serviceRoute" (click)="navigate(sc.serviceRoute, $event)" class="hover:text-[#1D4ED8] hover:underline">{{ sc.title }}</a>
+                </h3>
                 <p class="text-sm light-muted">{{ sc.workflow }}</p>
               </div>
-              <div class="pt-3 border-t border-slate-200 text-xs light-muted">
-                <strong class="text-[#0A1930]">Safeguard:</strong> {{ sc.humanControls }}
+              <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
+                <div class="light-muted"><strong class="text-[#0A1930]">Safeguard:</strong> {{ sc.humanControls }}</div>
+                <a [href]="'/contact?interest=' + sc.interestKey + '#book-form'"
+                   (click)="navigate('/contact?interest=' + sc.interestKey + '#book-form', $event)"
+                   class="inline-block font-semibold text-[#1D4ED8] hover:underline pt-1">
+                  Discuss a similar pilot &rarr;
+                </a>
               </div>
             </div>
           </div>
@@ -299,7 +315,7 @@
         </div>
       </section>
 
-      <!-- 7. Intro Video Section (Auto-hidden if MP4 missing or unplayable) -->
+      <!-- 7. Intro Video Section -->
       <section *ngIf="videoAvailable()" id="intro-video" class="section-pad bg-[#071224] border-y border-sky-300/10">
         <div class="triovate-container max-w-4xl">
           <div class="max-w-2xl mb-8">
@@ -318,7 +334,7 @@
                   <span>Play 2-Minute Intro</span>
                 </button>
               </ng-container>
-              <video *ngIf="videoPlaying()" controls playsinline preload="metadata" (error)="onVideoPlaybackError()" class="w-full h-full"
+              <video *ngIf="videoPlaying()" controls autoplay playsinline preload="metadata" (error)="onVideoPlaybackError()" class="w-full h-full"
                      [poster]="isImageAvailable(site.videoPoster) ? site.videoPoster : ''">
                 <source [src]="site.videoSrc" type="video/mp4" />
                 <track kind="captions" [src]="site.videoCaptions" srclang="en" label="English captions" default />
@@ -368,7 +384,7 @@
               <p class="text-sm text-[#D3E0F0]">In a 30-minute discovery call, we will identify the right starting point and what a safe pilot would look like.</p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
-              <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
+              <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary">Book a Discovery Call</a>
               <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="btn-secondary">WhatsApp</a>
             </div>
           </div>
@@ -404,7 +420,7 @@
       </section>
 
       <section class="section-pad light-section">
-        <div class="triovate-container space-y-6">
+        <div class="triovate-container space-y-8">
           <h2 class="text-2xl font-semibold text-[#0A1930]">Which engagement fits your goal?</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
@@ -430,6 +446,15 @@
               </tbody>
             </table>
           </div>
+
+          <!-- CTA after comparison table -->
+          <div class="light-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-semibold text-[#0A1930]">Not sure which path fits your current systems?</h3>
+              <p class="text-sm light-muted mt-1">We will map your workflow or legacy stack in a 30-minute discovery call and recommend a safe first pilot.</p>
+            </div>
+            <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary shrink-0">Book a Discovery Call</a>
+          </div>
         </div>
       </section>
     </ng-container>
@@ -445,39 +470,35 @@
               <p class="text-sm font-medium text-[#14D8C4]">{{ svc.name }} &bull; {{ svc.priorityTag }}</p>
               <h1 class="text-[clamp(2rem,4vw,3rem)] font-semibold text-white leading-tight">{{ svc.h1 }}</h1>
               <p class="text-base sm:text-lg text-[#D3E0F0]">{{ svc.intro }}</p>
+
+              <!-- Migrate vs Rebuild Decision Cross-Link on Legacy Modernisation Page -->
+              <p *ngIf="svc.slug === 'legacy-modernisation'" class="text-sm text-[#D3E0F0] p-3.5 rounded-lg bg-[#0B1A33] border border-sky-300/20">
+                <strong class="text-white">Migrate vs. rebuild:</strong> Migrate when the current system can be upgraded safely; rebuild with
+                <a href="/services/custom-ai-erp" (click)="navigate('/services/custom-ai-erp', $event)" class="text-[#14D8C4] underline font-medium">Custom AI-ERP</a>
+                when the process itself needs redesign.
+              </p>
+
               <div class="flex flex-wrap gap-3 pt-2">
-                <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">{{ svc.ctaLabel }}</a>
+                <a [href]="'/contact?interest=' + svc.slug + '#book-form'" (click)="navigate('/contact?interest=' + svc.slug + '#book-form', $event)" class="btn-primary">{{ svc.ctaLabel }}</a>
                 <a href="/pilots" (click)="navigate('/pilots', $event)" class="btn-secondary">See Pilot Scenarios</a>
               </div>
             </div>
 
-            <!-- Proof Artefact: Before/After Diagram for Legacy Modernisation, or Redacted Architecture Panel -->
-            <div class="lg:col-span-6 surface-card p-5 space-y-3 text-xs">
+            <!-- Proof Artefact: modernisation-model.svg on Legacy Modernisation, or Framed Sample Screen -->
+            <div class="lg:col-span-6 surface-card p-4 sm:p-5 space-y-3 text-xs">
               <ng-container *ngIf="svc.slug === 'legacy-modernisation'; else defaultServiceArtefact">
-                <div class="flex items-center justify-between border-b border-sky-300/15 pb-2.5">
-                  <span class="font-mono-label text-[#B4C5DC]">Before / after migration diagram (illustrative)</span>
-                  <span class="text-[#14D8C4] font-mono-label">Parallel run</span>
-                </div>
-                <div class="space-y-2.5">
-                  <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
-                    <div class="font-mono-label text-[#B4C5DC]">1. BEFORE</div>
-                    <div class="text-white font-semibold mt-0.5">Ageing ERP / CRM + Excel &amp; on-premise databases</div>
-                  </div>
-                  <div class="p-3 rounded-lg bg-[#050B18] border border-[#14D8C4]/45">
-                    <div class="font-mono-label text-[#14D8C4]">2. TRANSITION</div>
-                    <div class="text-white font-semibold mt-0.5">Phased migration + parallel run (record counts, checksums/samples, rollback plan)</div>
-                  </div>
-                  <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
-                    <div class="font-mono-label text-[#B4C5DC]">3. AFTER</div>
-                    <div class="text-white font-semibold mt-0.5">Modern cloud system + reconciled data + AI automation</div>
-                  </div>
-                </div>
+                <img *ngIf="isImageAvailable(site.modernisationDiagram)"
+                     [src]="site.modernisationDiagram"
+                     (error)="markImageBroken(site.modernisationDiagram)"
+                     alt="Before, Transition and After diagram showing Ageing ERP/CRM and Excel moving through phased migration, parallel running, data reconciliation and rollback readiness into a modern cloud system with AI automation"
+                     width="1200" height="440"
+                     class="w-full h-auto rounded-lg" />
               </ng-container>
 
               <ng-template #defaultServiceArtefact>
                 <div class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2.5">
                   <div class="flex items-center justify-between border-b border-sky-300/15 pb-2">
-                    <span class="font-mono-label text-[#B4C5DC]">Illustrative sample screen (redacted)</span>
+                    <span class="font-mono-label text-[#B4C5DC]">Sample workflow view (redacted)</span>
                     <span class="text-[#14D8C4] font-mono-label">{{ svc.shortName }}</span>
                   </div>
                   <div class="text-[#B4C5DC]">Data flow: Client systems &rarr; Governed layer &rarr; Human review &rarr; Audit log</div>
@@ -569,18 +590,18 @@
             <h1 class="text-[clamp(2rem,4.2vw,3.1rem)] font-semibold text-white leading-tight">{{ ind.h1 }}</h1>
             <p class="text-base sm:text-lg text-[#D3E0F0]">{{ ind.intro }}</p>
             <div class="flex flex-wrap gap-3 pt-2">
-              <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
+              <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary">Book a Discovery Call</a>
               <a href="/pilots" (click)="navigate('/pilots', $event)" class="btn-secondary">See Pilot Scenarios</a>
             </div>
           </div>
 
           <div class="lg:col-span-5 surface-card p-5 space-y-3 text-xs">
-            <div class="font-mono-label text-[#B4C5DC] border-b border-sky-300/15 pb-2">{{ ind.name }} module &amp; workflow map (illustrative)</div>
+            <div class="font-mono-label text-[#B4C5DC] border-b border-sky-300/15 pb-2">{{ ind.name }} module &amp; workflow map</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div *ngFor="let mod of ind.modules" class="p-2.5 rounded-lg bg-[#050B18] border border-sky-300/15 text-white">{{ mod }}</div>
             </div>
             <div class="pt-2 border-t border-sky-300/15 space-y-1.5">
-              <div class="font-mono-label text-[#14D8C4]">Target pilot benchmarks (illustrative)</div>
+              <div class="font-mono-label text-[#14D8C4]">Target outcomes (pilot goals)</div>
               <div *ngFor="let bm of ind.targetBenchmarks" class="flex justify-between text-[#D3E0F0]">
                 <span>{{ bm.label }}</span>
                 <span class="font-mono-label text-white">{{ bm.value }}</span>
@@ -620,23 +641,23 @@
               <h2 class="text-lg font-semibold text-white mb-2">Recommended starting pilot</h2>
               <p class="text-sm text-[#D3E0F0]">{{ ind.pilotStartingPoint }}</p>
             </div>
-            <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary w-fit">Book a Discovery Call</a>
+            <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary w-fit">Book a Discovery Call</a>
           </div>
         </div>
       </section>
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 6: PILOTS (/pilots) -->
+    <!-- ROUTE 6: PILOTS (/pilots — CLICKABLE CARDS + CTA) -->
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/pilots'">
       <section class="section-pad">
         <div class="triovate-container space-y-6">
           <div class="max-w-3xl space-y-3">
-            <p class="text-sm font-medium text-[#14D8C4]">Pilots</p>
+            <p class="text-sm font-medium text-[#14D8C4]">Pilot scenarios</p>
             <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">What your first pilot can look like</h1>
             <p class="text-sm text-[#D3E0F0] p-4 rounded-lg bg-[#0B1A33] border border-sky-300/20">
-              <strong class="text-white">Honesty note:</strong> These six scenarios are illustrative workflows with target benchmarks. We do not publish client names or measured results without explicit permission.
+              {{ site.pilotDisclaimer }}
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -651,31 +672,55 @@
       </section>
 
       <section class="section-pad light-section">
-        <div class="triovate-container grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div *ngFor="let sc of getFilteredScenarios()" class="light-card p-6 space-y-3">
-            <div class="flex items-center justify-between text-xs font-mono-label">
-              <span class="text-[#0F766E] font-semibold">{{ sc.sector }}</span>
-              <span class="light-muted">Illustrative Pilot &bull; {{ sc.typicalPilot }}</span>
+        <div class="triovate-container space-y-10">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div *ngFor="let sc of getFilteredScenarios()" class="light-card p-6 flex flex-col justify-between gap-4 hover:border-[#2563EB] transition-colors">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-mono-label">
+                  <span class="text-[#0F766E] font-semibold">{{ sc.sector }}</span>
+                  <span class="light-muted">Typical pilot &bull; {{ sc.typicalPilot }}</span>
+                </div>
+                <h2 class="text-lg font-semibold text-[#0A1930]">
+                  <a [href]="sc.serviceRoute" (click)="navigate(sc.serviceRoute, $event)" class="hover:text-[#1D4ED8] hover:underline">{{ sc.title }}</a>
+                </h2>
+                <p class="text-sm light-muted"><strong class="text-[#0A1930]">Problem:</strong> {{ sc.problem }}</p>
+                <p class="text-sm light-muted"><strong class="text-[#0A1930]">Workflow:</strong> {{ sc.workflow }}</p>
+                <p class="text-sm light-muted"><strong class="text-[#0A1930]">Systems connected:</strong> {{ sc.systems.join(', ') }}</p>
+                <p class="text-sm light-muted"><strong class="text-[#0A1930]">Human controls:</strong> {{ sc.humanControls }}</p>
+                <p class="text-xs font-mono-label text-[#0F766E]">{{ sc.targetOutcome }}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <a [href]="sc.serviceRoute" (click)="navigate(sc.serviceRoute, $event)" class="light-muted hover:text-[#0A1930] underline">
+                  Related: {{ sc.serviceLabel }}
+                </a>
+                <a [href]="'/contact?interest=' + sc.interestKey + '#book-form'"
+                   (click)="navigate('/contact?interest=' + sc.interestKey + '#book-form', $event)"
+                   class="font-semibold text-[#1D4ED8] hover:underline">
+                  Discuss a similar pilot &rarr;
+                </a>
+              </div>
             </div>
-            <h2 class="text-lg font-semibold text-[#0A1930]">{{ sc.title }}</h2>
-            <p class="text-sm light-muted"><strong class="text-[#0A1930]">Problem:</strong> {{ sc.problem }}</p>
-            <p class="text-sm light-muted"><strong class="text-[#0A1930]">Workflow:</strong> {{ sc.workflow }}</p>
-            <p class="text-sm light-muted"><strong class="text-[#0A1930]">Systems connected:</strong> {{ sc.systems.join(', ') }}</p>
-            <p class="text-sm light-muted"><strong class="text-[#0A1930]">Human controls:</strong> {{ sc.humanControls }}</p>
-            <p class="text-xs font-mono-label text-[#0F766E] pt-1">{{ sc.targetBenchmark }}</p>
+          </div>
+
+          <div class="light-card p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-semibold text-[#0A1930]">Have a specific workflow or legacy module in mind?</h2>
+              <p class="text-sm light-muted mt-1">Book a 30-minute discovery call to agree a safe pilot scope, baseline metrics and human approval rules.</p>
+            </div>
+            <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary shrink-0">Book a Discovery Call</a>
           </div>
         </div>
       </section>
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 7: ABOUT (/about) -->
+    <!-- ROUTE 7: ABOUT (/about — NO "STARTUP AGILITY") -->
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/about'">
       <section class="section-pad">
         <div class="triovate-container max-w-4xl space-y-5">
           <p class="text-sm font-medium text-[#14D8C4]">About TriovateAI</p>
-          <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-semibold text-white leading-tight">Enterprise discipline. Startup agility.</h1>
+          <h1 class="text-[clamp(2.2rem,4.5vw,3.4rem)] font-semibold text-white leading-tight">Enterprise-grade delivery, without enterprise delays.</h1>
           <p class="text-lg text-[#D3E0F0] leading-relaxed">
             {{ site.companyName }} is a Hyderabad-based technology partner helping companies and institutions automate repetitive work on existing systems, deliver Legacy Modernisation &amp; Cloud Migration, add Dedicated Senior Engineering Pods, and build Custom AI-ERP modules where needed. We start small, prove value in a measurable pilot, and scale only when the business case is clear.
           </p>
@@ -690,7 +735,7 @@
               Most organisations either struggle with repetitive manual work sitting between their existing software—enquiries, PDFs, approvals, reconciliations—or carry ageing applications and databases that are too expensive and risky to rewrite manually.
             </p>
             <p class="text-base light-muted leading-relaxed">
-              TriovateAI was built to solve both problems with practical AI, phased Legacy Modernisation &amp; Cloud Migration, senior engineering, and accountable delivery—so teams move faster with clear human control.
+              TriovateAI was built to solve both problems with practical AI, phased Legacy Modernisation &amp; Cloud Migration, senior engineering, and direct principal-architect oversight—so teams move quickly with clear governance and human control.
             </p>
           </div>
 
@@ -783,7 +828,7 @@
             <p class="pt-2 text-xs">Client confidentiality: client names and measured results are shared only with explicit written permission or under NDA.</p>
           </div>
           <div class="lg:col-span-5 flex flex-col gap-3">
-            <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary w-full">Book a Discovery Call</a>
+            <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary w-full">Book a Discovery Call</a>
             <a href="/demo" (click)="navigate('/demo', $event)" class="btn-secondary-light w-full">Try Trio Voice Demo</a>
           </div>
         </div>
@@ -802,7 +847,7 @@
         </div>
 
         <div class="surface-card p-6 space-y-4">
-          <div class="text-xs font-mono-label text-[#B4C5DC]">Data-flow &amp; access-control architecture (illustrative)</div>
+          <div class="text-xs font-mono-label text-[#B4C5DC]">Data-flow &amp; access-control architecture</div>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div class="p-3.5 rounded-lg bg-[#050B18] border border-sky-300/15"><strong class="text-white block">1. Role-Scoped Input</strong><span class="text-[#B4C5DC]">Least-privilege API/DB tokens</span></div>
             <div class="p-3.5 rounded-lg bg-[#050B18] border border-sky-300/15"><strong class="text-white block">2. Private Processing</strong><span class="text-[#B4C5DC]">No public model training on client code/data</span></div>
@@ -829,7 +874,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 9: INSIGHTS (/insights) -->
+    <!-- ROUTE 9: INSIGHTS INDEX (/insights) -->
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/insights'">
       <section class="section-pad">
@@ -851,32 +896,59 @@
       </section>
 
       <section class="section-pad light-section">
-        <div class="triovate-container space-y-8">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article *ngFor="let guide of getFilteredInsights()" class="light-card p-6 flex flex-col justify-between gap-5">
-              <div class="space-y-2">
-                <div class="text-xs font-mono-label text-[#0F766E]">{{ guide.category }} &bull; {{ guide.readingTime }} &bull; {{ guide.publishedDate }}</div>
-                <h2 class="text-lg font-semibold text-[#0A1930]">{{ guide.title }}</h2>
-                <p class="text-sm light-muted">{{ guide.summary }}</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs">
-                <span class="light-muted">By TriovateAI Team</span>
-                <button type="button" (click)="activeGuide.set(guide)" class="font-semibold text-[#1D4ED8] hover:underline cursor-pointer">Read guide &rarr;</button>
-              </div>
-            </article>
+        <div class="triovate-container grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article *ngFor="let guide of getFilteredInsights()" class="light-card p-6 flex flex-col justify-between gap-5 hover:border-[#2563EB] transition-colors">
+            <div class="space-y-2">
+              <div class="text-xs font-mono-label text-[#0F766E]">{{ guide.category }} &bull; {{ guide.readingTime }} &bull; {{ guide.publishedDate }}</div>
+              <h2 class="text-lg font-semibold text-[#0A1930]">
+                <a [href]="guide.route" (click)="navigate(guide.route, $event)" class="hover:text-[#1D4ED8] hover:underline">{{ guide.title }}</a>
+              </h2>
+              <p class="text-sm light-muted">{{ guide.summary }}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs">
+              <span class="light-muted">By {{ guide.author }}</span>
+              <a [href]="guide.route" (click)="navigate(guide.route, $event)" class="font-semibold text-[#1D4ED8] hover:underline">Read guide &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </ng-container>
+
+    <!-- =================================================================== -->
+    <!-- ROUTES 9a–9c: DEDICATED INSIGHT ARTICLE PAGES (/insights/<slug>) -->
+    <!-- =================================================================== -->
+    <ng-container *ngIf="getActiveInsight() as article">
+      <section class="section-pad">
+        <div class="triovate-container max-w-3xl space-y-4">
+          <p class="text-xs font-mono-label text-[#14D8C4]">{{ article.category }} &bull; {{ article.readingTime }} &bull; {{ article.publishedDate }} &bull; By {{ article.author }}</p>
+          <h1 class="text-[clamp(2rem,4vw,3rem)] font-semibold text-white leading-tight">{{ article.title }}</h1>
+          <p class="text-base sm:text-lg text-[#D3E0F0]">{{ article.summary }}</p>
+        </div>
+      </section>
+
+      <section class="section-pad light-section">
+        <div class="triovate-container max-w-3xl space-y-8">
+          <div *ngFor="let sec of article.sections" class="space-y-2">
+            <h2 class="text-xl font-semibold text-[#0A1930]">{{ sec.heading }}</h2>
+            <p class="text-base light-muted leading-relaxed">{{ sec.body }}</p>
           </div>
 
-          <div *ngIf="activeGuide() as g" class="light-card p-7 space-y-4 border-[#1D4ED8]">
-            <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
-              <div>
-                <div class="text-xs font-mono-label text-[#0F766E]">{{ g.category }} &bull; {{ g.readingTime }} &bull; {{ g.publishedDate }} &bull; TriovateAI Team</div>
-                <h2 class="text-2xl font-semibold text-[#0A1930] mt-1">{{ g.title }}</h2>
-              </div>
-              <button type="button" (click)="activeGuide.set(null)" aria-label="Close guide" class="text-slate-500 hover:text-slate-900 p-2 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+          <div class="light-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-8">
+            <div>
+              <h3 class="text-lg font-semibold text-[#0A1930]">Want to apply this to your organisation?</h3>
+              <p class="text-sm light-muted mt-1">Book a 30-minute discovery call with our senior engineering team.</p>
             </div>
-            <div *ngFor="let sec of g.sections" class="space-y-1">
-              <h3 class="text-base font-semibold text-[#0A1930]">{{ sec.heading }}</h3>
-              <p class="text-sm light-muted leading-relaxed">{{ sec.body }}</p>
+            <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary shrink-0">Book a Discovery Call</a>
+          </div>
+
+          <!-- Related Guides -->
+          <div class="pt-6 border-t border-slate-300 space-y-4">
+            <h3 class="text-base font-semibold text-[#0A1930]">Related guides</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a *ngFor="let rel of getRelatedInsights(article.slug)" [href]="rel.route" (click)="navigate(rel.route, $event)" class="light-card p-4 hover:border-[#2563EB] transition-colors block">
+                <div class="text-xs font-mono-label text-[#0F766E]">{{ rel.category }} &bull; {{ rel.readingTime }}</div>
+                <div class="text-sm font-semibold text-[#0A1930] mt-1">{{ rel.title }}</div>
+              </a>
             </div>
           </div>
         </div>
@@ -911,7 +983,7 @@
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 11: CONTACT & CALENDAR-INVITE BOOKING (/contact) -->
+    <!-- ROUTE 11: CONTACT & CALENDAR-INVITE BOOKING (/contact#book-form) -->
     <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/contact'" class="section-pad pb-28 sm:pb-20">
       <div class="triovate-container">
@@ -923,13 +995,18 @@
 
             <div class="surface-card p-5 space-y-2.5 text-sm text-[#D3E0F0]">
               <div><strong class="text-white">Email:</strong> <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a></div>
-              <div><strong class="text-white">Phone / WhatsApp:</strong> <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="text-[#14D8C4] underline">{{ site.phoneDisplay }}</a></div>
+              <div>
+                <strong class="text-white">Phone / WhatsApp:</strong>
+                <a [href]="site.phoneHref" class="text-[#14D8C4] underline ml-1">{{ site.phoneDisplay }}</a>
+                <span class="text-[#B4C5DC] mx-1.5">&bull;</span>
+                <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="text-[#14D8C4] underline">WhatsApp</a>
+              </div>
               <div><strong class="text-white">Office:</strong> {{ site.address }}</div>
               <div><strong class="text-white">LinkedIn:</strong> <a [href]="site.linkedinHref" target="_blank" rel="noopener noreferrer" class="text-[#14D8C4] underline">TriovateAI Company Page</a></div>
             </div>
           </div>
 
-          <div class="lg:col-span-7 surface-card p-5 sm:p-7 overflow-hidden min-w-0">
+          <div id="book-form" class="lg:col-span-7 surface-card p-5 sm:p-7 overflow-hidden min-w-0">
             <form (ngSubmit)="submitOutlookDiscoveryBooking()" class="space-y-4" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="min-w-0">
@@ -1042,7 +1119,7 @@
             <strong class="text-white">Prefer text or a direct call?</strong>
             <span class="text-[#D3E0F0] ml-1">Book a 30-minute discovery call with our team.</span>
           </div>
-          <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
+          <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-primary">Book a Discovery Call</a>
         </div>
       </div>
     </section>
@@ -1103,7 +1180,7 @@
           <a href="/" (click)="navigate('/', $event)" class="btn-primary">Home</a>
           <a href="/services" (click)="navigate('/services', $event)" class="btn-secondary">Services</a>
           <a href="/pilots" (click)="navigate('/pilots', $event)" class="btn-secondary">Pilots</a>
-          <a href="/contact" (click)="navigate('/contact', $event)" class="btn-secondary">Contact</a>
+          <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-secondary">Contact</a>
         </div>
       </div>
     </section>
@@ -1120,7 +1197,11 @@
           <div class="text-[13px] text-[#B4C5DC] space-y-1.5 pt-1">
             <div>{{ site.address }}</div>
             <div><a [href]="'mailto:' + site.email" class="text-[#14D8C4] hover:underline">{{ site.email }}</a></div>
-            <div><a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ site.phoneDisplay }} (WhatsApp)</a></div>
+            <div>
+              <a [href]="site.phoneHref" class="hover:text-white">{{ site.phoneDisplay }}</a>
+              <span class="mx-1.5">&bull;</span>
+              <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a>
+            </div>
             <div><a [href]="site.linkedinHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a></div>
           </div>
         </div>
@@ -1133,7 +1214,7 @@
             <li><a href="/pilots" (click)="navigate('/pilots', $event)" class="hover:text-white">Pilots</a></li>
             <li><a href="/security" (click)="navigate('/security', $event)" class="hover:text-white">Security &amp; Governance</a></li>
             <li><a href="/careers" (click)="navigate('/careers', $event)" class="hover:text-white">Careers</a></li>
-            <li><a href="/contact" (click)="navigate('/contact', $event)" class="hover:text-white">Contact</a></li>
+            <li><a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="hover:text-white">Contact</a></li>
           </ul>
         </div>
 
@@ -1191,7 +1272,7 @@
       </div>
       <p class="text-[11px] text-[#B4C5DC]">Voice mode asks for microphone permission. Do not share confidential data.</p>
       <a href="/demo" (click)="navigate('/demo', $event)" class="btn-primary w-full !min-h-[38px] !text-xs">Open Trio Voice Demo</a>
-      <a href="/contact" (click)="navigate('/contact', $event)" class="btn-secondary w-full !min-h-[38px] !text-xs">Book a Discovery Call</a>
+      <a href="/contact#book-form" (click)="navigate('/contact#book-form', $event)" class="btn-secondary w-full !min-h-[38px] !text-xs">Book a Discovery Call</a>
       <a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full !min-h-[38px] !text-xs">WhatsApp Team</a>
     </div>
 

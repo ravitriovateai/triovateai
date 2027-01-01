@@ -21,8 +21,9 @@
   box-sizing: border-box;
 }
 
-section[id] {
-  scroll-margin-top: 84px;
+section[id],
+div[id] {
+  scroll-margin-top: 88px;
 }
 
 .font-mono-label {
@@ -63,7 +64,7 @@ section[id] {
   }
 }
 
-/* Primary CTA — only place gradient is used */
+/* Primary CTA — only gradient accent */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -128,7 +129,6 @@ section[id] {
   border-color: #2563EB;
 }
 
-/* Hairline Cards (8–12px radius, no glow) */
 .surface-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -140,7 +140,6 @@ section[id] {
   border-color: var(--border-strong);
 }
 
-/* Light Editorial Sections */
 .light-section {
   background-color: #F6F9FF;
   color: #0A1930;
@@ -163,6 +162,46 @@ section[id] {
 .nav-active {
   color: var(--teal) !important;
   font-weight: 600;
+}
+
+/* Restrained Hero Service Diagram Animations (300-600ms, subtle only) */
+.hero-diagram-panel {
+  animation: diagramFade 360ms ease-out;
+}
+
+@keyframes diagramFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flow-connector {
+  stroke-dasharray: 6 6;
+  animation: flowDash 2.6s linear infinite;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.node-accent-pulse {
+  animation: subtlePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    border-color: rgba(20, 216, 196, 0.4);
+  }
+  50% {
+    border-color: rgba(20, 216, 196, 0.85);
+  }
 }
 
 input, select, textarea {
@@ -193,6 +232,11 @@ input, select, textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-diagram-panel,
+  .flow-connector,
+  .node-accent-pulse {
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

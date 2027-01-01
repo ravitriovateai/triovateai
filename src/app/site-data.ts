@@ -14,6 +14,9 @@ export type AppRoute =
   | '/about'
   | '/security'
   | '/insights'
+  | '/insights/legacy-to-cloud-guide'
+  | '/insights/start-without-replacing-erp'
+  | '/insights/how-to-judge-an-ai-pilot'
   | '/careers'
   | '/contact'
   | '/demo'
@@ -21,6 +24,12 @@ export type AppRoute =
   | '/terms'
   | '/cookies'
   | '/404';
+
+export type ServiceSlug =
+  | 'ai-automation'
+  | 'legacy-modernisation'
+  | 'senior-engineering-pods'
+  | 'custom-ai-erp';
 
 export interface RouteMeta {
   title: string;
@@ -30,7 +39,7 @@ export interface RouteMeta {
 
 export interface ServiceDetail {
   route: AppRoute;
-  slug: 'ai-automation' | 'legacy-modernisation' | 'senior-engineering-pods' | 'custom-ai-erp';
+  slug: ServiceSlug;
   priorityTag: string;
   name: string;
   shortName: string;
@@ -40,8 +49,6 @@ export interface ServiceDetail {
   whoItHelps: string;
   typicalTimeline: string;
   engagementNote: string;
-  image: string;
-  imageAlt: string;
   problems: string[];
   whatWeBuild: string[];
   exampleWorkflows: { title: string; desc: string }[];
@@ -58,8 +65,6 @@ export interface IndustryDetail {
   h1: string;
   summary: string;
   intro: string;
-  image: string;
-  imageAlt: string;
   pains: string[];
   workflows: string[];
   modules: string[];
@@ -76,18 +81,32 @@ export interface PilotScenario {
   workflow: string;
   systems: string[];
   humanControls: string;
-  targetBenchmark: string;
+  targetOutcome: string;
   typicalPilot: string;
+  serviceRoute: AppRoute;
+  serviceLabel: string;
+  interestKey: ServiceSlug;
 }
 
 export interface InsightGuide {
-  id: string;
+  slug: string;
+  route: AppRoute;
   title: string;
-  category: 'AI Automation' | 'Modernisation' | 'Operations' | 'Engineering Pods' | 'AI-ERP';
+  category: 'Modernisation' | 'AI Automation' | 'Operations';
   readingTime: string;
   publishedDate: string;
+  author: string;
   summary: string;
   sections: { heading: string; body: string }[];
+}
+
+export interface HeroDiagramTab {
+  slug: ServiceSlug;
+  label: string;
+  route: AppRoute;
+  nodes: { step: string; title: string; detail: string; accent?: boolean }[];
+  outcome: string;
+  ctaLabel: string;
 }
 
 export const SITE_CONFIG = {
@@ -105,10 +124,75 @@ export const SITE_CONFIG = {
   address: 'Plot #901, Flat #302, DSR Tranquil, Ayyappa Society Main Road, Madhapur, Hyderabad 500081, Telangana, India',
   legalLastUpdated: 'January 2027',
   ogImage: '/images/og-triovateai.jpg',
+  modernisationDiagram: '/images/modernisation-model.svg',
   videoSrc: '/media/triovateai-intro-2min.mp4',
   videoPoster: '/media/triovateai-intro-poster.jpg',
-  videoCaptions: '/media/triovateai-intro-captions-en.vtt'
+  videoCaptions: '/media/triovateai-intro-captions-en.vtt',
+  pilotDisclaimer:
+    'Scenarios show typical first pilots. Outcomes are targets agreed after discovery, not guaranteed results. Client names are shared only with permission.'
 };
+
+export const INTEREST_MAP: Record<ServiceSlug, string> = {
+  'ai-automation': 'AI Automation on Existing Systems',
+  'legacy-modernisation': 'Legacy Modernisation & Cloud Migration',
+  'senior-engineering-pods': 'Dedicated Senior Engineering Pod',
+  'custom-ai-erp': 'Custom AI-ERP'
+};
+
+export const HERO_DIAGRAM_TABS: HeroDiagramTab[] = [
+  {
+    slug: 'ai-automation',
+    label: 'AI Automation',
+    route: '/services/ai-automation',
+    nodes: [
+      { step: '01 Inputs', title: 'Existing ERP, CRM & Email', detail: 'WhatsApp, PDFs, tickets' },
+      { step: '02 TriovateAI', title: 'Grounded AI Layer', detail: 'Cited search & triage', accent: true },
+      { step: '03 Control', title: 'Human Approval', detail: 'Exceptions & sign-off' },
+      { step: '04 Outcome', title: 'Updated Records', detail: 'Audit log & faster cycles' }
+    ],
+    outcome: 'Cuts repetitive manual work across existing tools without replacing your core software.',
+    ctaLabel: 'Explore AI Automation'
+  },
+  {
+    slug: 'legacy-modernisation',
+    label: 'Legacy Modernisation',
+    route: '/services/legacy-modernisation',
+    nodes: [
+      { step: '01 Before', title: 'Ageing ERP / CRM + Excel', detail: 'On-premise code & DBs' },
+      { step: '02 Transition', title: 'Phased Migration', detail: 'Parallel run & AI upgrade', accent: true },
+      { step: '03 Control', title: 'Reconciliation', detail: 'Counts, checks & rollback' },
+      { step: '04 After', title: 'Modern Cloud System', detail: 'Cloud APIs + AI ready' }
+    ],
+    outcome: 'Upgrades ageing applications and data to the cloud safely through phased parallel runs.',
+    ctaLabel: 'Explore Legacy Modernisation & Cloud Migration'
+  },
+  {
+    slug: 'senior-engineering-pods',
+    label: 'Senior Pods',
+    route: '/services/senior-engineering-pods',
+    nodes: [
+      { step: '01 Inputs', title: 'Product & IT Backlog', detail: 'Architecture & priorities' },
+      { step: '02 TriovateAI', title: 'Senior Engineering Pod', detail: 'Principal architect lead', accent: true },
+      { step: '03 Control', title: 'Weekly Demos & Reviews', detail: 'Direct repo commits' },
+      { step: '04 Outcome', title: 'Predictable Releases', detail: '100% client IP ownership' }
+    ],
+    outcome: 'Adds accountable senior build capacity with agreed working-hours overlap.',
+    ctaLabel: 'Explore Senior Pods'
+  },
+  {
+    slug: 'custom-ai-erp',
+    label: 'Custom AI-ERP',
+    route: '/services/custom-ai-erp',
+    nodes: [
+      { step: '01 Inputs', title: 'Enquiries & Ledgers', detail: 'Multi-branch operations' },
+      { step: '02 TriovateAI', title: 'Modular AI-ERP', detail: 'Built around your rules', accent: true },
+      { step: '03 Control', title: 'Role Permissions', detail: 'Finance & staff gates' },
+      { step: '04 Outcome', title: 'Unified Visibility', detail: 'Live reports & audit trail' }
+    ],
+    outcome: 'Replaces spreadsheet sprawl when the underlying operational process needs redesign.',
+    ctaLabel: 'Explore Custom AI-ERP'
+  }
+];
 
 export const ROUTE_META: Record<AppRoute, RouteMeta> = {
   '/': {
@@ -166,12 +250,12 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Industries', path: '/industries' }, { label: 'Corporate Offices' }]
   },
   '/pilots': {
-    title: 'Pilots | Illustrative AI & Modernisation Pilot Scenarios — TriovateAI',
-    description: 'Explore illustrative pilot scenarios covering AI automation, Legacy Modernisation & Cloud Migration, admissions, document search, approvals and helpdesks.',
+    title: 'Pilot Scenarios | Practical AI & Cloud Migration Pilots — TriovateAI',
+    description: 'Explore typical first pilot scenarios covering AI automation, Legacy Modernisation & Cloud Migration, admissions, document search, approvals and helpdesks.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Pilots' }]
   },
   '/about': {
-    title: 'About TriovateAI | Enterprise Discipline, Startup Agility',
+    title: 'About TriovateAI | Enterprise-Grade Delivery, Without Enterprise Delays',
     description: 'TriovateAI is a Hyderabad-based AI and modernisation partner led by senior principal architects.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'About' }]
   },
@@ -184,6 +268,21 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
     title: 'Insights | Practical AI & Modernisation Guides — TriovateAI',
     description: 'Plain-language guides on AI automation, Legacy Modernisation & Cloud Migration, senior engineering pods and AI-ERP.',
     breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Insights' }]
+  },
+  '/insights/legacy-to-cloud-guide': {
+    title: 'Legacy Modernisation & Cloud Migration Without a Risky Rewrite | TriovateAI',
+    description: 'How phased module upgrades, parallel runs and agreed data reconciliation reduce the risk of moving ageing systems to the cloud.',
+    breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Insights', path: '/insights' }, { label: 'Legacy Modernisation & Cloud Migration' }]
+  },
+  '/insights/start-without-replacing-erp': {
+    title: 'Where to Start with AI Without Replacing Your ERP | TriovateAI',
+    description: 'How to pick one repetitive workflow, baseline current effort, add human approval rules and prove value before scaling.',
+    breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Insights', path: '/insights' }, { label: 'Where to Start with AI' }]
+  },
+  '/insights/how-to-judge-an-ai-pilot': {
+    title: 'How to Judge an AI or Modernisation Pilot | TriovateAI',
+    description: 'A practical checklist for evaluating accuracy, side-by-side results, exception rates, staff adoption, auditability and IP ownership.',
+    breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Insights', path: '/insights' }, { label: 'How to Judge a Pilot' }]
   },
   '/careers': {
     title: 'Careers | TriovateAI',
@@ -234,8 +333,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whoItHelps: 'Operations heads, finance teams, support leads and institution administrators losing hours each week to copy-pasting and repeat enquiries.',
     typicalTimeline: 'Typical pilot in 3–5 weeks, subject to scope, system access and approval rules.',
     engagementNote: 'Scoped after discovery',
-    image: '',
-    imageAlt: 'Illustrative AI automation workflow showing enquiry queue, document citations and approval tasks',
     problems: [
       'Staff repeatedly answering the same fee, policy, or status questions across email, phone and WhatsApp.',
       'Manual re-entry of data from PDFs, invoices and forms into ERP or CRM screens.',
@@ -281,12 +378,10 @@ export const SERVICES_DATA: ServiceDetail[] = [
     shortName: 'Legacy Modernisation & Cloud Migration',
     h1: 'Legacy Modernisation & Cloud Migration',
     summary: 'Upgrade ageing software and databases into modern cloud systems through phased migration, parallel runs and agreed data reconciliation—without risky big-bang rewrites.',
-    intro: 'Migrate when the current system can be upgraded safely; rebuild with Custom AI-ERP when the process itself needs redesign. We use internal AI-assisted code conversion tools alongside principal architect review to upgrade ageing applications and databases into modern cloud systems.',
+    intro: 'We use internal AI-assisted code conversion tools alongside principal architect review to upgrade ageing ERP, CRM, custom applications and databases into modern cloud systems through phased migration and parallel running.',
     whoItHelps: 'CTOs, IT heads and business leaders running ageing ERP, CRM, custom applications, or spreadsheet-heavy databases that need safe cloud upgrades.',
     typicalTimeline: 'Initial system assessment and pilot module upgrade in 3–5 weeks; phased rollout scoped after discovery.',
     engagementNote: 'Scoped after discovery',
-    image: '',
-    imageAlt: 'Labelled before and after migration diagram from ageing ERP/CRM and Excel through phased migration and parallel run to modern cloud system and AI automation',
     problems: [
       'Ageing frameworks and monolithic applications creating security, hiring and maintenance bottlenecks.',
       'Manual line-by-line rewrites that stall for quarters and risk breaking undocumented business rules.',
@@ -336,8 +431,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whoItHelps: 'CTOs, product leaders and enterprise IT managers who need senior build capacity without long hiring cycles or junior-heavy agency layers.',
     typicalTimeline: 'Discovery, pod design and onboarding plan agreed based on role availability and system access.',
     engagementNote: 'Scoped after discovery',
-    image: '',
-    imageAlt: 'Illustrative senior engineering pod delivery board with roadmap, reviews and release status',
     problems: [
       'Critical product, cloud, or automation roadmaps stalled by slow senior hiring.',
       'Traditional outsourcing teams staffed with junior developers requiring heavy rework.',
@@ -387,8 +480,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whoItHelps: 'School/college directors, hospital administrators, construction principals and multi-branch business owners outgrowing spreadsheets.',
     typicalTimeline: 'Phased rollout beginning with discovery and priority module launch; timeline confirmed after workflow review.',
     engagementNote: 'Scoped after discovery',
-    image: '',
-    imageAlt: 'Illustrative custom AI-ERP module view with ledgers, scheduling, approvals and reports',
     problems: [
       'Admissions, billing, attendance and approvals scattered across spreadsheets and chat groups.',
       'Off-the-shelf ERPs that force teams into rigid workflows or carry unused module bloat.',
@@ -436,8 +527,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     h1: 'Admissions, fees and campus operations with less manual follow-up',
     summary: 'Automate admission enquiries, fee reminders, timetables and parent communication while keeping staff in control.',
     intro: 'Schools, colleges and universities handle thousands of repeat parent and student queries every term. TriovateAI reduces administrative overload while keeping counselors and principals in full control.',
-    image: '',
-    imageAlt: 'Illustrative education operations workflow for admissions, fees, timetable and parent enquiries',
     pains: [
       'Admissions teams answering repetitive fee, transport and eligibility questions across phone and WhatsApp.',
       'Manual fee reconciliation and delayed reminders across academic terms.',
@@ -463,7 +552,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     ],
     pilotStartingPoint: 'Begin with a focused 3–5 week Admissions & Fee Enquiry Assistant pilot on WhatsApp and web before expanding into additional modules.',
     targetBenchmarks: [
-      { label: 'Routine Enquiry Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
+      { label: 'Routine Enquiry Load', value: 'Lower volume', note: 'Pilot goal agreed after discovery' },
       { label: 'Enquiry Coverage', value: 'Always-on', note: 'Automated first response with staff escalation' },
       { label: 'Fee Reconciliation', value: 'Streamlined', note: 'Automated ledger checks with finance approval' }
     ]
@@ -475,8 +564,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     h1: 'Site, billing and document workflows with clearer control',
     summary: 'Streamline Bill of Quantities (BOQ) checks, site progress, contractor bills, vendor invoices and tender search.',
     intro: 'Construction and engineering firms lose margin when site material logs, subcontractor bills and vendor quotes sit in disconnected spreadsheets and chat threads.',
-    image: '',
-    imageAlt: 'Illustrative construction operations workflow for materials, site progress, bills and documents',
     pains: [
       'Slow manual preparation and vendor comparison for Bill of Quantities (BOQ) estimates.',
       'Contractor Running Account (RA) bills and vendor invoices delayed in email approvals.',
@@ -502,8 +589,8 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     ],
     pilotStartingPoint: 'Begin with a Vendor Invoice & Contractor Bill Verification pilot or Tender Document Search assistant.',
     targetBenchmarks: [
-      { label: 'BOQ & Quote Review', value: 'Faster prep', note: 'Illustrative target benchmark with engineer sign-off' },
-      { label: 'Approval Turnaround', value: 'Clearer routing', note: 'Target benchmark via automated PO tracking' },
+      { label: 'BOQ & Quote Review', value: 'Faster prep', note: 'Target outcome with engineer sign-off' },
+      { label: 'Approval Turnaround', value: 'Clearer routing', note: 'Pilot goal via automated PO tracking' },
       { label: 'Site Material View', value: 'Unified view', note: 'Consolidated across active project stores' }
     ]
   },
@@ -514,8 +601,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     h1: 'Patient and hospital operations with privacy and human review',
     summary: 'Support patient enquiries, Outpatient/Inpatient Department (OPD/IPD) coordination, billing workflows and clinician-reviewed summaries.',
     intro: 'Hospitals and clinics require calm, reliable operational systems where patient privacy and clinician oversight are non-negotiable.',
-    image: '',
-    imageAlt: 'Illustrative hospital operations workflow for appointments, billing workflows and patient enquiries',
     pains: [
       'Front-desk staff overwhelmed by appointment scheduling, doctor availability and lab status calls.',
       'Insurance and Third Party Administrator (TPA) claims delayed by missing or mismatched documents.',
@@ -541,7 +626,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     ],
     pilotStartingPoint: 'Begin with a Front-Desk Appointment Assistant or Insurance/TPA Document Pre-Check pilot.',
     targetBenchmarks: [
-      { label: 'Front-Desk Load', value: 'Lower volume', note: 'Illustrative target benchmark, not guaranteed' },
+      { label: 'Front-Desk Load', value: 'Lower volume', note: 'Pilot goal agreed after discovery' },
       { label: 'Claim Pre-Checks', value: 'Automated', note: 'Flags missing documents before TPA submission' },
       { label: 'Pharmacy Alerts', value: 'Proactive', note: 'Batch expiry and reorder tracking' }
     ]
@@ -553,8 +638,6 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     h1: 'Legacy upgrades, HR, finance and IT workflows without inbox chasing',
     summary: 'Deliver Legacy Modernisation & Cloud Migration alongside HR queries, finance approvals, IT helpdesks and internal document search.',
     intro: 'Growing multi-branch enterprises often juggle ageing internal software alongside dozens of repetitive daily requests. TriovateAI upgrades ageing systems to the cloud and automates workflows across your existing tools.',
-    image: '',
-    imageAlt: 'Illustrative corporate operations workflow for cloud migration, HR, finance approvals and IT helpdesk',
     pains: [
       'Ageing internal applications and on-premise databases slowing down new features and cloud integration.',
       'HR teams repeatedly answering leave policy, payroll and onboarding questions.',
@@ -581,7 +664,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     pilotStartingPoint: 'Begin with a Legacy Modernisation & Cloud Migration pilot module, a Cited Policy Helpdesk, or a Finance Approval Router.',
     targetBenchmarks: [
       { label: 'System Modernisation', value: 'Phased & safe', note: 'Parallel run + agreed data reconciliation' },
-      { label: 'Approval Cycles', value: 'Faster routing', note: 'Illustrative target benchmark via automated reminders' },
+      { label: 'Approval Cycles', value: 'Faster routing', note: 'Target outcome via automated reminders' },
       { label: 'Policy Lookups', value: 'Instant cited', note: 'Grounded in approved HR/IT handbooks' }
     ]
   }
@@ -596,8 +679,11 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'We isolate one priority module, upgrade its code using internal AI-assisted conversion tools and architect review, and migrate its data to a cloud database with a parallel run.',
     systems: ['Ageing ERP / CRM + Excel', 'On-Premise SQL Database', 'AWS / Azure / GCP Cloud Target'],
     humanControls: 'Principal architect code review, side-by-side parallel run, agreed record counts, checksums/sample verification, exception report and rollback plan.',
-    targetBenchmark: 'Illustrative target: faster, lower-risk upgrade without a multi-quarter big-bang rewrite.',
-    typicalPilot: '3–5 weeks'
+    targetOutcome: 'Target outcome: faster, lower-risk cloud upgrade without a multi-quarter big-bang rewrite.',
+    typicalPilot: '3–5 weeks',
+    serviceRoute: '/services/legacy-modernisation',
+    serviceLabel: 'Legacy Modernisation & Cloud Migration',
+    interestKey: 'legacy-modernisation'
   },
   {
     id: 'admissions-whatsapp',
@@ -607,8 +693,11 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'A WhatsApp and web assistant answers common questions from the approved prospectus and routes scholarship or special-needs cases directly to counselors.',
     systems: ['WhatsApp Business', 'School Website', 'Prospectus PDFs', 'Admissions Sheet / ERP'],
     humanControls: 'Counselor escalation for fee waivers, exceptions and final admission confirmation.',
-    targetBenchmark: 'Illustrative target: lower routine front-desk enquiry handling time (not guaranteed).',
-    typicalPilot: '3–5 weeks'
+    targetOutcome: 'Pilot goal: lower routine front-desk enquiry handling time.',
+    typicalPilot: '3–5 weeks',
+    serviceRoute: '/services/ai-automation',
+    serviceLabel: 'AI Automation on Existing Systems',
+    interestKey: 'ai-automation'
   },
   {
     id: 'cited-knowledge-crm',
@@ -618,8 +707,11 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Staff ask plain-language questions; the assistant returns cited answers from approved documents and drafts CRM summaries for one-click approval.',
     systems: ['Existing CRM', 'SOP & Policy PDFs', 'Ticketing System'],
     humanControls: 'Source citations shown on every answer; human review required before sending external replies.',
-    targetBenchmark: 'Illustrative target: faster internal lookup and consistent ticket preparation.',
-    typicalPilot: '3–5 weeks'
+    targetOutcome: 'Pilot goal: faster internal lookup and consistent ticket preparation.',
+    typicalPilot: '3–5 weeks',
+    serviceRoute: '/services/ai-automation',
+    serviceLabel: 'AI Automation on Existing Systems',
+    interestKey: 'ai-automation'
   },
   {
     id: 'contractor-bill-routing',
@@ -629,8 +721,11 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Extracts line items, checks against Purchase Orders and BOQ milestones, flags variances and routes for finance approval.',
     systems: ['Email / WhatsApp', 'Accounting / ERP', 'BOQ Spreadsheets'],
     humanControls: 'Mandatory project manager and finance sign-off before payment release.',
-    targetBenchmark: 'Illustrative target: faster bill verification with a complete audit trail.',
-    typicalPilot: '4–5 weeks'
+    targetOutcome: 'Target outcome: faster bill verification with a complete audit trail.',
+    typicalPilot: '4–5 weeks',
+    serviceRoute: '/services/ai-automation',
+    serviceLabel: 'AI Automation on Existing Systems',
+    interestKey: 'ai-automation'
   },
   {
     id: 'patient-tpa-precheck',
@@ -640,8 +735,11 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Routes operational patient enquiries and runs an automated document completeness check prior to TPA submission.',
     systems: ['Hospital Management System', 'Appointment Desk', 'Billing Documents'],
     humanControls: 'No automated medical advice; billing officers review all flagged claim exceptions.',
-    targetBenchmark: 'Illustrative target: fewer preventable claim rejections and lower front-desk load.',
-    typicalPilot: '4–6 weeks'
+    targetOutcome: 'Pilot goal: fewer preventable claim rejections and lower front-desk load.',
+    typicalPilot: '4–6 weeks',
+    serviceRoute: '/services/ai-automation',
+    serviceLabel: 'AI Automation on Existing Systems',
+    interestKey: 'ai-automation'
   },
   {
     id: 'hr-it-helpdesk',
@@ -651,23 +749,28 @@ export const PILOT_SCENARIOS: PilotScenario[] = [
     workflow: 'Answers policy questions with handbook citations and logs structured IT/HR tickets for approval when action is needed.',
     systems: ['HR Policies', 'Email / Chat', 'IT Ticketing'],
     humanControls: 'Role-based document access; HR/IT approves all policy exceptions and access grants.',
-    targetBenchmark: 'Illustrative target: faster employee response with complete ticket logs.',
-    typicalPilot: '3–4 weeks'
+    targetOutcome: 'Target outcome: faster employee response with complete ticket logs.',
+    typicalPilot: '3–4 weeks',
+    serviceRoute: '/services/ai-automation',
+    serviceLabel: 'AI Automation on Existing Systems',
+    interestKey: 'ai-automation'
   }
 ];
 
 export const INSIGHT_GUIDES: InsightGuide[] = [
   {
-    id: 'legacy-to-cloud-guide',
+    slug: 'legacy-to-cloud-guide',
+    route: '/insights/legacy-to-cloud-guide',
     title: 'Legacy Modernisation & Cloud Migration without a risky big-bang rewrite',
     category: 'Modernisation',
     readingTime: '4 min read',
     publishedDate: 'January 2027',
+    author: 'TriovateAI Team',
     summary: 'How phased module upgrades, parallel runs and agreed data reconciliation reduce the risk of moving ageing systems to the cloud.',
     sections: [
       {
         heading: '1. Decide whether to migrate or rebuild',
-        body: 'Migrate when the current system can be upgraded safely; rebuild with Custom AI-ERP when the process itself needs redesign.'
+        body: 'Migrate when the current system can be upgraded safely; rebuild with Custom AI-ERP when the process itself needs redesign. Starting with that distinction prevents expensive rewrites of business logic that already works.'
       },
       {
         heading: '2. Upgrade one bounded module first',
@@ -680,11 +783,13 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
     ]
   },
   {
-    id: 'start-without-replacing-erp',
+    slug: 'start-without-replacing-erp',
+    route: '/insights/start-without-replacing-erp',
     title: 'Where to start with AI without replacing your ERP',
     category: 'AI Automation',
     readingTime: '4 min read',
     publishedDate: 'January 2027',
+    author: 'TriovateAI Team',
     summary: 'How to pick one repetitive workflow, baseline current effort, add human approval rules and prove value before scaling.',
     sections: [
       {
@@ -702,23 +807,25 @@ export const INSIGHT_GUIDES: InsightGuide[] = [
     ]
   },
   {
-    id: 'how-to-judge-an-ai-pilot',
+    slug: 'how-to-judge-an-ai-pilot',
+    route: '/insights/how-to-judge-an-ai-pilot',
     title: 'How to judge an AI or modernisation pilot',
     category: 'Operations',
     readingTime: '4 min read',
     publishedDate: 'January 2027',
+    author: 'TriovateAI Team',
     summary: 'A practical checklist for evaluating accuracy, side-by-side results, exception rates, staff adoption, auditability and IP ownership.',
     sections: [
       {
-        heading: 'Measure business outcome, not demo polish',
+        heading: '1. Measure business outcome, not demo polish',
         body: 'A good pilot tracks time saved per task, side-by-side comparison accuracy, response speed and how often staff actually use the tool during normal working weeks.'
       },
       {
-        heading: 'Check exception rate and auditability',
+        heading: '2. Check exception rate and auditability',
         body: 'Verify that uncertain cases escalate cleanly to a human, citations point to the right source document and every action is recorded in an audit log.'
       },
       {
-        heading: 'Confirm IP ownership and scale path',
+        heading: '3. Confirm IP ownership and scale path',
         body: 'Before expanding, confirm who owns custom code, how ongoing support works and what the next adjacent workflow or module requires.'
       }
     ]
