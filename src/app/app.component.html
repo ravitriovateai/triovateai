@@ -739,6 +739,7 @@
           <div class="lg:col-span-5 surface-card p-8 space-y-4 text-sm">
             <h2 class="text-xl font-bold text-white">Company Transparency</h2>
             <div><strong class="text-white block">Legal Entity:</strong> <span class="text-[#C7D6EA]">{{ site.companyName }}</span></div>
+	    <div><strong class="text-white block">MCA CIN:</strong> <span class="font-mono-label text-[#14D8C4]">{{ site.cin }}</span></div>
             <div><strong class="text-white block">Registered Office:</strong> <span class="text-[#C7D6EA]">{{ site.address }}</span></div>
             <div><strong class="text-white block">Enquiries:</strong> <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a></div>
             <div><strong class="text-white block">Careers:</strong> <a [href]="'mailto:' + site.careersEmail" class="text-[#14D8C4] underline">{{ site.careersEmail }}</a></div>
@@ -1007,49 +1008,88 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- ROUTES 13a–13c: LEGAL PAGES (/privacy, /terms, /cookies) -->
+        <!-- =================================================================== -->
+    <!-- ROUTE 13a: PRIVACY POLICY (/privacy) -->
     <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/privacy'" class="section-pad">
       <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#C7D6EA]">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Privacy Policy</h1>
-        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }}</p>
-        <div class="surface-card p-7 space-y-4">
-          <h2 class="text-lg font-bold text-white">1. Who we are</h2>
-          <p>{{ site.companyName }}, registered at {{ site.address }}. Contact: {{ site.email }}.</p>
-          <h2 class="text-lg font-bold text-white">2. Information we collect</h2>
-          <p>We collect details you voluntarily provide through our contact or booking forms (name, work email, organisation, enquiry notes) and optional cookie preferences. If you use the Trio voice demo, audio is processed solely to answer your demo query.</p>
-          <h2 class="text-lg font-bold text-white">3. How we use information</h2>
-          <p>We use your information only to respond to your enquiry, schedule requested discovery calls and maintain website reliability. We do not sell personal data.</p>
-          <h2 class="text-lg font-bold text-white">4. Retention, security &amp; rights</h2>
-          <p>We retain enquiry records only as long as needed for business communication or legal obligations. You may request access, correction, or deletion by emailing <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a>.</p>
+        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }} &bull; MCA CIN: {{ site.cin }}</p>
+        <div class="surface-card p-7 space-y-5 leading-relaxed">
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">1. Entity &amp; Scope</h2>
+            <p>This Privacy Policy explains how <strong class="text-white">{{ site.companyName }}</strong> (Corporate Identification Number: <span class="font-mono-label text-[#14D8C4]">{{ site.cin }}</span>), with its registered office at {{ site.address }}, collects, uses, stores and protects personal data when you visit {{ site.domain }}, submit an enquiry, book a discovery call, or use the Trio voice demo. We handle personal data in alignment with applicable Indian data protection principles, including the Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">2. Information We Collect</h2>
+            <ul class="list-disc list-inside space-y-1">
+              <li><strong class="text-white">Contact &amp; Booking Details:</strong> Name, corporate work email, organisation name, area of interest, preferred meeting time and enquiry notes submitted voluntarily.</li>
+              <li><strong class="text-white">Trio Voice Demo:</strong> Temporary audio input when you explicitly grant browser microphone permission to interact with the demo. Please do not share confidential, financial, medical, or sensitive personal data in the demo.</li>
+              <li><strong class="text-white">Technical &amp; Preference Data:</strong> Essential browser storage for your cookie consent choice, and optional aggregated analytics only if enabled and consented to.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">3. Purpose &amp; Lawful Use</h2>
+            <p>We use your information strictly to respond to business enquiries, schedule requested discovery calls (including generating Outlook calendar drafts or .ICS files), evaluate career applications sent to {{ site.careersEmail }}, and maintain website security. We do not sell, rent, or trade personal data to third parties, and we do not use client enquiries to train public AI models.</p>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">4. Data Sharing &amp; Storage</h2>
+            <p>Information may be processed by trusted infrastructure providers (such as web hosting, email, or calendar services) strictly for operating our website and communications, under appropriate confidentiality and security obligations. We retain enquiry records only as long as reasonably necessary for business communication or statutory compliance.</p>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">5. Your Rights &amp; Grievance Contact</h2>
+            <p>You may request access to, correction of, or deletion of your personal data, or withdraw consent at any time, by emailing our Privacy &amp; Grievance Contact at <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a>. We aim to acknowledge and address valid requests promptly.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- ROUTE 13b: TERMS OF USE (/terms) -->
+    <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/terms'" class="section-pad">
       <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#C7D6EA]">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Terms of Use</h1>
-        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }}</p>
-        <div class="surface-card p-7 space-y-4">
-          <h2 class="text-lg font-bold text-white">1. General information</h2>
-          <p>Content on {{ site.domain }} is provided for general information and does not constitute a binding commercial offer, quote, or guarantee. Indicative pricing and target pilot benchmarks are illustrative until confirmed in a signed agreement.</p>
-          <h2 class="text-lg font-bold text-white">2. Demo limitations</h2>
-          <p>The Trio voice assistant is an informational demo. Do not submit confidential, regulated, or personal data through the demo.</p>
-          <h2 class="text-lg font-bold text-white">3. Intellectual property</h2>
-          <p>Website copy, branding and visual assets belong to {{ site.companyName }}. Custom client deliverables are governed by separate signed client agreements.</p>
+        <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }} &bull; MCA CIN: {{ site.cin }}</p>
+        <div class="surface-card p-7 space-y-5 leading-relaxed">
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">1. Informational Purpose Only</h2>
+            <p>Content on {{ site.domain }} is provided by <strong class="text-white">{{ site.companyName }}</strong> (CIN: {{ site.cin }}) for general business information. Nothing on this website constitutes a binding commercial offer, fixed quote, or performance guarantee. Indicative pricing, timelines and target pilot benchmarks are illustrative until confirmed in a mutually signed Statement of Work (SOW) or Master Services Agreement (MSA).</p>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">2. Acceptable Use &amp; Trio Demo Limitations</h2>
+            <p>You agree not to misuse this website, attempt unauthorised access, or submit unlawful or confidential third-party data. The Trio voice assistant is an informational demonstration tool and does not provide legal, medical, financial, or binding contractual advice.</p>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">3. Intellectual Property</h2>
+            <p>All website copy, branding, diagrams and design assets belong to {{ site.companyName }}. Intellectual property ownership for custom client software, AI workflows and engineering deliverables is governed exclusively by the signed client contract.</p>
+          </div>
+
+          <div>
+            <h2 class="text-lg font-bold text-white mb-1.5">4. Governing Law &amp; Jurisdiction</h2>
+            <p>These Terms are governed by the laws of India. Any disputes arising from use of this website are subject to the exclusive jurisdiction of the competent courts in {{ site.jurisdiction }}.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- ROUTE 13c: COOKIE & DATA NOTICE (/cookies) -->
+    <!-- =================================================================== -->
     <section *ngIf="currentRoute() === '/cookies'" class="section-pad">
       <div class="triovate-container max-w-3xl space-y-6 text-sm text-[#C7D6EA]">
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Cookie &amp; Data Notice</h1>
         <p class="text-xs font-mono-label text-[#9FB3CC]">Last updated: {{ site.legalLastUpdated }}</p>
-        <div class="surface-card p-7 space-y-4">
-          <h2 class="text-lg font-bold text-white">1. Essential vs. optional storage</h2>
-          <p>We use minimal essential storage to remember your cookie choice. Optional analytics scripts are disabled unless configured and consented to.</p>
-          <h2 class="text-lg font-bold text-white">2. Update your preference</h2>
+        <div class="surface-card p-7 space-y-4 leading-relaxed">
+          <h2 class="text-lg font-bold text-white">1. Essential Storage vs. Optional Analytics</h2>
+          <p>We use essential browser storage solely to remember your cookie consent preference. Optional analytics scripts are not loaded unless configured and explicitly accepted by you.</p>
+          <h2 class="text-lg font-bold text-white">2. Manage Your Preference</h2>
           <div class="flex flex-wrap gap-3 pt-1">
             <button type="button" (click)="setCookieConsent('accepted')" class="btn-primary !min-h-[40px] !text-xs">Accept optional analytics</button>
             <button type="button" (click)="setCookieConsent('rejected')" class="btn-secondary !min-h-[40px] !text-xs">Reject optional analytics</button>
@@ -1088,6 +1128,7 @@
           <div class="text-xs text-[#9FB3CC] space-y-1 pt-2">
             <div>{{ site.address }}</div>
             <div><a [href]="'mailto:' + site.email" class="text-[#14D8C4] hover:underline">{{ site.email }}</a></div>
+<div>&copy; {{ currentYear }} {{ site.companyName }} (CIN: {{ site.cin }}). All rights reserved.</div>
             <div><a [href]="site.whatsappHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ site.phoneDisplay }} (WhatsApp)</a></div>
             <div><a [href]="site.linkedinHref" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a></div>
           </div>

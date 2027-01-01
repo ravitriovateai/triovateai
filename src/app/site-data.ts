@@ -92,6 +92,8 @@ export interface InsightGuide {
 export const SITE_CONFIG = {
   companyName: 'TriovateAI Technologies Private Limited',
   shortName: 'TriovateAI',
+  cin: 'U62011TS2026PTC225179',
+  jurisdiction: 'Hyderabad, Telangana, India',
   domain: 'https://www.triovateai.com',
   email: 'contact@triovateai.com',
   careersEmail: 'careers@triovateai.com',
