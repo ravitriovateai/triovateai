@@ -49,12 +49,11 @@ export class AppComponent implements OnInit, OnDestroy {
   mobileMenuOpen = signal<boolean>(false);
   headerScrolled = signal<boolean>(false);
 
-  workFilter = signal<'All' | 'Education' | 'Enterprise Ops' | 'Construction' | 'Healthcare'>('All');
-  insightFilter = signal<'All' | 'AI Automation' | 'Operations' | 'Engineering Pods' | 'AI-ERP'>('All');
+  workFilter = signal<'All' | 'Enterprise Ops' | 'Education' | 'Construction' | 'Healthcare'>('All');
+  insightFilter = signal<'All' | 'Modernisation' | 'AI Automation' | 'Operations'>('All');
   activeGuide = signal<InsightGuide | null>(null);
   openFaqIndex = signal<number | null>(0);
 
-  // Video state preserved untouched
   videoAvailable = signal<boolean>(false);
   videoPlaying = signal<boolean>(false);
   videoTranscriptOpen = signal<boolean>(false);
@@ -114,6 +113,11 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
+  onVideoPlaybackError() {
+    this.videoPlaying.set(false);
+    this.videoAvailable.set(false);
+  }
+
   private loadCookiePreference() {
     try {
       const saved = localStorage.getItem('triovate_cookie_consent');
@@ -155,7 +159,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private syncRouteFromLocation() {
     let path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-    // Redirect /work to /pilots cleanly
     if (path === '/work') {
       path = '/pilots';
       window.history.replaceState({}, '', '/pilots');
@@ -223,7 +226,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   isImageAvailable(src: string): boolean {
-    return !this.brokenImages()[src];
+    return Boolean(src) && !this.brokenImages()[src];
   }
 
   // ================= OUTLOOK / .ICS CALENDAR-INVITE BOOKING =================

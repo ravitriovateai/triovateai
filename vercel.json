@@ -1,5 +1,17 @@
 {
   "version": 2,
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/pilots",
+      "statusCode": 301
+    },
+    {
+      "source": "/work/",
+      "destination": "/pilots",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -83,19 +83,19 @@
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/'">
 
-      <!-- 1. Hero (Editorial, Left-Aligned) -->
+      <!-- 1. Hero -->
       <section class="section-pad">
         <div class="triovate-container">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 space-y-5 min-w-0">
               <p class="text-sm text-[#14D8C4] font-medium">
-                AI automation, legacy cloud modernisation &amp; senior engineering pods
+                AI automation &amp; Legacy Modernisation &amp; Cloud Migration
               </p>
               <h1 class="text-[clamp(2.2rem,4.6vw,3.55rem)] font-semibold leading-[1.08] tracking-tight text-white">
                 Practical AI automation &amp; cloud modernisation for your systems
               </h1>
               <p class="text-base sm:text-lg text-[#D3E0F0] max-w-[58ch]">
-                TriovateAI automates repetitive work on your existing systems and upgrades legacy applications and data to modern cloud versions using our in-house Auto-Migrate AI Engines—with senior architect oversight.
+                TriovateAI automates repetitive work on the systems you already use and upgrades ageing software and databases to the cloud through phased migration, parallel runs and principal architect oversight.
               </p>
               <div class="flex flex-wrap items-center gap-3.5 pt-2">
                 <a href="/contact" (click)="navigate('/contact', $event)" class="btn-primary">Book a Discovery Call</a>
@@ -108,21 +108,21 @@
               </div>
             </div>
 
-            <!-- Hero Proof Artefact: Workflow Command Panel -->
+            <!-- Hero Proof Artefact -->
             <div class="lg:col-span-6 min-w-0">
               <div class="surface-card p-5 space-y-4">
                 <div class="flex items-center justify-between border-b border-sky-300/15 pb-3 text-xs">
-                  <span class="font-mono-label text-[#B4C5DC]">Illustrative workflow &amp; modernisation view</span>
+                  <span class="font-mono-label text-[#B4C5DC]">Illustrative workflow &amp; migration view</span>
                   <span class="text-[#14D8C4] font-mono-label">Human-in-the-loop</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                   <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
                     <div class="text-[#B4C5DC]">1. Existing &amp; legacy</div>
-                    <div class="font-semibold text-white mt-1">ERP, CRM, Monoliths, DBs</div>
+                    <div class="font-semibold text-white mt-1">ERP, CRM, Excel, DBs</div>
                   </div>
                   <div class="p-3 rounded-lg bg-[#050B18] border border-[#14D8C4]/40">
-                    <div class="text-[#14D8C4]">2. TriovateAI engines</div>
-                    <div class="font-semibold text-white mt-1">AI Workflows &amp; Auto-Migrate</div>
+                    <div class="text-[#14D8C4]">2. Governed layer</div>
+                    <div class="font-semibold text-white mt-1">AI Workflows &amp; Cloud Upgrade</div>
                   </div>
                   <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
                     <div class="text-[#B4C5DC]">3. Verified output</div>
@@ -132,8 +132,8 @@
                 <div class="rounded-lg bg-[#050B18] border border-sky-300/15 p-3.5 text-xs space-y-2">
                   <div class="text-[#B4C5DC] font-mono-label">Sample governance queue (redacted / illustrative)</div>
                   <div class="flex items-center justify-between py-1.5 border-t border-sky-300/10">
-                    <span class="text-white">Billing Service v1 &rarr; Cloud Target v4</span>
-                    <span class="text-[#14D8C4] font-mono-label">Parity tests passed</span>
+                    <span class="text-white">Billing Module &rarr; Cloud Parallel Run</span>
+                    <span class="text-[#14D8C4] font-mono-label">Reconciliation checked</span>
                   </div>
                   <div class="flex items-center justify-between py-1.5 border-t border-sky-300/10">
                     <span class="text-white">Vendor Invoice #4821 — PO Match</span>
@@ -146,7 +146,7 @@
 
           <!-- Trust Strip -->
           <div class="mt-10 pt-6 border-t border-sky-300/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs sm:text-sm text-[#D3E0F0]">
-            <div>Auto-Migrate AI Engines</div>
+            <div>No rip-and-replace</div>
             <div>100% client IP ownership</div>
             <div>Architect verification</div>
             <div>Audit logs &amp; citations</div>
@@ -161,7 +161,7 @@
           <div class="max-w-2xl mb-10">
             <p class="text-sm font-medium text-[#0F766E]">Where teams lose time &amp; agility</p>
             <h2 class="text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold text-[#0A1930] mt-1 leading-tight">Remove manual bottlenecks and ageing software debt</h2>
-            <p class="light-muted mt-3">Whether you need AI automation on working systems or a cloud upgrade for legacy code and data, we start with one measurable pilot.</p>
+            <p class="light-muted mt-3">Whether you need AI automation on working systems or a cloud upgrade for ageing code and data, we start with one measurable pilot.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
             <div class="border-t border-slate-300 pt-4"><h3 class="text-base font-semibold text-[#0A1930]">Ageing legacy codebases</h3><p class="text-sm light-muted mt-1">Older frameworks and monoliths slow down releases, increase security risk, and make cloud scaling expensive.</p></div>
@@ -174,13 +174,13 @@
         </div>
       </section>
 
-      <!-- 3. Primary & Supporting Services (Ordered by Priority) -->
+      <!-- 3. Services by Priority -->
       <section class="section-pad">
         <div class="triovate-container">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div class="max-w-2xl">
               <p class="text-sm font-medium text-[#14D8C4]">Services by priority</p>
-              <h2 class="text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold text-white mt-1">Primary focus: AI automation &amp; legacy cloud modernisation</h2>
+              <h2 class="text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold text-white mt-1">Primary focus: AI automation &amp; Legacy Modernisation &amp; Cloud Migration</h2>
             </div>
             <a href="/services" (click)="navigate('/services', $event)" class="text-sm font-medium text-[#14D8C4] hover:underline">Compare all services &rarr;</a>
           </div>
@@ -207,48 +207,45 @@
         </div>
       </section>
 
-      <!-- 4. Auto-Migrate / Modernize AI Engine Graphical Showcase -->
+      <!-- 4. Legacy Modernisation & Cloud Migration — Labelled Before/After Diagram -->
       <section class="section-pad bg-[#071224] border-y border-sky-300/10">
         <div class="triovate-container space-y-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-5 space-y-4">
-              <p class="text-sm font-medium text-[#14D8C4]">In-house modernisation engine</p>
-              <h2 class="text-[clamp(1.75rem,3.2vw,2.45rem)] font-semibold text-white leading-tight">
-                Auto-convert legacy code to modern cloud targets
-              </h2>
-              <p class="text-sm sm:text-base text-[#D3E0F0] leading-relaxed">
-                Our in-house built <strong class="text-white">Auto-Migrate / Modernize AI Engines</strong> analyse legacy repositories and database schemas, automatically convert code into modern target versions, and prepare validated cloud data migrations—verified at every step by principal architects and automated parity tests.
-              </p>
-              <ul class="space-y-2 text-sm text-[#D3E0F0]">
-                <li>&bull; Legacy-to-modern code conversion &amp; dependency mapping</li>
-                <li>&bull; Cloud-native architecture upgrades (AWS, Azure, GCP)</li>
-                <li>&bull; Schema modernisation &amp; checksum-verified data migration</li>
-              </ul>
-              <div class="pt-2">
-                <a href="/services/legacy-modernisation" (click)="navigate('/services/legacy-modernisation', $event)" class="btn-secondary">
-                  Explore Legacy Modernisation &rarr;
-                </a>
+          <div class="max-w-3xl space-y-3">
+            <p class="text-sm font-medium text-[#14D8C4]">Legacy Modernisation &amp; Cloud Migration</p>
+            <h2 class="text-[clamp(1.75rem,3.2vw,2.45rem)] font-semibold text-white leading-tight">
+              Upgrade ageing systems to the cloud through phased migration and parallel runs
+            </h2>
+            <p class="text-sm sm:text-base text-[#D3E0F0] leading-relaxed">
+              Migrate when the current system can be upgraded safely; rebuild with Custom AI-ERP when the process itself needs redesign. We combine internal AI-assisted code conversion with principal architect review and agreed data reconciliation (record counts, checksums/sample verification, exception report and rollback plan).
+            </p>
+          </div>
+
+          <div class="surface-card p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-300/15 pb-3 text-xs font-mono-label">
+              <span class="text-[#B4C5DC]">Before / after migration architecture (illustrative)</span>
+              <span class="text-[#14D8C4]">Reconciliation &amp; rollback agreed in discovery</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2">
+                <div class="text-xs font-mono-label text-[#B4C5DC]">1. BEFORE</div>
+                <h3 class="font-semibold text-white">Ageing ERP / CRM + Excel</h3>
+                <p class="text-xs text-[#D3E0F0]">Monolithic code, manual spreadsheet workarounds, on-premise databases and slow reporting.</p>
+              </div>
+              <div class="p-4 rounded-lg bg-[#050B18] border border-[#14D8C4]/45 space-y-2">
+                <div class="text-xs font-mono-label text-[#14D8C4]">2. TRANSITION</div>
+                <h3 class="font-semibold text-white">Phased Migration + Parallel Run</h3>
+                <p class="text-xs text-[#D3E0F0]">AI-assisted code upgrade, architect review, side-by-side testing, record counts, checksums/samples and rollback plan.</p>
+              </div>
+              <div class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2">
+                <div class="text-xs font-mono-label text-[#B4C5DC]">3. AFTER</div>
+                <h3 class="font-semibold text-white">Modern Cloud System + AI Automation</h3>
+                <p class="text-xs text-[#D3E0F0]">Scalable cloud architecture, reconciled cloud databases, clean APIs and governed AI workflows.</p>
               </div>
             </div>
-
-            <!-- HD Graphical Representation -->
-            <div class="lg:col-span-7">
-              <div class="surface-card p-2.5 sm:p-3 overflow-hidden">
-                <img *ngIf="isImageAvailable(site.modernisationImage)"
-                     [src]="site.modernisationImage"
-                     (error)="markImageBroken(site.modernisationImage)"
-                     alt="TriovateAI Auto-Migrate AI Engine graphical diagram converting legacy systems and data into modern cloud target code and migrated cloud databases with architect verification"
-                     width="1920" height="1080" loading="lazy"
-                     class="w-full aspect-video object-cover rounded-lg" />
-                <div *ngIf="!isImageAvailable(site.modernisationImage)" class="rounded-lg bg-[#050B18] border border-sky-300/20 p-6 space-y-4 text-xs">
-                  <div class="font-mono-label text-[#14D8C4]">AUTO-MIGRATE / MODERNIZE AI ENGINE ARCHITECTURE</div>
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="p-3.5 rounded-lg bg-[#0B1A33] border border-sky-300/15"><strong class="text-white block">1. Legacy Systems &amp; Data</strong><span class="text-[#B4C5DC]">Monoliths, older stacks, on-prem DBs</span></div>
-                    <div class="p-3.5 rounded-lg bg-[#0B1A33] border border-[#14D8C4]/50"><strong class="text-[#14D8C4] block">2. Auto-Migrate AI Engine</strong><span class="text-[#B4C5DC]">Target code conversion + architect verification</span></div>
-                    <div class="p-3.5 rounded-lg bg-[#0B1A33] border border-sky-300/15"><strong class="text-white block">3. Modern Cloud Target</strong><span class="text-[#B4C5DC]">Cloud microservices &amp; reconciled data</span></div>
-                  </div>
-                </div>
-              </div>
+            <div class="pt-1">
+              <a href="/services/legacy-modernisation" (click)="navigate('/services/legacy-modernisation', $event)" class="text-sm font-medium text-[#14D8C4] hover:underline">
+                Explore Legacy Modernisation &amp; Cloud Migration &rarr;
+              </a>
             </div>
           </div>
         </div>
@@ -302,7 +299,7 @@
         </div>
       </section>
 
-      <!-- 7. Intro Video Section (Preserved untouched) -->
+      <!-- 7. Intro Video Section (Auto-hidden if MP4 missing or unplayable) -->
       <section *ngIf="videoAvailable()" id="intro-video" class="section-pad bg-[#071224] border-y border-sky-300/10">
         <div class="triovate-container max-w-4xl">
           <div class="max-w-2xl mb-8">
@@ -321,7 +318,7 @@
                   <span>Play 2-Minute Intro</span>
                 </button>
               </ng-container>
-              <video *ngIf="videoPlaying()" controls playsinline preload="metadata" class="w-full h-full"
+              <video *ngIf="videoPlaying()" controls playsinline preload="metadata" (error)="onVideoPlaybackError()" class="w-full h-full"
                      [poster]="isImageAvailable(site.videoPoster) ? site.videoPoster : ''">
                 <source [src]="site.videoSrc" type="video/mp4" />
                 <track kind="captions" [src]="site.videoCaptions" srclang="en" label="English captions" default />
@@ -333,7 +330,7 @@
                 {{ videoTranscriptOpen() ? 'Hide' : 'Read' }} video transcript summary
               </button>
               <p *ngIf="videoTranscriptOpen()" class="text-sm text-[#D3E0F0] mt-2 leading-relaxed">
-                TriovateAI automates repetitive work on existing systems, modernises legacy applications and data to the cloud with Auto-Migrate AI Engines, provides senior engineering pods, and builds custom AI-ERP when needed.
+                TriovateAI automates repetitive work on existing systems, delivers Legacy Modernisation &amp; Cloud Migration through phased parallel runs, provides Dedicated Senior Engineering Pods, and builds Custom AI-ERP when needed.
               </p>
             </div>
           </div>
@@ -367,7 +364,7 @@
         <div class="triovate-container max-w-4xl">
           <div class="surface-card p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="max-w-xl space-y-2">
-              <h2 class="text-2xl sm:text-3xl font-semibold text-white">Bring us one workflow or legacy module</h2>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-white">Bring us one workflow or ageing system</h2>
               <p class="text-sm text-[#D3E0F0]">In a 30-minute discovery call, we will identify the right starting point and what a safe pilot would look like.</p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
@@ -380,15 +377,15 @@
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 2: SERVICES OVERVIEW (/services — ORDERED BY PRIORITY) -->
+    <!-- ROUTE 2: SERVICES OVERVIEW (/services) -->
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/services'">
       <section class="section-pad">
         <div class="triovate-container space-y-10">
           <div class="max-w-3xl space-y-3">
             <p class="text-sm font-medium text-[#14D8C4]">Services</p>
-            <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">AI automation &amp; legacy cloud modernisation first</h1>
-            <p class="text-base sm:text-lg text-[#D3E0F0]">Our primary focus is automating repetitive workflows on existing systems and upgrading legacy code &amp; data to the cloud with our Auto-Migrate AI Engines—supported by senior engineering pods and optional custom AI-ERP.</p>
+            <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">AI automation &amp; Legacy Modernisation &amp; Cloud Migration first</h1>
+            <p class="text-base sm:text-lg text-[#D3E0F0]">Migrate when the current system can be upgraded safely; rebuild with Custom AI-ERP when the process itself needs redesign. Every engagement is scoped after discovery.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -406,7 +403,6 @@
         </div>
       </section>
 
-      <!-- Light Section: Comparison Table -->
       <section class="section-pad light-section">
         <div class="triovate-container space-y-6">
           <h2 class="text-2xl font-semibold text-[#0A1930]">Which engagement fits your goal?</h2>
@@ -439,7 +435,7 @@
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTES 3a–3d: SERVICE DETAIL PAGES (WITH HD GRAPHIC ON MODERNISATION) -->
+    <!-- ROUTES 3a–3d: SERVICE DETAIL PAGES -->
     <!-- =================================================================== -->
     <ng-container *ngIf="getActiveService() as svc">
       <section class="section-pad">
@@ -455,20 +451,39 @@
               </div>
             </div>
 
-            <!-- Proof Artefact: HD Graphic (when available) or Redacted Architecture Panel -->
-            <div class="lg:col-span-6 surface-card p-4 space-y-3 text-xs">
-              <img *ngIf="isImageAvailable(svc.image)"
-                   [src]="svc.image" (error)="markImageBroken(svc.image)" [alt]="svc.imageAlt"
-                   width="1920" height="1080" loading="lazy"
-                   class="w-full aspect-video object-cover rounded-lg" />
-              <div *ngIf="!isImageAvailable(svc.image)" class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2.5">
-                <div class="flex items-center justify-between border-b border-sky-300/15 pb-2">
-                  <span class="font-mono-label text-[#B4C5DC]">Illustrative sample screen (redacted)</span>
-                  <span class="text-[#14D8C4] font-mono-label">{{ svc.shortName }}</span>
+            <!-- Proof Artefact: Before/After Diagram for Legacy Modernisation, or Redacted Architecture Panel -->
+            <div class="lg:col-span-6 surface-card p-5 space-y-3 text-xs">
+              <ng-container *ngIf="svc.slug === 'legacy-modernisation'; else defaultServiceArtefact">
+                <div class="flex items-center justify-between border-b border-sky-300/15 pb-2.5">
+                  <span class="font-mono-label text-[#B4C5DC]">Before / after migration diagram (illustrative)</span>
+                  <span class="text-[#14D8C4] font-mono-label">Parallel run</span>
                 </div>
-                <div class="text-[#B4C5DC]">Data flow: Client systems &rarr; Governed layer &rarr; Human review &rarr; Audit log</div>
-                <div class="pt-2 border-t border-sky-300/10 text-white font-medium">{{ svc.deliverables[0] }}</div>
-              </div>
+                <div class="space-y-2.5">
+                  <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
+                    <div class="font-mono-label text-[#B4C5DC]">1. BEFORE</div>
+                    <div class="text-white font-semibold mt-0.5">Ageing ERP / CRM + Excel &amp; on-premise databases</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[#050B18] border border-[#14D8C4]/45">
+                    <div class="font-mono-label text-[#14D8C4]">2. TRANSITION</div>
+                    <div class="text-white font-semibold mt-0.5">Phased migration + parallel run (record counts, checksums/samples, rollback plan)</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[#050B18] border border-sky-300/15">
+                    <div class="font-mono-label text-[#B4C5DC]">3. AFTER</div>
+                    <div class="text-white font-semibold mt-0.5">Modern cloud system + reconciled data + AI automation</div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-template #defaultServiceArtefact>
+                <div class="p-4 rounded-lg bg-[#050B18] border border-sky-300/15 space-y-2.5">
+                  <div class="flex items-center justify-between border-b border-sky-300/15 pb-2">
+                    <span class="font-mono-label text-[#B4C5DC]">Illustrative sample screen (redacted)</span>
+                    <span class="text-[#14D8C4] font-mono-label">{{ svc.shortName }}</span>
+                  </div>
+                  <div class="text-[#B4C5DC]">Data flow: Client systems &rarr; Governed layer &rarr; Human review &rarr; Audit log</div>
+                  <div class="pt-2 border-t border-sky-300/10 text-white font-medium">{{ svc.deliverables[0] }}</div>
+                </div>
+              </ng-template>
               <div class="text-[#B4C5DC] px-1">{{ svc.typicalTimeline }} &bull; {{ svc.engagementNote }}</div>
             </div>
           </div>
@@ -528,7 +543,7 @@
         <div class="max-w-3xl space-y-3">
           <p class="text-sm font-medium text-[#14D8C4]">Industries</p>
           <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">Built around how your organisation actually runs</h1>
-          <p class="text-base sm:text-lg text-[#D3E0F0]">Practical AI workflows, cloud modernisation and operational modules tailored for corporate enterprises, education, construction and healthcare.</p>
+          <p class="text-base sm:text-lg text-[#D3E0F0]">Practical AI workflows, Legacy Modernisation &amp; Cloud Migration and operational modules tailored for corporate enterprises, education, construction and healthcare.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div *ngFor="let ind of industries" class="surface-card p-6 flex flex-col justify-between gap-4">
@@ -612,7 +627,7 @@
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 6: PILOTS (/pilots — FULL 6 ILLUSTRATIVE SCENARIOS) -->
+    <!-- ROUTE 6: PILOTS (/pilots) -->
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/pilots'">
       <section class="section-pad">
@@ -654,7 +669,7 @@
     </ng-container>
 
     <!-- =================================================================== -->
-    <!-- ROUTE 7: ABOUT (/about — EXPANDED EDITORIAL PAGE) -->
+    <!-- ROUTE 7: ABOUT (/about) -->
     <!-- =================================================================== -->
     <ng-container *ngIf="currentRoute() === '/about'">
       <section class="section-pad">
@@ -662,7 +677,7 @@
           <p class="text-sm font-medium text-[#14D8C4]">About TriovateAI</p>
           <h1 class="text-[clamp(2.2rem,4.5vw,3.5rem)] font-semibold text-white leading-tight">Enterprise discipline. Startup agility.</h1>
           <p class="text-lg text-[#D3E0F0] leading-relaxed">
-            {{ site.companyName }} is a Hyderabad-based technology partner helping companies and institutions automate repetitive work on existing systems, modernise legacy applications and databases to the cloud using our in-house Auto-Migrate AI Engines, add senior engineering pods, and build custom AI-ERP modules where needed. We start small, prove value in a measurable pilot, and scale only when the business case is clear.
+            {{ site.companyName }} is a Hyderabad-based technology partner helping companies and institutions automate repetitive work on existing systems, deliver Legacy Modernisation &amp; Cloud Migration, add Dedicated Senior Engineering Pods, and build Custom AI-ERP modules where needed. We start small, prove value in a measurable pilot, and scale only when the business case is clear.
           </p>
         </div>
       </section>
@@ -672,10 +687,10 @@
           <div class="max-w-3xl space-y-4">
             <h2 class="text-2xl sm:text-3xl font-semibold text-[#0A1930]">Why we exist</h2>
             <p class="text-base light-muted leading-relaxed">
-              Most organisations either struggle with repetitive manual work sitting between their existing software—enquiries, PDFs, approvals, reconciliations—or carry legacy applications and databases that are too expensive and risky to rewrite manually.
+              Most organisations either struggle with repetitive manual work sitting between their existing software—enquiries, PDFs, approvals, reconciliations—or carry ageing applications and databases that are too expensive and risky to rewrite manually.
             </p>
             <p class="text-base light-muted leading-relaxed">
-              TriovateAI was built to solve both problems with practical AI, in-house Auto-Migrate / Modernize AI Engines, senior engineering, and accountable delivery—so teams move faster with clear human control.
+              TriovateAI was built to solve both problems with practical AI, phased Legacy Modernisation &amp; Cloud Migration, senior engineering, and accountable delivery—so teams move faster with clear human control.
             </p>
           </div>
 
@@ -685,17 +700,17 @@
               <div class="light-card p-5 space-y-2">
                 <div class="text-xs font-mono-label text-[#0F766E] font-semibold">01 &bull; DISCOVER</div>
                 <h3 class="font-semibold text-[#0A1930]">Map &amp; baseline</h3>
-                <p class="text-sm light-muted">Map the workflow or legacy module, systems, data and approval points; agree a measurable pilot outcome upfront.</p>
+                <p class="text-sm light-muted">Map the workflow or ageing module, systems, data and approval points; agree a measurable pilot outcome upfront.</p>
               </div>
               <div class="light-card p-5 space-y-2">
                 <div class="text-xs font-mono-label text-[#0F766E] font-semibold">02 &bull; PILOT</div>
-                <h3 class="font-semibold text-[#0A1930]">Build or auto-migrate</h3>
-                <p class="text-sm light-muted">Automate on existing systems or convert a pilot legacy module with our Auto-Migrate AI Engine, architect review and audit logs.</p>
+                <h3 class="font-semibold text-[#0A1930]">Build or upgrade</h3>
+                <p class="text-sm light-muted">Automate on existing systems or upgrade a pilot module with architect review, citations and audit logs.</p>
               </div>
               <div class="light-card p-5 space-y-2">
                 <div class="text-xs font-mono-label text-[#0F766E] font-semibold">03 &bull; REVIEW</div>
-                <h3 class="font-semibold text-[#0A1930]">Measure &amp; verify</h3>
-                <p class="text-sm light-muted">Verify parity, time saved, accuracy and adoption against the agreed baseline; resolve exceptions before scaling.</p>
+                <h3 class="font-semibold text-[#0A1930]">Measure &amp; reconcile</h3>
+                <p class="text-sm light-muted">Verify side-by-side results, data reconciliation, time saved and staff adoption against the agreed baseline.</p>
               </div>
               <div class="light-card p-5 space-y-2">
                 <div class="text-xs font-mono-label text-[#0F766E] font-semibold">04 &bull; SCALE</div>
@@ -724,7 +739,7 @@
               <h2 class="text-2xl font-semibold text-white">What clients can expect</h2>
               <ul class="space-y-3 text-sm sm:text-base text-[#D3E0F0]">
                 <li>&bull; <strong class="text-white">Weekly delivery cadence</strong> with working demos, a written decisions log, and a clear escalation path.</li>
-                <li>&bull; <strong class="text-white">Governance by design:</strong> role-based access, audit trails, human-in-the-loop approvals, and parity testing.</li>
+                <li>&bull; <strong class="text-white">Governance by design:</strong> role-based access, audit trails, human-in-the-loop approvals, and side-by-side testing.</li>
                 <li>&bull; <strong class="text-white">Clear ownership:</strong> written scope, acceptance criteria, handover documentation, and 100% client IP ownership.</li>
                 <li>&bull; <strong class="text-white">Global overlap:</strong> Hyderabad-based delivery with agreed working-hours overlap for India, US, UK, and EMEA teams.</li>
               </ul>
@@ -736,7 +751,7 @@
               <h2 class="text-xl font-semibold text-white">What we will not do</h2>
               <ul class="space-y-2.5 text-sm text-[#D3E0F0]">
                 <li>&bull; No rip-and-replace software programmes for their own sake.</li>
-                <li>&bull; No unverified AI code pushed to production without architect review and parity tests.</li>
+                <li>&bull; No unverified AI code pushed to production without architect review and parallel testing.</li>
                 <li>&bull; No junior bait-and-switch after a senior sales pitch.</li>
                 <li>&bull; No invented metrics, logos, or testimonials.</li>
                 <li>&bull; No upfront price tags quoted before understanding your scope.</li>
@@ -747,8 +762,8 @@
               <h2 class="text-xl font-semibold text-white">Typical first 30 days</h2>
               <div class="space-y-2.5 text-sm text-[#D3E0F0]">
                 <div><strong class="text-[#14D8C4] font-mono-label">Week 1:</strong> Workflow or legacy codebase discovery, access setup, approval rules, and baseline measurement.</div>
-                <div><strong class="text-[#14D8C4] font-mono-label">Weeks 2–3:</strong> Focused pilot build or Auto-Migrate module conversion with weekly demos and audit logs.</div>
-                <div><strong class="text-[#14D8C4] font-mono-label">Week 4:</strong> Parity and exception review, baseline comparison, handover documentation, and scale decision.</div>
+                <div><strong class="text-[#14D8C4] font-mono-label">Weeks 2–3:</strong> Focused pilot build or module upgrade with weekly demos and audit logs.</div>
+                <div><strong class="text-[#14D8C4] font-mono-label">Week 4:</strong> Side-by-side review, data reconciliation check, handover documentation, and scale decision.</div>
               </div>
             </div>
           </div>
@@ -783,25 +798,25 @@
         <div class="max-w-3xl space-y-3">
           <p class="text-sm font-medium text-[#14D8C4]">Security &amp; governance</p>
           <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">AI &amp; cloud migrations you can govern, audit and trust</h1>
-          <p class="text-base sm:text-lg text-[#D3E0F0]">We design AI workflows and legacy-to-cloud migrations with least-privilege access, human approval, source citations, parity testing, audit logs and clear IP ownership.</p>
+          <p class="text-base sm:text-lg text-[#D3E0F0]">We design AI workflows and Legacy Modernisation &amp; Cloud Migration engagements with least-privilege access, human approval, source citations, parallel runs, audit logs and clear IP ownership.</p>
         </div>
 
         <div class="surface-card p-6 space-y-4">
           <div class="text-xs font-mono-label text-[#B4C5DC]">Data-flow &amp; access-control architecture (illustrative)</div>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div class="p-3.5 rounded-lg bg-[#050B18] border border-sky-300/15"><strong class="text-white block">1. Role-Scoped Input</strong><span class="text-[#B4C5DC]">Least-privilege API/DB tokens</span></div>
-            <div class="p-3.5 rounded-lg bg-[#050B18] border border-sky-300/15"><strong class="text-white block">2. Private AI &amp; Migrate Layer</strong><span class="text-[#B4C5DC]">No public model training on client code/data</span></div>
-            <div class="p-3.5 rounded-lg bg-[#050B18] border border-[#14D8C4]/40"><strong class="text-[#14D8C4] block">3. Human &amp; Parity Gate</strong><span class="text-[#B4C5DC]">Architect review &amp; staff approval</span></div>
+            <div class="p-3.5 rounded-lg bg-[#050B18] border border-sky-300/15"><strong class="text-white block">2. Private Processing</strong><span class="text-[#B4C5DC]">No public model training on client code/data</span></div>
+            <div class="p-3.5 rounded-lg bg-[#050B18] border border-[#14D8C4]/40"><strong class="text-[#14D8C4] block">3. Human &amp; Review Gate</strong><span class="text-[#B4C5DC]">Architect review &amp; staff approval</span></div>
             <div class="p-3.5 rounded-lg bg-[#050B18] border border-sky-300/15"><strong class="text-white block">4. Immutable Log</strong><span class="text-[#B4C5DC]">Citations &amp; audit trail stored</span></div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
           <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Least-privilege access</h2><p class="text-[#D3E0F0]">Integrations and migration pipelines receive only the permissions needed for the agreed scope.</p></div>
-          <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Human &amp; architect approval</h2><p class="text-[#D3E0F0]">Sensitive actions and AI-converted code modules require human sign-off and parity checks.</p></div>
+          <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Human &amp; architect approval</h2><p class="text-[#D3E0F0]">Sensitive actions and upgraded code modules require human sign-off and side-by-side testing.</p></div>
           <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Source citations</h2><p class="text-[#D3E0F0]">Document search assistants show the exact approved file used to answer each query.</p></div>
           <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Audit logs</h2><p class="text-[#D3E0F0]">Every automated action, migration check and escalation is recorded for operational review.</p></div>
-          <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Client IP ownership</h2><p class="text-[#D3E0F0]">Custom workflows and modernised target codebases are built for 100% client IP ownership, subject to contract.</p></div>
+          <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Client IP ownership</h2><p class="text-[#D3E0F0]">Custom workflows and upgraded target codebases are built for 100% client IP ownership, subject to contract.</p></div>
           <div class="surface-card p-6"><h2 class="font-semibold text-white mb-2">Private deployment options</h2><p class="text-[#D3E0F0]">Where feasible, systems deploy inside your controlled cloud environment.</p></div>
         </div>
 
@@ -822,7 +837,7 @@
           <div class="max-w-3xl space-y-3">
             <p class="text-sm font-medium text-[#14D8C4]">Insights</p>
             <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">Practical notes for technology &amp; operations leaders</h1>
-            <p class="text-base sm:text-lg text-[#D3E0F0]">Plain-language guides on legacy-to-cloud modernisation, safe AI pilots and senior engineering delivery.</p>
+            <p class="text-base sm:text-lg text-[#D3E0F0]">Plain-language guides on Legacy Modernisation &amp; Cloud Migration, safe AI pilots and senior engineering delivery.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button *ngFor="let c of ['All', 'Modernisation', 'AI Automation', 'Operations']" type="button"
@@ -876,7 +891,7 @@
         <div class="triovate-container max-w-3xl space-y-4">
           <p class="text-sm font-medium text-[#14D8C4]">Careers</p>
           <h1 class="text-[clamp(2rem,4.2vw,3.2rem)] font-semibold text-white leading-tight">Build practical AI &amp; cloud modernisation systems</h1>
-          <p class="text-base sm:text-lg text-[#D3E0F0]">We look for senior engineers and problem-solvers who care about clean architecture, legacy-to-cloud modernisation, security and clear communication.</p>
+          <p class="text-base sm:text-lg text-[#D3E0F0]">We look for senior engineers and problem-solvers who care about clean architecture, Legacy Modernisation &amp; Cloud Migration, security and clear communication.</p>
         </div>
       </section>
 
@@ -904,7 +919,7 @@
           <div class="lg:col-span-5 space-y-5 min-w-0">
             <p class="text-sm font-medium text-[#14D8C4]">Contact</p>
             <h1 class="text-[clamp(2rem,4.2vw,3rem)] font-semibold text-white leading-tight">Book a discovery call</h1>
-            <p class="text-sm sm:text-base text-[#D3E0F0]">Tell us about your AI workflow, legacy-to-cloud modernisation, data migration, or senior pod goal, and generate a calendar invite directly with {{ site.email }}.</p>
+            <p class="text-sm sm:text-base text-[#D3E0F0]">Tell us about your AI workflow, Legacy Modernisation &amp; Cloud Migration, or senior pod goal, and generate a calendar invite directly with {{ site.email }}.</p>
 
             <div class="surface-card p-5 space-y-2.5 text-sm text-[#D3E0F0]">
               <div><strong class="text-white">Email:</strong> <a [href]="'mailto:' + site.email" class="text-[#14D8C4] underline">{{ site.email }}</a></div>
@@ -1014,7 +1029,7 @@
         <div class="max-w-3xl space-y-3">
           <p class="text-sm font-medium text-[#14D8C4]">Interactive voice demo</p>
           <h1 class="text-[clamp(2rem,4.2vw,3.1rem)] font-semibold text-white">Try Trio, our AI voice assistant</h1>
-          <p class="text-[#D3E0F0]">Ask Trio about AI automation, legacy-to-cloud modernisation with Auto-Migrate AI Engines, senior engineering pods, or booking a discovery call.</p>
+          <p class="text-[#D3E0F0]">Ask Trio about AI automation, Legacy Modernisation &amp; Cloud Migration, senior engineering pods, or booking a discovery call.</p>
           <p class="text-xs text-[#B4C5DC] p-3.5 rounded-lg bg-[#0B1A33] border border-sky-300/20">
             <strong>Microphone &amp; privacy note:</strong> Your browser will ask for microphone permission when starting voice mode. Please do not share confidential, personal, or financial information with the demo.
           </p>
@@ -1096,12 +1111,12 @@
   </main>
 
   <!-- ================= MULTI-COLUMN FOOTER ================= -->
-  <footer class="bg-[#071224] border-t border-sky-300/15 pt-12 pb-28 sm:pb-16 text-sm text-[#D3E0F0]">
+  <footer class="bg-[#071224] border-t border-sky-300/15 pt-12 pb-24 sm:pb-16 text-sm text-[#D3E0F0]">
     <div class="triovate-container">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8">
         <div class="lg:col-span-2 space-y-3">
           <div class="text-base font-semibold text-white">TRIOVATE<span class="text-[#14D8C4]">AI</span></div>
-          <p class="text-[13px] text-[#B4C5DC] max-w-xs">Practical AI automation, legacy-to-cloud modernisation with Auto-Migrate AI Engines, senior engineering pods and custom AI-ERP.</p>
+          <p class="text-[13px] text-[#B4C5DC] max-w-xs">Practical AI automation, Legacy Modernisation &amp; Cloud Migration, Dedicated Senior Engineering Pods and Custom AI-ERP.</p>
           <div class="text-[13px] text-[#B4C5DC] space-y-1.5 pt-1">
             <div>{{ site.address }}</div>
             <div><a [href]="'mailto:' + site.email" class="text-[#14D8C4] hover:underline">{{ site.email }}</a></div>
@@ -1127,7 +1142,7 @@
           <ul class="space-y-2 text-[13px]">
             <li><a href="/services" (click)="navigate('/services', $event)" class="hover:text-white">All Services</a></li>
             <li><a href="/services/ai-automation" (click)="navigate('/services/ai-automation', $event)" class="hover:text-white">AI Automation</a></li>
-            <li><a href="/services/legacy-modernisation" (click)="navigate('/services/legacy-modernisation', $event)" class="hover:text-white">Legacy Modernisation</a></li>
+            <li><a href="/services/legacy-modernisation" (click)="navigate('/services/legacy-modernisation', $event)" class="hover:text-white">Legacy Modernisation &amp; Cloud Migration</a></li>
             <li><a href="/services/senior-engineering-pods" (click)="navigate('/services/senior-engineering-pods', $event)" class="hover:text-white">Senior Pods</a></li>
             <li><a href="/services/custom-ai-erp" (click)="navigate('/services/custom-ai-erp', $event)" class="hover:text-white">Custom AI-ERP</a></li>
           </ul>
@@ -1164,7 +1179,7 @@
 
   <!-- ================= COMPACT FLOATING "ASK TRIO" PILL ================= -->
   <div *ngIf="currentRoute() !== '/demo'"
-       style="bottom: max(12px, env(safe-area-inset-bottom)); right: 12px;"
+       style="bottom: max(10px, env(safe-area-inset-bottom)); right: 10px;"
        class="fixed z-40 flex flex-col items-end gap-2">
     <div *ngIf="trioQuickPanelOpen()" role="dialog" aria-label="Trio Quick Actions"
          class="w-72 rounded-xl bg-[#0B1A33] border border-sky-300/30 p-4 space-y-2.5 text-xs">
@@ -1182,7 +1197,7 @@
 
     <button type="button" (click)="trioQuickPanelOpen.set(!trioQuickPanelOpen())"
             [attr.aria-expanded]="trioQuickPanelOpen()" aria-label="Ask Trio"
-            class="h-11 w-11 sm:w-auto sm:px-3.5 rounded-full bg-[#0B1A33] border border-[#14D8C4]/50 text-white flex items-center justify-center gap-2 text-xs font-medium font-mono-label cursor-pointer">
+            class="h-10 w-10 sm:h-11 sm:w-auto sm:px-3.5 rounded-full bg-[#0B1A33] border border-[#14D8C4]/50 text-white flex items-center justify-center gap-2 text-xs font-medium font-mono-label cursor-pointer">
       <i class="fa-solid fa-microphone text-[#14D8C4]"></i>
       <span class="hidden sm:inline">Ask Trio</span>
     </button>
