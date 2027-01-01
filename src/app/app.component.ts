@@ -1,300 +1,152 @@
-import { Component, signal, computed, OnInit, AfterViewInit, ElementRef, ViewChild, OnDestroy, HostListener, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DemoComponent } from './demo/demo.component';
 
-export type AppPage = 
-  | 'home' 
-  | 'healthcare' 
-  | 'fintech' 
-  | 'ecommerce' 
-  | 'realestate' 
-  | 'cybercrime' 
-  | 'talent' 
-  | 'calculator' 
-  | 'contact';
+export type ErpVertical = 'education' | 'construction' | 'hospital' | 'corporate';
 
 interface ChatMessage {
   sender: 'user' | 'bot';
   text: string;
   linkText?: string;
-  targetPage?: AppPage;
+  targetSection?: string;
 }
 
-export interface TechStackItem {
-  title: string;
-  subtitle: string;
-  category: string;
-  badgeColor: string;
-  iconType: string;
+interface KnowledgeEntry {
+  id: string;
+  keywords: string[];
+  answer: string;
+  linkText: string;
+  targetSection: string;
 }
 
-export interface SectorMediaShowcase {
-  mainImage: string;
-  secondaryImage: string;
-  nodeStreamCode: string;
-  hudTitle: string;
-  hudMetricLabel: string;
-  hudMetricValue: string;
-  liveFeedTag: string;
-  telemetryNodes: Array<{ label: string; status: string; value: string }>;
+export interface DiscoveryCallBooking {
+  fullName: string;
+  workEmail: string;
+  company: string;
+  date: string;
+  time: string;
+  durationMinutes: number;
+  timezone: string;
+  subject: string;
+  purpose: string;
 }
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, DemoComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
-  @ViewChild('neuralCanvas') neuralCanvasRef!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('pipNodeCanvas') pipNodeCanvasRef!: ElementRef<HTMLCanvasElement>;
+export class AppComponent implements OnInit, OnDestroy {
+  isDemoRoute = signal<boolean>(window.location.pathname.toLowerCase().startsWith('/demo'));
+  mobileMenuOpen = signal<boolean>(false);
+  launcherMenuOpen = signal<boolean>(false);
+  heroTab = signal<'automation' | 'erp'>('automation');
+  activeErpTab = signal<ErpVertical>('education');
 
-  private cdr = inject(ChangeDetectorRef);
-
-  // Multi-Page Navigation & History Tracking Signals
-  currentPage = signal<AppPage>('home');
-  previousPage = signal<AppPage | null>(null);
-  isSolutionsMenuOpen = signal<boolean>(false);
-  isMobileMenuOpen = signal<boolean>(false);
-
-  // Human-Readable Page Titles for Stateful Back Button
-  private pageNames: Record<AppPage, string> = {
-    home: 'Executive Overview',
-    healthcare: 'Healthcare Clinical AI',
-    fintech: 'FinTech & Fraud Swarms',
-    ecommerce: 'E-Commerce, Logistics & MDM',
-    realestate: 'Real Estate & High-Rise BMS',
-    cybercrime: 'Cybercrime & Digital Forensics',
-    talent: 'Solution Engineering & Talent Matrix',
-    calculator: 'Financial Yield ROI Engine',
-    contact: 'Custom Architecture SOW'
+  // Discovery Call & Outlook Calendar Booking State
+  readonly discoveryOrganizerEmail = 'contact@triovateai.com';
+  isDiscoveryModalOpen = signal<boolean>(false);
+  discoveryStatusMessage = signal<string>('');
+  discoveryBooking: DiscoveryCallBooking = {
+    fullName: '',
+    workEmail: '',
+    company: '',
+    date: '',
+    time: '15:00',
+    durationMinutes: 30,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+    subject: 'TriovateAI Discovery Call — AI Automation, Pods & Engagement Scope',
+    purpose: ''
   };
 
-  // Pre-selected Domain in SOW Form based on Origin Page
-  selectedSOWDomain = signal<string>('Healthcare Clinical AI & EHR RAG');
-
-  // High-Definition Cinematic Media & Live Telemetry Showcase per Sector
-  sectorMedia: Record<'healthcare' | 'fintech' | 'ecommerce' | 'realestate' | 'cybercrime', SectorMediaShowcase> = {
-    healthcare: {
-      mainImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85',
-      secondaryImage: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=900&q=80',
-      nodeStreamCode: 'FHIR_RAG_NODE_01 // 60FPS',
-      hudTitle: 'CLINICAL RAG & AMBIENT FHIR ENGINE v4.8',
-      hudMetricLabel: 'EHR Chart Compression',
-      hudMetricValue: '-52% Clinician Time',
-      liveFeedTag: 'HIPAA ZERO-EGRESS VPC',
-      telemetryNodes: [
-        { label: 'Epic / Cerner FHIR Sync', status: 'VERIFIED', value: '18ms Latency' },
-        { label: 'Patient Triage Precision', status: 'OPTIMAL', value: '98.6% Accuracy' },
-        { label: 'Polypharmacy Sentinel', status: 'ACTIVE', value: '0 Contraindications' }
+  erpModules: Record<ErpVertical, {
+    badge: string;
+    title: string;
+    subtitle: string;
+    kpis: { label: string; value: string; delta: string; color: string }[];
+    aiFeatures: string[];
+  }> = {
+    education: {
+      badge: 'INSTITUTIONS & CAMPUSES',
+      title: 'Schools, Colleges & Universities AI-ERP',
+      subtitle: 'Automate admission enquiries 24/7, generate conflict-free faculty timetables, reconcile fee ledgers, and keep parents updated automatically.',
+      kpis: [
+        { label: 'Admin Effort Saved', value: '45–60%', delta: 'Target Pilot Benchmark', color: 'text-cyan-300' },
+        { label: 'Fee Reconciliation', value: 'Automated', delta: 'Real-Time Ledger Sync', color: 'text-emerald-300' },
+        { label: 'Enquiry Response', value: '24/7', delta: 'WhatsApp & Web Copilot', color: 'text-sky-300' }
+      ],
+      aiFeatures: [
+        '24/7 Admission Enquiry Assistant on WhatsApp & Web',
+        'Conflict-Free Smart Timetable & Faculty Load Scheduling',
+        'Automated Fee Reminders, Receipts & Exam Report Cards',
+        'Multi-Campus Attendance, Hostel & Transport Tracking'
       ]
     },
-    fintech: {
-      mainImage: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1600&q=85',
-      secondaryImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
-      nodeStreamCode: 'KAFKA_SWARM_NODE // 60FPS',
-      hudTitle: 'KAFKA MULTI-AGENT FRAUD & LEDGER SWARM',
-      hudMetricLabel: 'Anomaly Quarantine Speed',
-      hudMetricValue: '< 14ms Interception',
-      liveFeedTag: 'PCI-DSS LEVEL 1 ENFORCED',
-      telemetryNodes: [
-        { label: 'Payment Stream Velocity', status: 'STREAMING', value: '42,800 tx/sec' },
-        { label: '3-Way Ledger Reconciler', status: 'BALANCED', value: '99.99% Match' },
-        { label: 'Dispute Deflection Rate', status: 'LOCKED', value: '78% Prevented' }
+    construction: {
+      badge: 'BUILDERS & ENGINEERING FIRMS',
+      title: 'Construction & Project Operations ERP',
+      subtitle: 'Control project margins with faster BOQ estimation, subcontractor billing workflows, and multi-site material tracking.',
+      kpis: [
+        { label: 'BOQ Estimation Speed', value: '3–4x', delta: 'AI-Assisted Takeoff', color: 'text-amber-300' },
+        { label: 'Material Tracking', value: 'Live', delta: 'Multi-Site Store Sync', color: 'text-cyan-300' },
+        { label: 'Approval Turnaround', value: '-50%', delta: 'Automated PO Workflows', color: 'text-emerald-300' }
+      ],
+      aiFeatures: [
+        'AI-Assisted BOQ Costing & Vendor Quote Comparison',
+        'Subcontractor RA Billing & Milestone Progress Tracking',
+        'Multi-Site Material Inventory & Equipment Logs',
+        'Project Budget vs. Actual Cost Variance Alerts'
       ]
     },
-    ecommerce: {
-      mainImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85',
-      secondaryImage: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80',
-      nodeStreamCode: 'MDM_3PL_NODE // 60FPS',
-      hudTitle: 'OMNICHANNEL MDM & LOGISTICS FLEET SWARM',
-      hudMetricLabel: 'Fulfillment & Checkout Lift',
-      hudMetricValue: '+28% Velocity',
-      liveFeedTag: 'GLOBAL 3PL & MDM SYNC',
-      telemetryNodes: [
-        { label: 'Informatica Golden SKUs', status: 'HARMONIZED', value: '450,000+ Active' },
-        { label: 'Last-Mile Route AI', status: 'OPTIMIZED', value: '-24% Transit Fuel' },
-        { label: 'Tier-1 Support Bot', status: 'AUTONOMOUS', value: '64% Deflected' }
+    hospital: {
+      badge: 'HOSPITALS & CLINICS',
+      title: 'Healthcare & Clinical Operations ERP',
+      subtitle: 'Designed around healthcare & DPDP privacy requirements to streamline OPD scheduling, pharmacy stock alerts, and insurance claim checks.',
+      kpis: [
+        { label: 'Front-Desk Load', value: '-40%', delta: 'Automated OPD Queues', color: 'text-emerald-300' },
+        { label: 'Claim Pre-Checks', value: 'Automated', delta: 'Missing-Doc Alerts', color: 'text-cyan-300' },
+        { label: 'Pharmacy Reorders', value: 'Predictive', delta: 'Batch & Expiry Tracking', color: 'text-sky-300' }
+      ],
+      aiFeatures: [
+        'Smart OPD Appointment Routing & Bed Occupancy View',
+        'Doctor Note Summarization Grounded in Patient Records',
+        'Automated Pharmacy Batch Expiry & Low-Stock Alerts',
+        'Insurance Claim Document Completeness Pre-Checks'
       ]
     },
-    realestate: {
-      mainImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85',
-      secondaryImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
-      nodeStreamCode: 'BIM_BMS_TWIN // 60FPS',
-      hudTitle: '4D/5D BIM CLASH & HIGH-RISE BMS DIGITAL TWIN',
-      hudMetricLabel: 'Tower Energy Reduction',
-      hudMetricValue: '-34% Peak HVAC Load',
-      liveFeedTag: 'AUTODESK APS & BACNET IOT',
-      telemetryNodes: [
-        { label: 'MEP Structural Clash Scan', status: 'RESOLVED', value: '99.9% Pre-Pour' },
-        { label: 'Smart Elevator Dispatch', status: 'ADAPTIVE', value: '-41% Wait Time' },
-        { label: 'Site Drone Vision PPE', status: 'MONITORING', value: '100% Compliant' }
-      ]
-    },
-    cybercrime: {
-      mainImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=85',
-      secondaryImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80',
-      nodeStreamCode: 'SOC_KERNEL_TRAP // 60FPS',
-      hudTitle: 'ZERO-DAY FORENSICS & THREAT QUARANTINE SWARM',
-      hudMetricLabel: 'Lateral Breach Isolation',
-      hudMetricValue: '< 12ms Containment',
-      liveFeedTag: 'SANDBOX KERNEL FORENSICS',
-      telemetryNodes: [
-        { label: 'Memory Artifact Decompiler', status: 'SCANNING', value: 'Zero-Trust Active' },
-        { label: 'Dark-Web Credential Hunt', status: 'SHIELDED', value: '0 Leaked Tokens' },
-        { label: 'Ransomware Kill-Switch', status: 'ARMED', value: '100% Immunity' }
+    corporate: {
+      badge: 'GROWING OFFICES & ENTERPRISES',
+      title: 'Multi-Branch Corporate Operations ERP',
+      subtitle: 'Unify HR, payroll, vendor approvals, and plain-English management reporting across branches.',
+      kpis: [
+        { label: 'Approval Cycles', value: '-55%', delta: 'Automated Routing', color: 'text-sky-300' },
+        { label: 'Management Reports', value: 'Instant', delta: 'Plain-English Queries', color: 'text-cyan-300' },
+        { label: 'Cost Visibility', value: 'Unified', delta: 'Branch-Level P&L', color: 'text-emerald-300' }
+      ],
+      aiFeatures: [
+        'Ask-Your-Data Executive Reporting Assistant',
+        'Automated Attendance, Leave & Payroll Processing',
+        'Vendor Purchase Orders & Asset Lifecycle Tracking',
+        'Role-Based Access & Full Audit Logs'
       ]
     }
   };
 
-  // 18-Card Visual Enterprise Tech Stack Grid
-  visualTechStack: TechStackItem[] = [
-    {
-      title: 'Python',
-      subtitle: 'Programming, Automation & Autonomous AI',
-      category: 'CORE AI & BACKEND',
-      badgeColor: 'text-amber-400 border-amber-500/30 bg-amber-500/10',
-      iconType: 'python'
-    },
-    {
-      title: 'SQL & Vector DBs',
-      subtitle: 'Databases, Analytics, Pinecone & Data Engineering',
-      category: 'DATA PERSISTENCE',
-      badgeColor: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
-      iconType: 'sql'
-    },
-    {
-      title: 'Control-M',
-      subtitle: 'Enterprise Job Scheduling & Batch Orchestration',
-      category: 'WORKFLOW AUTOMATION',
-      badgeColor: 'text-blue-400 border-blue-500/30 bg-blue-500/10',
-      iconType: 'controlm'
-    },
-    {
-      title: 'Databricks',
-      subtitle: 'Unified Lakehouse, Apache Spark & Medallion AI',
-      category: 'LAKEHOUSE ENGINE',
-      badgeColor: 'text-rose-400 border-rose-500/30 bg-rose-500/10',
-      iconType: 'databricks'
-    },
-    {
-      title: 'Data Engineering',
-      subtitle: 'High-Throughput ETL/ELT Pipelines, Kafka & Warehouses',
-      category: 'DATA PIPELINES',
-      badgeColor: 'text-sky-400 border-sky-500/30 bg-sky-500/10',
-      iconType: 'dataeng'
-    },
-    {
-      title: 'GCP | AWS | Azure',
-      subtitle: 'Multi-Cloud Architecture & Distributed Data Engineering',
-      category: 'HYPERSCALE CLOUD',
-      badgeColor: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-      iconType: 'multicloud'
-    },
-    {
-      title: 'DevOps & SRE',
-      subtitle: 'CI/CD Pipelines, Kubernetes, Docker & Terraform IaC',
-      category: 'CLOUD DEPLOYMENT',
-      badgeColor: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
-      iconType: 'devops'
-    },
-    {
-      title: 'SAP Enterprise',
-      subtitle: 'S/4HANA ERP Integration, BTP & Business Solutions',
-      category: 'ENTERPRISE ERP',
-      badgeColor: 'text-blue-300 border-blue-400/30 bg-blue-400/10',
-      iconType: 'sap'
-    },
-    {
-      title: 'AI / GenAI Swarms',
-      subtitle: 'LLMs, LangGraph, CrewAI, RAG & Cognitive Automation',
-      category: 'AGENTIC INTELLIGENCE',
-      badgeColor: 'text-cyan-300 border-cyan-400/30 bg-cyan-400/10',
-      iconType: 'genai'
-    },
-    {
-      title: 'Power BI',
-      subtitle: 'Executive Dashboards, DAX Reporting & Business Intelligence',
-      category: 'DECISION ANALYTICS',
-      badgeColor: 'text-yellow-400 border-yellow-500/30 bg-yellow-500/10',
-      iconType: 'powerbi'
-    },
-    {
-      title: 'Tableau',
-      subtitle: 'Interactive Enterprise Data Visualization & Predictive BI',
-      category: 'VISUAL ANALYTICS',
-      badgeColor: 'text-orange-400 border-orange-500/30 bg-orange-500/10',
-      iconType: 'tableau'
-    },
-    {
-      title: 'Amazon QuickSight',
-      subtitle: 'Serverless Cloud BI, ML Insights & Embedded Analytics',
-      category: 'CLOUD BI',
-      badgeColor: 'text-sky-300 border-sky-400/30 bg-sky-400/10',
-      iconType: 'quicksight'
-    },
-    {
-      title: 'Workday HCM',
-      subtitle: 'Enterprise HR, Recruiting, Payroll & Workforce Systems',
-      category: 'HUMAN CAPITAL',
-      badgeColor: 'text-amber-300 border-amber-400/30 bg-amber-400/10',
-      iconType: 'workday'
-    },
-    {
-      title: 'Cyber Security',
-      subtitle: 'Zero-Trust IAM, Threat Forensics & Data Protection',
-      category: 'DEFENSE & FORENSICS',
-      badgeColor: 'text-red-400 border-red-500/30 bg-red-500/10',
-      iconType: 'cyber'
-    },
-    {
-      title: 'Salesforce CRM',
-      subtitle: 'Apex, Lightning Web Components (LWC) & Revenue Cloud',
-      category: 'CRM ARCHITECTURE',
-      badgeColor: 'text-sky-400 border-sky-500/30 bg-sky-500/10',
-      iconType: 'salesforce'
-    },
-    {
-      title: 'Azure Cloud & Identity',
-      subtitle: 'Enterprise Identity, Compute, Storage, Networking & Governance',
-      category: 'CLOUD INFRASTRUCTURE',
-      badgeColor: 'text-blue-400 border-blue-500/30 bg-blue-500/10',
-      iconType: 'azureadmin'
-    },
-    {
-      title: 'Next.js, React & Angular',
-      subtitle: 'Reactive Enterprise Web Portals, Micro-Frontends & SaaS UI',
-      category: 'MODERN FRONTEND',
-      badgeColor: 'text-purple-400 border-purple-500/30 bg-purple-500/10',
-      iconType: 'frontend'
-    },
-    {
-      title: 'Informatica MDM & Snowflake',
-      subtitle: 'Golden Record Consolidation, IICS & Data Cloud Sync',
-      category: 'MASTER DATA GOVERNANCE',
-      badgeColor: 'text-teal-400 border-teal-500/30 bg-teal-500/10',
-      iconType: 'mdm'
-    }
-  ];
-
-  // Dynamic ROI Calculator Signals
-  monthlySpend = signal<number>(65000);
-  projectedSavings = computed(() => Math.round(this.monthlySpend() * 12 * 0.58));
-  revenueLiftEstimate = computed(() => Math.round(this.monthlySpend() * 12 * 0.85));
+  monthlySpend = signal<number>(50000);
+  projectedSavings = computed(() => Math.round(this.monthlySpend() * 12 * 0.4));
   velocityMultiplier = computed(() => {
     const val = this.monthlySpend();
-    return val > 150000 ? '4.8x' : val > 75000 ? '3.9x' : '3.4x';
+    return val > 150000 ? '3.5x' : val > 75000 ? '3.0x' : '2.5x';
   });
 
-  // Hero Animated Typewriter
   phrases = [
-    'Healthcare Clinical RAG & EHR Intelligence',
-    'FinTech Sub-15ms Fraud & Ledger Swarms',
-    'E-Commerce, 3PL Logistics & Catalog MDM',
-    'Real Estate, Construction & High-Rise BMS',
-    'Cybercrime Defense & Digital Forensics',
-    'Elite Solution Architects & Deployable Talent'
+    'AI Agents on Your Existing ERP & CRM — Live in Weeks',
+    'Cut Repetitive Manual Effort by 40–60% Without Rip-and-Replace',
+    'Deploy Senior Engineering Pods in 5 Business Days',
+    'Custom AI-ERP Platforms for Schools, Hospitals & Enterprises'
   ];
   displayedTypingText = signal<string>('');
   private phraseIndex = 0;
@@ -302,160 +154,246 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   private isDeleting = false;
   private typeTimeout: any;
 
-  // Real-Time High-Definition HUD Stream Tokens
-  activeVectorTokens = signal<number>(28450);
-  quarantinedThreats = signal<number>(342);
-  ehrParsingThroughput = signal<number>(920);
-  bimClashSyncRate = signal<number>(99.9);
-  private hudMetricTimer: any;
-
-  // Floating AI Copilot State
   isChatOpen = signal<boolean>(false);
+  isBotTyping = signal<boolean>(false);
   chatInput = '';
-  chatMessages = signal<ChatMessage[]>([
+  chatMessages = signal<ChatMessage[]>([]);
+  greeting = signal<string>('Welcome');
+
+  private readonly siteKnowledgeBase: KnowledgeEntry[] = [
     {
-      sender: 'bot',
-      text: 'Welcome to TriovateAI Technologies! Explore our 5 Core AI Solution Lines (Healthcare, FinTech, E-Commerce & Logistics, High-Rise BMS, Cybercrime) or our Visual Tech Stack & Deployable Talent Matrix. How can I assist you?'
+      id: 'automation',
+      keywords: ['automate', 'automation', 'existing', 'legacy', 'manual', 'workflow', 'rag', 'document', 'whatsapp'],
+      answer: 'We connect AI workflow assistants and private document search directly onto your existing ERP, CRM, and databases—with source citations and zero rip-and-replace—cutting repetitive manual work by 40–60%.',
+      linkText: 'See Core Offerings →',
+      targetSection: 'offerings'
+    },
+    {
+      id: 'pods',
+      keywords: ['pod', 'pods', 'engineer', 'developer', 'hire', 'staff', '5 day', 'overlap', 'react', 'python', 'node', 'angular', 'salesforce', 'mdm'],
+      answer: 'We onboard pre-vetted senior engineers (6+ years experience) in 5 business days with 4+ hours daily US/UK overlap across React, Angular, Next.js, Node.js, Python, AI/LLMs, MDM, and Salesforce—with 100% client IP ownership.',
+      linkText: 'Explore Senior Pods →',
+      targetSection: 'offerings'
+    },
+    {
+      id: 'erp',
+      keywords: ['erp', 'school', 'college', 'education', 'hospital', 'clinic', 'construction', 'office', 'institution'],
+      answer: 'We build custom AI-ERP platforms tailored for Educational Institutions, Construction firms, Hospitals, and Multi-Branch Offices—with 24/7 WhatsApp enquiry handling, automated billing, and plain-English management reports.',
+      linkText: 'Inspect AI-ERP Modules →',
+      targetSection: 'erp-suite'
+    },
+    {
+      id: 'pricing',
+      keywords: ['price', 'pricing', 'cost', 'quote', 'budget', 'roi', 'saving', 'estimate'],
+      answer: 'Pilot AI workflow automations typically start around $3,500 (₹3L), dedicated senior engineers start around $3,800/month (saving ~40% vs. traditional IT vendors), and institutional AI-ERPs vary by campus/branch size. Book a 15-minute call with our Principal Architects for an exact quote.',
+      linkText: 'Calculate Savings & Book Call →',
+      targetSection: 'calculator'
+    },
+    {
+      id: 'about-contact',
+      keywords: ['about', 'founder', 'leadership', 'leader', 'experience', 'who', 'address', 'location', 'hyderabad', 'contact', 'email', 'whatsapp', 'trio'],
+      answer: 'TriovateAI Technologies Pvt. Ltd. was established by senior IT industry leaders with 25+ years of enterprise architecture and global delivery experience at top-tier global organizations. Based in Madhapur, Hyderabad—reach us at contact@triovateai.com, WhatsApp +91 8309350392, or talk live with Trio.',
+      linkText: 'View Leadership & Contact →',
+      targetSection: 'about'
     }
-  ]);
-
-  private animationFrameId: number | null = null;
-  private pipAnimFrameId: number | null = null;
-
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    const target = event.target as HTMLElement;
-    if (!target.closest('#solutionsDropdownContainer')) {
-      this.isSolutionsMenuOpen.set(false);
-    }
-  }
+  ];
 
   ngOnInit() {
+    this.updateGreeting();
     this.startTypewriter();
-    this.startHUDMetrics();
-  }
-
-  ngAfterViewInit() {
-    this.initGlobalNeuralCanvas();
+    this.ensureDefaultBookingDate();
+    this.chatMessages.set([
+      {
+        sender: 'bot',
+        text: `${this.greeting()}! Welcome to TriovateAI Technologies. Ask me about adding AI automation onto your existing software, hiring Senior Engineering Pods in 5 days, or our custom AI-ERP platforms.`
+      }
+    ]);
   }
 
   ngOnDestroy() {
     if (this.typeTimeout) clearTimeout(this.typeTimeout);
-    if (this.hudMetricTimer) clearInterval(this.hudMetricTimer);
-    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
-    if (this.pipAnimFrameId) cancelAnimationFrame(this.pipAnimFrameId);
   }
 
-  toggleSolutionsMenu(event?: Event) {
+  openVoiceDemo() {
+    window.history.pushState({}, '', '/demo');
+    this.isDemoRoute.set(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  setHeroTab(tab: 'automation' | 'erp') {
+    this.heroTab.set(tab);
+  }
+
+  setErpTab(tab: ErpVertical) {
+    this.activeErpTab.set(tab);
+  }
+
+  smoothNavigateTo(sectionId: string) {
+    this.mobileMenuOpen.set(false);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // ================= DISCOVERY CALL & OUTLOOK CALENDAR FLOW =================
+  private ensureDefaultBookingDate() {
+    if (!this.discoveryBooking.date) {
+      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      this.discoveryBooking.date = tomorrow.toISOString().split('T')[0];
+    }
+  }
+
+  openDiscoveryCallModal(customSubject?: string, event?: Event) {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
-    this.isSolutionsMenuOpen.update(v => !v);
-    this.cdr.detectChanges();
+    this.launcherMenuOpen.set(false);
+    this.ensureDefaultBookingDate();
+    if (customSubject?.trim()) {
+      this.discoveryBooking.subject = customSubject.trim();
+    }
+    this.discoveryStatusMessage.set('');
+    this.isDiscoveryModalOpen.set(true);
   }
 
-  toggleMobileMenu(event?: Event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    this.isMobileMenuOpen.update(v => !v);
-    this.cdr.detectChanges();
+  closeDiscoveryCallModal() {
+    this.isDiscoveryModalOpen.set(false);
   }
 
-  // Ultra-Responsive 0ms Menu Navigation
-  navigateTo(page: AppPage, fromMenu: boolean = true, event?: Event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    if (fromMenu) {
-      this.previousPage.set(null);
-    }
-    this.currentPage.set(page);
-    this.isSolutionsMenuOpen.set(false);
-    this.isMobileMenuOpen.set(false);
-    this.cdr.detectChanges();
+  private buildCalendarWindow() {
+    const { date, time, durationMinutes } = this.discoveryBooking;
+    const start = new Date(`${date}T${time}:00`);
+    const safeStart = isNaN(start.getTime()) ? new Date(Date.now() + 24 * 60 * 60 * 1000) : start;
+    const end = new Date(safeStart.getTime() + durationMinutes * 60000);
 
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    const compact = (d: Date) =>
+      d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
-    if (this.isSectorActive()) {
-      setTimeout(() => this.initPipNodeVideoCanvas(page), 20);
-    } else if (this.pipAnimFrameId) {
-      cancelAnimationFrame(this.pipAnimFrameId);
-    }
+    return {
+      startIso: safeStart.toISOString(),
+      endIso: end.toISOString(),
+      icsStart: compact(safeStart),
+      icsEnd: compact(end),
+      icsStamp: compact(new Date())
+    };
   }
 
-  // Contextual Navigation (Preserves origin page for 1-click return)
-  navigateWithReturn(destination: 'calculator' | 'contact', originPage: AppPage, event?: Event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
+  private validateDiscoveryBooking(): string | null {
+    const b = this.discoveryBooking;
+    if (!b.workEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.workEmail.trim())) {
+      return 'Please enter a valid corporate work email address.';
     }
-    this.previousPage.set(originPage);
-
-    if (destination === 'contact') {
-      const domainMap: Partial<Record<AppPage, string>> = {
-        healthcare: 'Healthcare Clinical AI & EHR RAG',
-        fintech: 'FinTech Fraud Swarms & Ledger Reconciliation',
-        ecommerce: 'E-Commerce, Logistics & Omnichannel MDM',
-        realestate: 'Real Estate, Construction & High-Rise BMS',
-        cybercrime: 'Cybercrime Defense & Digital Forensics',
-        talent: 'Elite Solution Engineering & Talent Deployment'
-      };
-      if (domainMap[originPage]) {
-        this.selectedSOWDomain.set(domainMap[originPage]!);
-      }
+    if (!b.subject.trim()) {
+      return 'Please enter a meeting subject.';
     }
-
-    this.navigateTo(destination, false);
+    if (!b.date || !b.time) {
+      return 'Please select both a date and time for the discovery call.';
+    }
+    return null;
   }
 
-  returnToOriginPage(event?: Event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
+  scheduleOutlookCalendarEvent() {
+    const error = this.validateDiscoveryBooking();
+    if (error) {
+      this.discoveryStatusMessage.set(error);
+      return;
     }
-    const origin = this.previousPage();
-    if (origin) {
-      this.previousPage.set(null);
-      this.navigateTo(origin, false);
-    } else {
-      this.navigateTo('home', true);
+
+    const b = this.discoveryBooking;
+    const { startIso, endIso } = this.buildCalendarWindow();
+    const bodyText = [
+      `Organizer: ${this.discoveryOrganizerEmail}`,
+      `Attendee: ${b.fullName || 'Client'} <${b.workEmail.trim()}>`,
+      `Organization: ${b.company || 'Not specified'}`,
+      `Timezone: ${b.timezone}`,
+      `Active ERP Focus: ${this.erpModules[this.activeErpTab()].title}`,
+      '',
+      'Purpose of Meeting:',
+      b.purpose.trim() || 'Discovery call regarding TriovateAI automation, pods, or fixed-bid SOW.'
+    ].join('\n');
+
+    const outlookUrl = new URL('https://outlook.office.com/calendar/0/deeplink/compose');
+    outlookUrl.searchParams.set('path', '/calendar/action/compose');
+    outlookUrl.searchParams.set('rru', 'addevent');
+    outlookUrl.searchParams.set('to', `${this.discoveryOrganizerEmail}; ${b.workEmail.trim()}`);
+    outlookUrl.searchParams.set('subject', b.subject.trim());
+    outlookUrl.searchParams.set('body', bodyText);
+    outlookUrl.searchParams.set('startdt', startIso);
+    outlookUrl.searchParams.set('enddt', endIso);
+
+    window.open(outlookUrl.toString(), '_blank', 'noopener,noreferrer');
+    this.discoveryStatusMessage.set(
+      `Outlook event draft opened with ${this.discoveryOrganizerEmail} and ${b.workEmail.trim()}.`
+    );
+  }
+
+  downloadDiscoveryIcsInvite() {
+    const error = this.validateDiscoveryBooking();
+    if (error) {
+      this.discoveryStatusMessage.set(error);
+      return;
     }
+
+    const b = this.discoveryBooking;
+    const { icsStart, icsEnd, icsStamp } = this.buildCalendarWindow();
+    const uid = `triovate-discovery-${Date.now()}@triovateai.com`;
+    const escapeIcs = (val: string) =>
+      val.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+
+    const description = [
+      `Purpose: ${b.purpose.trim() || 'Discovery Call'}`,
+      `Organization: ${b.company.trim() || 'N/A'}`,
+      `Timezone: ${b.timezone}`,
+      `Host: ${this.discoveryOrganizerEmail}`
+    ].join('\n');
+
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//TriovateAI//Discovery Scheduler//EN',
+      'METHOD:REQUEST',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${icsStamp}`,
+      `DTSTART:${icsStart}`,
+      `DTEND:${icsEnd}`,
+      `SUMMARY:${escapeIcs(b.subject.trim())}`,
+      `DESCRIPTION:${escapeIcs(description)}`,
+      `ORGANIZER;CN="TriovateAI":mailto:${this.discoveryOrganizerEmail}`,
+      `ATTENDEE;CN="TriovateAI":mailto:${this.discoveryOrganizerEmail}`,
+      `ATTENDEE;CN="${escapeIcs(b.fullName.trim() || b.workEmail.trim())}";RSVP=TRUE:mailto:${b.workEmail.trim()}`,
+      'STATUS:CONFIRMED',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `TriovateAI-Discovery-Call-${b.date}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    this.discoveryStatusMessage.set(
+      `Calendar invite (.ics) downloaded for ${this.discoveryOrganizerEmail} and ${b.workEmail.trim()}.`
+    );
   }
 
-  getPageTitle(page: AppPage | null): string {
-    return page ? this.pageNames[page] : 'Previous Page';
-  }
-
-  isSectorActive(): boolean {
-    const p = this.currentPage();
-    return ['healthcare', 'fintech', 'ecommerce', 'realestate', 'cybercrime'].includes(p);
-  }
-
-  getActiveSectorMedia(): SectorMediaShowcase {
-    const p = this.currentPage();
-    if (p === 'healthcare' || p === 'fintech' || p === 'ecommerce' || p === 'realestate' || p === 'cybercrime') {
-      return this.sectorMedia[p];
-    }
-    return this.sectorMedia.healthcare;
-  }
-
-  private startHUDMetrics() {
-    this.hudMetricTimer = setInterval(() => {
-      this.activeVectorTokens.update(v => v + Math.floor(Math.random() * 45) - 20);
-      this.ehrParsingThroughput.update(v => v + Math.floor(Math.random() * 7) - 3);
-      if (Math.random() > 0.65) {
-        this.quarantinedThreats.update(v => v + 1);
-      }
-    }, 2000);
+  private updateGreeting() {
+    const hr = new Date().getHours();
+    if (hr >= 4 && hr < 12) this.greeting.set('Good morning');
+    else if (hr >= 12 && hr < 17) this.greeting.set('Good afternoon');
+    else this.greeting.set('Good evening');
   }
 
   toggleChat() {
+    this.launcherMenuOpen.set(false);
     this.isChatOpen.update(v => !v);
-    this.cdr.detectChanges();
   }
 
   handleQuickChip(chipText: string) {
@@ -464,58 +402,63 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   sendChatMessage() {
-    const text = this.chatInput.trim();
-    if (!text) return;
+    const rawText = this.chatInput.trim();
+    if (!rawText) return;
 
-    this.chatMessages.update(msgs => [...msgs, { sender: 'user', text }]);
+    this.chatMessages.update(msgs => [...msgs, { sender: 'user', text: rawText }]);
     this.chatInput = '';
+    this.isBotTyping.set(true);
 
     setTimeout(() => {
-      const lower = text.toLowerCase();
-      let botReply = '';
-      let linkText: string | undefined;
-      let targetPage: AppPage | undefined;
+      this.isBotTyping.set(false);
+      const reply = this.answerFromWebsiteKnowledge(rawText);
+      this.chatMessages.update(msgs => [...msgs, reply]);
+    }, 280);
+  }
 
-      if (lower.includes('health') || lower.includes('ehr') || lower.includes('clinic')) {
-        botReply = 'Our Healthcare Clinical AI has helped hospital networks cut physician documentation by 52% and generate $4.2M+ in annual operational gains.';
-        linkText = 'Open Healthcare Clinical AI Home →';
-        targetPage = 'healthcare';
-      } else if (lower.includes('fintech') || lower.includes('fraud') || lower.includes('ledger')) {
-        botReply = 'Our FinTech Anomaly Swarms & Multi-Gateway Ledger Reconcilers intercept 96.4% of fraud in <14ms, protecting over $18M+ in client capital.';
-        linkText = 'Open FinTech Solutions Home →';
-        targetPage = 'fintech';
-      } else if (lower.includes('ecomm') || lower.includes('logistic') || lower.includes('supply') || lower.includes('catalog')) {
-        botReply = 'Our E-Commerce & Logistics AI unifies 450k+ SKUs in Informatica MDM, optimizes 3PL fleet routing (-24% fuel/transit cost), and deflects 64% of support tickets.';
-        linkText = 'Open E-Commerce & Logistics Home →';
-        targetPage = 'ecommerce';
-      } else if (lower.includes('real estate') || lower.includes('construction') || lower.includes('bim') || lower.includes('high rise')) {
-        botReply = 'Our Real Estate & High-Rise BMS AI automates 4D/5D BIM clash resolution and cuts commercial tower HVAC/elevator energy costs by 34%.';
-        linkText = 'Open Real Estate & BMS Home →';
-        targetPage = 'realestate';
-      } else if (lower.includes('cyber') || lower.includes('threat') || lower.includes('forensic')) {
-        botReply = 'Our Cybercrime Defense Swarms isolate zero-day payloads in sub-12ms and automate memory artifact forensics for zero-trust enterprises.';
-        linkText = 'Open Cybercrime Defense Home →';
-        targetPage = 'cybercrime';
-      } else if (lower.includes('talent') || lower.includes('stack') || lower.includes('python') || lower.includes('databricks') || lower.includes('sap')) {
-        botReply = 'Our Engineering & Talent Matrix features verified specialists in Python, SQL, Control-M, Databricks, SAP, Workday, Salesforce, Multi-Cloud, and GenAI.';
-        linkText = 'Explore Visual Tech Stack Matrix →';
-        targetPage = 'talent';
-      } else if (lower.includes('roi') || lower.includes('saving') || lower.includes('yield')) {
-        botReply = 'Model your projected operational cost avoidance and revenue lift with our interactive Financial Yield Estimator.';
-        linkText = 'Launch Financial Yield Engine →';
-        targetPage = 'calculator';
-      } else {
-        botReply = `Thank you for sharing your requirements regarding "${text}". Our principal architects can design a tailored blueprint for your team.`;
-        linkText = 'Request Custom Architecture →';
-        targetPage = 'contact';
+  private answerFromWebsiteKnowledge(input: string): ChatMessage {
+    const clean = input.toLowerCase().replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = clean.split(' ');
+
+    const greetingTokens = ['hi', 'hello', 'hey', 'hii', 'namaste', 'hola'];
+    if (words.length <= 3 && words.some(w => greetingTokens.includes(w))) {
+      return {
+        sender: 'bot',
+        text: `${this.greeting()}! How can TriovateAI help—are you looking to automate workflows on your existing software, add senior engineers in 5 days, or explore an AI-ERP for your organization?`,
+        linkText: 'Explore Core Offerings →',
+        targetSection: 'offerings'
+      };
+    }
+
+    let bestMatch: KnowledgeEntry | null = null;
+    let highestScore = 0;
+
+    for (const entry of this.siteKnowledgeBase) {
+      let score = 0;
+      for (const kw of entry.keywords) {
+        if (clean.includes(kw)) score += kw.includes(' ') ? 3 : 1.5;
       }
+      if (score > highestScore) {
+        highestScore = score;
+        bestMatch = entry;
+      }
+    }
 
-      this.chatMessages.update(msgs => [
-        ...msgs,
-        { sender: 'bot', text: botReply, linkText, targetPage }
-      ]);
-      this.cdr.detectChanges();
-    }, 350);
+    if (bestMatch && highestScore > 0) {
+      return {
+        sender: 'bot',
+        text: bestMatch.answer,
+        linkText: bestMatch.linkText,
+        targetSection: bestMatch.targetSection
+      };
+    }
+
+    return {
+      sender: 'bot',
+      text: `We focus on three areas: (1) AI automation on top of your existing ERP/CRM with zero rip-and-replace, (2) 5-day Senior Engineering Pods, and (3) Custom AI-ERPs for institutions and enterprises. Which would you like to discuss?`,
+      linkText: 'Book a Discovery Call →',
+      targetSection: 'contact'
+    };
   }
 
   private startTypewriter() {
@@ -529,220 +472,17 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         this.charIndex++;
       }
 
-      let speed = this.isDeleting ? 25 : 50;
+      let speed = this.isDeleting ? 22 : 42;
       if (!this.isDeleting && this.charIndex === current.length) {
-        speed = 2000;
+        speed = 2400;
         this.isDeleting = true;
       } else if (this.isDeleting && this.charIndex === 0) {
         this.isDeleting = false;
         this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
-        speed = 350;
+        speed = 320;
       }
       this.typeTimeout = setTimeout(loop, speed);
     };
     loop();
-  }
-
-  // Global Full-Viewport AI Neural Background Canvas (Runs across ALL pages & shifts color per page)
-  private initGlobalNeuralCanvas() {
-    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
-    const canvas = this.neuralCanvasRef?.nativeElement;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const nodes = Array.from({ length: Math.min(Math.floor(window.innerWidth / 15), 90) }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.9,
-      vy: (Math.random() - 0.5) * 0.9,
-      radius: Math.random() * 2.2 + 1.1,
-      pulse: Math.random() * Math.PI * 2
-    }));
-
-    const getThemePalette = (): { dot: string; lineRgb: string } => {
-      switch (this.currentPage()) {
-        case 'healthcare': return { dot: '#10B981', lineRgb: '16, 185, 129' };
-        case 'fintech':    return { dot: '#22D3EE', lineRgb: '34, 211, 238' };
-        case 'ecommerce':  return { dot: '#A855F7', lineRgb: '168, 85, 247' };
-        case 'realestate': return { dot: '#F59E0B', lineRgb: '245, 158, 11' };
-        case 'cybercrime': return { dot: '#F43F5E', lineRgb: '244, 63, 94' };
-        default:           return { dot: '#22D3EE', lineRgb: '56, 189, 248' };
-      }
-    };
-
-    const animate = () => {
-      ctx.clearRect(0, 0, width, height);
-      const palette = getThemePalette();
-
-      nodes.forEach(node => {
-        node.x += node.vx;
-        node.y += node.vy;
-        node.pulse += 0.03;
-        if (node.x < 0 || node.x > width) node.vx *= -1;
-        if (node.y < 0 || node.y > height) node.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius + Math.sin(node.pulse) * 0.5, 0, Math.PI * 2);
-        ctx.fillStyle = palette.dot;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = palette.dot;
-        ctx.fill();
-      });
-
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 140) {
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(${palette.lineRgb}, ${(1 - dist / 140) * 0.28})`;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-          }
-        }
-      }
-      this.animationFrameId = requestAnimationFrame(animate);
-    };
-    animate();
-  }
-
-  // Real-Time 60FPS Animated Video Simulation inside "Active Node View" Small Window
-  private initPipNodeVideoCanvas(page: AppPage) {
-    if (this.pipAnimFrameId) cancelAnimationFrame(this.pipAnimFrameId);
-    const canvas = this.pipNodeCanvasRef?.nativeElement;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const width = canvas.width = 240;
-    const height = canvas.height = 140;
-    let t = 0;
-
-    const renderPip = () => {
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
-      ctx.fillRect(0, 0, width, height);
-      t += 0.055;
-
-      if (page === 'healthcare') {
-        // Live Biometric ECG Waveform + Neural Synapse Nodes
-        ctx.strokeStyle = '#10B981';
-        ctx.lineWidth = 2.2;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#10B981';
-        ctx.beginPath();
-        for (let x = 0; x < width; x += 2) {
-          const spike = (x % 65 > 45 && x % 65 < 56) ? Math.sin((x % 65) * 1.4) * 32 : 0;
-          const y = height / 2 + Math.sin(x * 0.05 + t * 2) * 8 + spike;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-
-        ctx.fillStyle = '#34D399';
-        ctx.beginPath();
-        ctx.arc(width - 35, 32, 4 + Math.sin(t * 3) * 2, 0, Math.PI * 2);
-        ctx.fill();
-
-      } else if (page === 'fintech') {
-        // High-Speed Kafka Payment Streams & Sub-14ms Anomaly Interception
-        for (let i = 0; i < 4; i++) {
-          const y = 26 + i * 26;
-          ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
-          ctx.stroke();
-
-          const bx = (t * 95 + i * 55) % width;
-          const isThreat = i === 2;
-          ctx.fillStyle = isThreat ? '#F43F5E' : '#22D3EE';
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = ctx.fillStyle;
-          ctx.beginPath();
-          ctx.arc(bx, y, isThreat ? 5 : 3.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-      } else if (page === 'ecommerce') {
-        // 3PL Autonomous Fleet Route Nodes & MDM Golden Record Sync
-        ctx.strokeStyle = '#A855F7';
-        ctx.lineWidth = 1.4;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = '#A855F7';
-        for (let x = 22; x < width - 15; x += 42) {
-          for (let y = 22; y < height - 20; y += 34) {
-            const dy = Math.sin(t + x * 0.03) * 6;
-            ctx.strokeRect(x, y + dy, 12, 12);
-            ctx.fillStyle = '#22D3EE';
-            ctx.fillRect(x + 3, y + dy + 3, 6, 6);
-          }
-        }
-
-      } else if (page === 'realestate') {
-        // 3D High-Rise Digital Twin Wireframe + Active Laser BIM Scanner
-        ctx.strokeStyle = '#F59E0B';
-        ctx.lineWidth = 1.5;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = '#F59E0B';
-        const cx = width / 2;
-        for (let f = 0; f < 6; f++) {
-          const fy = height - 22 - f * 17;
-          const fw = 95 - f * 8;
-          ctx.strokeRect(cx - fw / 2, fy, fw, 13);
-        }
-        const scanY = ((Math.sin(t * 1.4) + 1) / 2) * (height - 30) + 12;
-        ctx.strokeStyle = '#22D3EE';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(20, scanY);
-        ctx.lineTo(width - 20, scanY);
-        ctx.stroke();
-
-      } else if (page === 'cybercrime') {
-        // Zero-Day Kernel Radar Sweep & Live Hex Memory Forensics
-        const rx = width / 2;
-        const ry = height / 2;
-        ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(rx, ry, 42, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(rx, ry, 22, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Rotating Radar Sweep Line
-        ctx.strokeStyle = '#22D3EE';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(rx, ry);
-        ctx.lineTo(rx + Math.cos(t * 2.2) * 42, ry + Math.sin(t * 2.2) * 42);
-        ctx.stroke();
-
-        // Quarantined Threat Blip
-        ctx.fillStyle = '#F43F5E';
-        ctx.beginPath();
-        ctx.arc(rx + 18, ry - 14, 4 + Math.sin(t * 6) * 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      this.pipAnimFrameId = requestAnimationFrame(renderPip);
-    };
-    renderPip();
   }
 }

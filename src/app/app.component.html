@@ -1,1088 +1,768 @@
-<div class="cyber-grid min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+<!-- Render Full-Screen Voice Concierge when route starts with /demo -->
+<app-demo *ngIf="isDemoRoute()"></app-demo>
 
-  <!-- GLOBAL AI NEURAL PARTICLE & HOLOGRAPHIC AURORA BACKDROP (ACTIVE ON EVERY PAGE) -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <!-- Interactive Sector-Adaptive Neural Synapse Canvas Across All Pages -->
-    <canvas #neuralCanvas class="absolute inset-0 w-full h-full opacity-55"></canvas>
+<!-- Render Executive Light/Dark Hybrid Website (pb-24 prevents floating button overlap on mobile) -->
+<div *ngIf="!isDemoRoute()" class="min-h-screen bg-[#0F172A] text-slate-100 relative overflow-x-hidden pb-24">
 
-    <!-- Floating Vertical AI Data Stream Beams -->
-    <div class="ai-bg-stream-beam left-[12%]" style="animation-delay: 0s;"></div>
-    <div class="ai-bg-stream-beam left-[34%]" style="animation-delay: 2.5s;"></div>
-    <div class="ai-bg-stream-beam left-[68%]" style="animation-delay: 1.2s;"></div>
-    <div class="ai-bg-stream-beam left-[88%]" style="animation-delay: 4.1s;"></div>
-
-    <!-- Ambient Quantum Glow Orbs -->
-    <div class="absolute -top-40 -left-40 w-[650px] h-[650px] rounded-full bg-cyan-500/10 blur-[160px] animate-glow-pulse"></div>
-    <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[160px] animate-glow-pulse" style="animation-delay: 2s;"></div>
-    <div class="absolute -bottom-40 left-1/3 w-[550px] h-[550px] rounded-full bg-indigo-600/10 blur-[150px]"></div>
+  <!-- Subtle Architectural Grid -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(226,232,240,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(226,232,240,0.035)_1px,transparent_1px)] bg-[size:72px_72px]"></div>
+    <div class="absolute -top-32 left-1/4 w-[560px] h-[440px] rounded-full bg-sky-500/10 blur-[140px]"></div>
   </div>
 
-  <div class="relative z-10">
-    <!-- ================= TOP QUANTUM TELEMETRY BAR ================= -->
-    <div class="bg-slate-950/90 border-b border-slate-800/80 text-slate-400 text-xs py-2 px-4 sm:px-8">
-      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-        <div class="flex items-center space-x-6 text-[11px] tracking-wide font-mono">
-          <span class="flex items-center text-emerald-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-2"></span>
-            AUTONOMOUS SWARM ENGINE v4.8: ONLINE
-          </span>
-          <span class="hidden sm:inline text-slate-600">|</span>
-          <span class="hidden sm:inline text-cyan-300">
-            <i class="fa-solid fa-microchip text-brand-cyan mr-1"></i> GLOBAL AI SOLUTIONS &amp; DEPLOYABLE ARCHITECTS
-          </span>
-          <span class="hidden sm:inline text-slate-600">|</span>
-          <span class="hidden sm:inline text-slate-300">
-            <i class="fa-solid fa-globe text-brand-cyan mr-1.5"></i> US / UK / EMEA CONCURRENT OVERLAP
-          </span>
-        </div>
-        <div class="flex items-center space-x-5 text-[11px] font-mono">
-          <span class="text-emerald-400"><i class="fa-solid fa-shield-halved mr-1"></i> 100% IP Assignment</span>
-          <span class="text-slate-600">|</span>
-          <a href="mailto:contact@triovateai.com" class="text-slate-300 hover:text-brand-cyan transition-colors">
-            <i class="fa-solid fa-envelope text-brand-cyan mr-1"></i> contact@triovateai.com
-          </a>
-        </div>
+  <!-- Top Utility Bar -->
+  <div class="relative z-30 bg-[#0B132B] border-b border-slate-800 text-slate-200 text-xs py-2 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+      <button (click)="openVoiceDemo()" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/30 transition-all flex items-center space-x-1.5 font-mono text-[11px] cursor-pointer">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Ask Trio Anything (Live Voice AI)</span>
+      </button>
+      <div class="hidden sm:flex items-center space-x-4 text-xs font-mono">
+        <a href="mailto:contact@triovateai.com" class="text-slate-200 hover:text-cyan-300">
+          <i class="fa-solid fa-envelope text-cyan-400 mr-1"></i> contact&#64;triovateai.com
+        </a>
+        <span class="text-slate-600">|</span>
+        <a href="https://wa.me/918309350392" target="_blank" class="text-emerald-300 hover:text-emerald-200">
+          <i class="fa-brands fa-whatsapp mr-1"></i> +91 83093 50392
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Responsive Header -->
+  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-xl border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+      
+      <!-- Responsive SVG Logo -->
+      <a href="#top" (click)="smoothNavigateTo('top')" class="flex items-center shrink min-w-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 115" class="w-[180px] sm:w-[265px] h-auto">
+          <defs>
+            <linearGradient id="triovateVertexGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="55%" stop-color="#3B82F6"/>
+              <stop offset="100%" stop-color="#06B6D4"/>
+            </linearGradient>
+            <linearGradient id="pillarGradRight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#22D3EE"/>
+              <stop offset="100%" stop-color="#0891B2"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(8, 12)">
+            <rect x="0" y="2" width="90" height="90" rx="20" fill="#0B132B" stroke="#334155" stroke-width="2"/>
+            <path d="M 14 28 L 76 14 L 82 28 L 20 42 Z" fill="url(#triovateVertexGrad)"/>
+            <rect x="36" y="44" width="11" height="38" rx="3.5" fill="#2563EB"/>
+            <rect x="51" y="40" width="11" height="42" rx="3.5" fill="url(#pillarGradRight)"/>
+            <circle cx="79" cy="21" r="4.5" fill="#67E8F9"/>
+          </g>
+          <text x="116" y="60" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">
+            TRIOVATE<tspan fill="url(#triovateVertexGrad)">AI</tspan>
+          </text>
+          <text x="118" y="86" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="700" fill="#CBD5E1" letter-spacing="2.8">
+            ENTERPRISE SOFTWARE &amp; INTELLIGENT SYSTEMS
+          </text>
+        </svg>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-200">
+        <button (click)="smoothNavigateTo('offerings')" class="hover:text-cyan-300 transition-colors cursor-pointer">What We Do</button>
+        <button (click)="smoothNavigateTo('proof')" class="hover:text-cyan-300 transition-colors cursor-pointer">Pilot Outcomes</button>
+        <button (click)="smoothNavigateTo('erp-suite')" class="hover:text-cyan-300 transition-colors cursor-pointer">AI-ERP Solutions</button>
+        <button (click)="smoothNavigateTo('calculator')" class="hover:text-cyan-300 transition-colors cursor-pointer">Savings Estimator</button>
+        <button (click)="smoothNavigateTo('about')" class="hover:text-cyan-300 transition-colors cursor-pointer">Leadership</button>
+      </nav>
+
+      <!-- Responsive CTA + Mobile Hamburger -->
+      <div class="flex items-center space-x-2 shrink-0">
+        <button type="button" (click)="openDiscoveryCallModal('TriovateAI Discovery Call — ' + erpModules[activeErpTab()].title, $event)" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-bold tracking-wide shadow-md hover:opacity-95 transition-all cursor-pointer whitespace-nowrap">
+          Book a Call
+        </button>
+        <button (click)="mobileMenuOpen.set(!mobileMenuOpen())" aria-label="Open menu" class="lg:hidden p-2 rounded-lg border border-slate-700 text-slate-200 hover:text-white cursor-pointer">
+          <i class="fa-solid" [ngClass]="mobileMenuOpen() ? 'fa-xmark' : 'fa-bars'"></i>
+        </button>
       </div>
     </div>
 
-    <!-- ================= MASTER HEADER & ULTRA-RESPONSIVE NAVIGATION ================= -->
-    <header class="sticky top-0 z-40 bg-brand-navy/95 backdrop-blur-2xl border-b border-slate-800/90 shadow-2xl">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+    <!-- Mobile Dropdown Menu -->
+    <div *ngIf="mobileMenuOpen()" class="lg:hidden border-t border-slate-800 bg-[#0B132B] px-4 py-4 space-y-2.5 text-sm font-medium">
+      <button (click)="smoothNavigateTo('offerings')" class="block w-full text-left py-1.5 text-slate-200 hover:text-cyan-300">What We Do (3 Core Offerings)</button>
+      <button (click)="smoothNavigateTo('proof')" class="block w-full text-left py-1.5 text-slate-200 hover:text-cyan-300">Pilot Outcomes &amp; Use Cases</button>
+      <button (click)="smoothNavigateTo('erp-suite')" class="block w-full text-left py-1.5 text-slate-200 hover:text-cyan-300">Custom AI-ERP Platforms</button>
+      <button (click)="smoothNavigateTo('calculator')" class="block w-full text-left py-1.5 text-slate-200 hover:text-cyan-300">Savings Estimator</button>
+      <button (click)="smoothNavigateTo('about')" class="block w-full text-left py-1.5 text-slate-200 hover:text-cyan-300">Leadership &amp; Contact</button>
+      <button type="button" (click)="openDiscoveryCallModal('TriovateAI Discovery Call — Architecture & Scope', $event)" class="block w-full text-left py-1.5 text-cyan-300 font-bold">
+        <i class="fa-brands fa-microsoft mr-1.5"></i> Book a Discovery Call (Outlook)
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="top" class="relative z-10">
+    
+    <!-- 1. HERO SECTION -->
+    <section class="pt-12 sm:pt-16 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
-        <!-- Brand Logo -->
-        <button type="button" (click)="navigateTo('home', true, $event)" class="nav-btn-interactive flex items-center shrink-0 text-left focus:outline-none">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 110" width="265" height="50">
-            <defs>
-              <linearGradient id="logoVertexGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#3B82F6"/>
-                <stop offset="100%" stop-color="#06B6D4"/>
-              </linearGradient>
-            </defs>
-            <g transform="translate(6, 10)">
-              <path d="M 6 24 L 78 8 L 86 23 L 14 39 Z" fill="url(#logoVertexGrad)"/>
-              <rect x="33" y="42" width="13" height="50" rx="3.5" fill="#2563EB"/>
-              <rect x="50" y="37" width="13" height="55" rx="3.5" fill="#06B6D4"/>
-              <circle cx="82" cy="15" r="4.5" fill="#22D3EE" class="animate-ping" style="transform-origin: 82px 15px;"/>
-              <circle cx="82" cy="15" r="3" fill="#FFFFFF"/>
-            </g>
-            <text x="114" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="38" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">
-              TRIOVATE<tspan fill="url(#logoVertexGrad)">AI</tspan>
-            </text>
-            <text x="116" y="84" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="3.2">
-              ENTERPRISE SOFTWARE &amp; INTELLIGENT SYSTEMS
-            </text>
-          </svg>
-        </button>
-
-        <!-- Desktop Glowing Navigation Bar -->
-        <nav class="hidden lg:flex items-center space-x-2 text-xs font-mono whitespace-nowrap">
-          
-          <button type="button" (click)="navigateTo('home', true, $event)" 
-                  [ngClass]="currentPage() === 'home' ? 'glow-nav-active' : 'text-slate-300 hover:text-white hover:bg-slate-900/70'" 
-                  class="nav-btn-interactive px-4 py-2.5 rounded-full">
-            Overview
-          </button>
-
-          <!-- Unified AI Solutions Dropdown Menu -->
-          <div id="solutionsDropdownContainer" class="relative">
-            <button type="button" (click)="toggleSolutionsMenu($event)" 
-                    [ngClass]="isSectorActive() ? 'glow-nav-active' : 'text-slate-300 hover:text-white hover:bg-slate-900/70'" 
-                    class="nav-btn-interactive px-4 py-2.5 rounded-full flex items-center space-x-1.5">
-              <i class="fa-solid fa-microchip text-brand-cyan mr-1"></i>
-              <span>AI Solutions</span>
-              <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200" [ngClass]="{'rotate-180': isSolutionsMenuOpen()}"></i>
-            </button>
-
-            <!-- Dropdown Menu Items -->
-            <div *ngIf="isSolutionsMenuOpen()" class="absolute top-full left-0 mt-2 w-80 rounded-2xl border border-brand-cyan/50 bg-slate-950/95 backdrop-blur-2xl shadow-2xl p-2.5 z-50">
-              <button type="button" (click)="navigateTo('healthcare', true, $event)" [ngClass]="{'bg-slate-900 border border-emerald-500/40': currentPage() === 'healthcare'}" class="nav-btn-interactive w-full text-left p-2.5 rounded-xl hover:bg-slate-900 flex items-center space-x-3 text-xs text-slate-200 hover:text-emerald-400 mb-1">
-                <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-heart-pulse"></i></span>
-                <div>
-                  <div class="font-bold">Healthcare Clinical AI</div>
-                  <div class="text-[10px] text-slate-400 font-sans">HIPAA Clinical RAG &amp; EHR Triage</div>
-                </div>
-              </button>
-              <button type="button" (click)="navigateTo('fintech', true, $event)" [ngClass]="{'bg-slate-900 border border-cyan-500/40': currentPage() === 'fintech'}" class="nav-btn-interactive w-full text-left p-2.5 rounded-xl hover:bg-slate-900 flex items-center space-x-3 text-xs text-slate-200 hover:text-cyan-400 mb-1">
-                <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></span>
-                <div>
-                  <div class="font-bold">FinTech &amp; Fraud Swarms</div>
-                  <div class="text-[10px] text-slate-400 font-sans">Sub-15ms Anomaly &amp; Ledger Sync</div>
-                </div>
-              </button>
-              <button type="button" (click)="navigateTo('ecommerce', true, $event)" [ngClass]="{'bg-slate-900 border border-purple-500/40': currentPage() === 'ecommerce'}" class="nav-btn-interactive w-full text-left p-2.5 rounded-xl hover:bg-slate-900 flex items-center space-x-3 text-xs text-slate-200 hover:text-purple-400 mb-1">
-                <span class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast"></i></span>
-                <div>
-                  <div class="font-bold">E-Commerce, Logistics &amp; MDM</div>
-                  <div class="text-[10px] text-slate-400 font-sans">3PL Fleet Routing, Golden SKUs &amp; Bots</div>
-                </div>
-              </button>
-              <button type="button" (click)="navigateTo('realestate', true, $event)" [ngClass]="{'bg-slate-900 border border-amber-500/40': currentPage() === 'realestate'}" class="nav-btn-interactive w-full text-left p-2.5 rounded-xl hover:bg-slate-900 flex items-center space-x-3 text-xs text-slate-200 hover:text-amber-400 mb-1">
-                <span class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-building-wheat"></i></span>
-                <div>
-                  <div class="font-bold">Real Estate &amp; High-Rise BMS</div>
-                  <div class="text-[10px] text-slate-400 font-sans">BIM 4D/5D Clashes &amp; Smart Towers</div>
-                </div>
-              </button>
-              <button type="button" (click)="navigateTo('cybercrime', true, $event)" [ngClass]="{'bg-slate-900 border border-red-500/40': currentPage() === 'cybercrime'}" class="nav-btn-interactive w-full text-left p-2.5 rounded-xl hover:bg-slate-900 flex items-center space-x-3 text-xs text-slate-200 hover:text-red-400">
-                <span class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-user-secret"></i></span>
-                <div>
-                  <div class="font-bold">Cybercrime &amp; Forensics</div>
-                  <div class="text-[10px] text-slate-400 font-sans">Sub-12ms Zero-Day Quarantine</div>
-                </div>
-              </button>
-            </div>
+        <div class="lg:col-span-6 text-left">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/15 text-cyan-200 text-xs font-mono mb-5">
+            <span>Zero Rip-and-Replace &bull; 100% Client IP Ownership</span>
           </div>
 
-          <button type="button" (click)="navigateTo('talent', true, $event)" 
-                  [ngClass]="currentPage() === 'talent' ? 'glow-nav-active' : 'text-slate-300 hover:text-white hover:bg-slate-900/70'" 
-                  class="nav-btn-interactive px-4 py-2.5 rounded-full">
-            Engineering &amp; Talent Matrix
-          </button>
-          <button type="button" (click)="navigateTo('calculator', true, $event)" 
-                  [ngClass]="currentPage() === 'calculator' ? 'glow-nav-active' : 'text-slate-300 hover:text-white hover:bg-slate-900/70'" 
-                  class="nav-btn-interactive px-4 py-2.5 rounded-full">
-            Financial Yield
-          </button>
-          <button type="button" (click)="navigateTo('contact', true, $event)" 
-                  [ngClass]="currentPage() === 'contact' ? 'glow-nav-active' : 'text-slate-300 hover:text-white hover:bg-slate-900/70'" 
-                  class="nav-btn-interactive px-4 py-2.5 rounded-full">
-            Contact
-          </button>
-        </nav>
-
-        <!-- Mobile Hamburger Button -->
-        <div class="flex items-center space-x-3 shrink-0 lg:hidden">
-          <button type="button" (click)="toggleMobileMenu($event)" class="nav-btn-interactive w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 flex items-center justify-center">
-            <i class="fa-solid" [ngClass]="isMobileMenuOpen() ? 'fa-xmark text-lg' : 'fa-bars text-base'"></i>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Responsive Mobile & Tablet Navigation Drawer -->
-      <div *ngIf="isMobileMenuOpen()" class="lg:hidden bg-slate-950/98 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2 font-mono text-xs">
-        <button type="button" (click)="navigateTo('home', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'home'}" class="nav-btn-interactive w-full text-left px-4 py-2.5 rounded-xl text-slate-200">
-          Overview
-        </button>
-        <div class="pt-1 pb-1 px-4 text-[10px] uppercase tracking-widest text-cyan-400">AI Solutions Sectors</div>
-        <button type="button" (click)="navigateTo('healthcare', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'healthcare'}" class="nav-btn-interactive w-full text-left px-4 py-2 rounded-xl text-emerald-300">
-          <i class="fa-solid fa-heart-pulse mr-2"></i> Healthcare Clinical AI
-        </button>
-        <button type="button" (click)="navigateTo('fintech', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'fintech'}" class="nav-btn-interactive w-full text-left px-4 py-2 rounded-xl text-cyan-300">
-          <i class="fa-solid fa-shield-halved mr-2"></i> FinTech &amp; Fraud Swarms
-        </button>
-        <button type="button" (click)="navigateTo('ecommerce', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'ecommerce'}" class="nav-btn-interactive w-full text-left px-4 py-2 rounded-xl text-purple-300">
-          <i class="fa-solid fa-truck-fast mr-2"></i> E-Commerce, Logistics &amp; MDM
-        </button>
-        <button type="button" (click)="navigateTo('realestate', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'realestate'}" class="nav-btn-interactive w-full text-left px-4 py-2 rounded-xl text-amber-300">
-          <i class="fa-solid fa-building-wheat mr-2"></i> Real Estate &amp; High-Rise BMS
-        </button>
-        <button type="button" (click)="navigateTo('cybercrime', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'cybercrime'}" class="nav-btn-interactive w-full text-left px-4 py-2 rounded-xl text-red-300">
-          <i class="fa-solid fa-user-secret mr-2"></i> Cybercrime &amp; Forensics
-        </button>
-        <div class="border-t border-slate-800 my-2 pt-2 space-y-1">
-          <button type="button" (click)="navigateTo('talent', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'talent'}" class="nav-btn-interactive w-full text-left px-4 py-2.5 rounded-xl text-slate-200">
-            Engineering &amp; Talent Matrix
-          </button>
-          <button type="button" (click)="navigateTo('calculator', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'calculator'}" class="nav-btn-interactive w-full text-left px-4 py-2.5 rounded-xl text-slate-200">
-            Financial Yield ROI Engine
-          </button>
-          <button type="button" (click)="navigateTo('contact', true, $event)" [ngClass]="{'glow-nav-active': currentPage() === 'contact'}" class="nav-btn-interactive w-full text-left px-4 py-2.5 rounded-xl text-slate-200">
-            Contact &amp; Custom SOW
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- ======================================================================= -->
-    <!-- MAIN MULTI-PAGE CONTENT ROUTER -->
-    <!-- ======================================================================= -->
-    <main>
-
-      <!-- ================= PAGE: EXECUTIVE OVERVIEW (HOME) ================= -->
-      <section *ngIf="currentPage() === 'home'" class="relative pt-16 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-
-        <div class="relative z-10 text-center max-w-5xl mx-auto">
-          <div class="inline-flex items-center space-x-2.5 px-5 py-2 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 text-brand-neonCyan text-xs font-semibold uppercase tracking-widest mb-8 font-mono shadow-lg shadow-cyan-500/10">
-            <span class="w-2 h-2 rounded-full bg-brand-neonCyan animate-ping"></span>
-            <span>Enterprise Autonomous Multi-Agent Swarms</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.12]">
-            Architecting the Next Era of <br/>
-            <span class="gradient-text drop-shadow-[0_0_35px_rgba(34,211,238,0.35)]">Autonomous Enterprise AI</span>
+          <h1 class="text-[clamp(2rem,5.2vw,3.65rem)] font-extrabold text-white tracking-tight leading-[1.1] break-words">
+            AI Agents on Your Existing Systems, <span class="text-cyan-300">Live in Weeks.</span>
           </h1>
 
-          <div class="mt-4 flex items-center justify-center font-mono text-xs sm:text-sm text-cyan-300">
-            <span class="text-slate-500 mr-2">&gt; active_engine:</span>
-            <span class="dynamic-typing-text font-bold text-brand-neonCyan">{{ displayedTypingText() }}</span>
+          <div class="mt-4 flex items-center font-mono text-xs sm:text-sm text-cyan-200 min-h-[24px]">
+            <span class="text-slate-400 mr-2">&gt;</span>
+            <span class="font-semibold">{{ displayedTypingText() }}</span>
+            <span class="w-2 h-4 bg-cyan-300 ml-1 animate-pulse"></span>
           </div>
 
-          <p class="mt-6 text-base sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-light">
-            We partner with leading global enterprises to architect autonomous <strong class="font-bold text-white">AI-Crew™</strong> swarms, deterministic RAG pipelines, and deploy elite solution engineering talent across Healthcare, FinTech, E-Commerce &amp; Logistics, Real Estate, and Cybercrime Defense.
+          <p class="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed">
+            We connect practical AI workflow assistants directly to the ERP, CRM, and databases your team already uses—cutting repetitive manual work by <strong class="text-white">40–60%</strong> without replacing your core software.
           </p>
 
-          <!-- Sector Direct Launchers -->
-          <div class="mt-10 flex flex-wrap gap-3 items-center justify-center font-mono text-xs">
-            <button type="button" (click)="navigateTo('healthcare', true, $event)" class="nav-btn-interactive px-5 py-3 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-300 hover:bg-slate-800 hover:scale-105 flex items-center shadow-lg">
-              <i class="fa-solid fa-heart-pulse mr-2"></i> Healthcare Clinical AI
+          <div class="mt-8 flex flex-wrap gap-3.5 items-center">
+            <button (click)="openVoiceDemo()" class="px-6 py-3.5 rounded-full text-sm font-bold bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/25 hover:opacity-95 transition-all flex items-center space-x-2 cursor-pointer">
+              <i class="fa-solid fa-microphone text-xs"></i>
+              <span>Ask Trio Anything (Live Demo)</span>
             </button>
-            <button type="button" (click)="navigateTo('fintech', true, $event)" class="nav-btn-interactive px-5 py-3 rounded-full bg-slate-900/90 border border-cyan-500/40 text-cyan-300 hover:bg-slate-800 hover:scale-105 flex items-center shadow-lg">
-              <i class="fa-solid fa-shield-halved mr-2"></i> FinTech &amp; Fraud Swarms
-            </button>
-            <button type="button" (click)="navigateTo('ecommerce', true, $event)" class="nav-btn-interactive px-5 py-3 rounded-full bg-slate-900/90 border border-purple-500/40 text-purple-300 hover:bg-slate-800 hover:scale-105 flex items-center shadow-lg">
-              <i class="fa-solid fa-truck-fast mr-2"></i> E-Commerce &amp; Logistics
-            </button>
-            <button type="button" (click)="navigateTo('realestate', true, $event)" class="nav-btn-interactive px-5 py-3 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 hover:bg-slate-800 hover:scale-105 flex items-center shadow-lg">
-              <i class="fa-solid fa-building-wheat mr-2"></i> Real Estate &amp; BMS
-            </button>
-            <button type="button" (click)="navigateTo('cybercrime', true, $event)" class="nav-btn-interactive px-5 py-3 rounded-full bg-slate-900/90 border border-red-500/40 text-red-300 hover:bg-slate-800 hover:scale-105 flex items-center shadow-lg">
-              <i class="fa-solid fa-user-secret mr-2"></i> Cybercrime Defense
+            <button (click)="smoothNavigateTo('offerings')" class="px-6 py-3.5 rounded-full text-sm font-semibold border border-slate-600 bg-slate-800/80 hover:border-cyan-400 text-white transition-all cursor-pointer">
+              Explore 3 Core Offerings
             </button>
           </div>
 
-          <!-- Cinematic 8K Visual Showcase Grid on Home Page -->
-          <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            
-            <!-- Visual Card 1 -->
-            <div (click)="navigateTo('fintech', true, $event)" class="nav-btn-interactive group relative rounded-3xl overflow-hidden border border-slate-800 hover:border-brand-cyan h-64 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=85" alt="Autonomous Neural Mesh" class="w-full h-full object-cover animate-ken-burns opacity-55 group-hover:opacity-75 transition-opacity" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
-              <div class="laser-scanner-line"></div>
-              <div class="absolute bottom-5 left-5 right-5">
-                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-[10px] uppercase">Real-Time Neural Swarms</span>
-                <h4 class="text-lg font-bold text-white mt-1.5">Sub-14ms Ledger &amp; Fraud Interception</h4>
-                <p class="text-xs text-slate-300 mt-1">Streaming Kafka multi-agent consensus protecting global capital.</p>
-              </div>
-            </div>
-
-            <!-- Visual Card 2 -->
-            <div (click)="navigateTo('ecommerce', true, $event)" class="nav-btn-interactive group relative rounded-3xl overflow-hidden border border-slate-800 hover:border-purple-400 h-64 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85" alt="Autonomous Supply Chain & Logistics" class="w-full h-full object-cover animate-ken-burns opacity-55 group-hover:opacity-75 transition-opacity" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
-              <div class="laser-scanner-line" style="animation-delay: 1.5s;"></div>
-              <div class="absolute bottom-5 left-5 right-5">
-                <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-mono text-[10px] uppercase">Omnichannel &amp; 3PL Logistics</span>
-                <h4 class="text-lg font-bold text-white mt-1.5">Autonomous Fleet &amp; Golden Catalog MDM</h4>
-                <p class="text-xs text-slate-300 mt-1">450k+ SKU harmonization &amp; predictive last-mile route telemetry.</p>
-              </div>
-            </div>
-
-            <!-- Visual Card 3 -->
-            <div (click)="navigateTo('realestate', true, $event)" class="nav-btn-interactive group relative rounded-3xl overflow-hidden border border-slate-800 hover:border-amber-400 h-64 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85" alt="High-Rise Smart Building BMS" class="w-full h-full object-cover animate-ken-burns opacity-55 group-hover:opacity-75 transition-opacity" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
-              <div class="laser-scanner-line" style="animation-delay: 3s;"></div>
-              <div class="absolute bottom-5 left-5 right-5">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono text-[10px] uppercase">Digital Twin Infrastructure</span>
-                <h4 class="text-lg font-bold text-white mt-1.5">4D/5D BIM &amp; High-Rise BMS Automation</h4>
-                <p class="text-xs text-slate-300 mt-1">34% peak tower energy reduction &amp; automated MEP clash resolution.</p>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Global Client Impact & Profit Banner -->
-          <div class="mt-12 p-6 sm:p-8 rounded-3xl gradient-border-card text-left max-w-5xl mx-auto shadow-2xl">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
-              <div>
-                <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">
-                  <i class="fa-solid fa-trophy mr-1.5"></i> Proven Global Enterprise Track Record
-                </span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
-                  Transforming Operations &amp; Accelerating Net Revenue Profits for Top-Tier Clients
-                </h3>
-              </div>
-              <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <button type="button" (click)="navigateWithReturn('calculator', 'home', $event)" class="nav-btn-interactive px-4 py-2.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500 hover:text-white font-mono text-xs font-bold">
-                  Calculate Financial Yield &rarr;
-                </button>
-                <button type="button" (click)="navigateWithReturn('contact', 'home', $event)" class="nav-btn-interactive px-4 py-2.5 rounded-full bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-mono text-xs font-bold shadow-lg">
-                  Request Architecture
-                </button>
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              TriovateAI has deployed production cognitive architectures for industry-leading hospital groups, multi-gateway payment processors, international 3PL logistics &amp; retail fulfillment networks, luxury commercial high-rise developers, and enterprise SOC defense teams—delivering <strong>$18M+ in verified client revenue expansion and operational cost avoidance</strong>.
-            </p>
-          </div>
-
-          <!-- Live Telemetry Counters -->
-          <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
-            <div class="p-5 rounded-2xl border border-brand-border bg-brand-surface/75 backdrop-blur-md">
-              <div class="text-3xl sm:text-4xl font-black text-brand-neonCyan font-mono">{{ activeVectorTokens() | number }}</div>
-              <div class="text-xs uppercase tracking-wider text-slate-400 mt-1 font-mono">Vector Ingestion / Min</div>
-            </div>
-            <div class="p-5 rounded-2xl border border-brand-border bg-brand-surface/75 backdrop-blur-md">
-              <div class="text-3xl sm:text-4xl font-black text-brand-blue font-mono">{{ bimClashSyncRate() }}%</div>
-              <div class="text-xs uppercase tracking-wider text-slate-400 mt-1 font-mono">BIM &amp; MDM Precision</div>
-            </div>
-            <div class="p-5 rounded-2xl border border-brand-border bg-brand-surface/75 backdrop-blur-md">
-              <div class="text-3xl sm:text-4xl font-black text-emerald-400 font-mono">{{ ehrParsingThroughput() }}/m</div>
-              <div class="text-xs uppercase tracking-wider text-slate-400 mt-1 font-mono">Clinical EHR Parsing</div>
-            </div>
-            <div class="p-5 rounded-2xl border border-brand-border bg-brand-surface/75 backdrop-blur-md">
-              <div class="text-3xl sm:text-4xl font-black text-purple-400 font-mono">{{ quarantinedThreats() }}</div>
-              <div class="text-xs uppercase tracking-wider text-slate-400 mt-1 font-mono">Zero-Day Threats Trapped</div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ======================================================================= -->
-      <!-- DEDICATED SECTOR HOME PAGES (CINEMATIC 8K IMAGERY + LIVE ANIMATED PIP) -->
-      <!-- ======================================================================= -->
-      <section *ngIf="isSectorActive()" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Sector Dedicated Home Header (Redundant duplicate buttons removed from here) -->
-        <div class="mb-10 border-b border-slate-800 pb-6">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-brand-cyan/30 text-brand-neonCyan text-[11px] font-mono uppercase mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-neonCyan animate-ping"></span>
-            <span>Dedicated Sector Home &bull; Production AI Architecture</span>
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-black text-white">
-            <span *ngIf="currentPage() === 'healthcare'">Healthcare Clinical AI &amp; EHR RAG</span>
-            <span *ngIf="currentPage() === 'fintech'">FinTech &amp; Real-Time Fraud Swarms</span>
-            <span *ngIf="currentPage() === 'ecommerce'">E-Commerce, 3PL Logistics &amp; Catalog MDM</span>
-            <span *ngIf="currentPage() === 'realestate'">Real Estate, Construction &amp; High-Rise BMS</span>
-            <span *ngIf="currentPage() === 'cybercrime'">Cybercrime Defense &amp; Digital Forensics</span>
-          </h1>
-        </div>
-
-        <!-- CINEMATIC 8K VISUAL SHOWCASE & LIVE ANIMATED "ACTIVE NODE VIEW" SMALL WINDOW -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
-          
-          <!-- Left 7 Cols: High-Resolution Animated Ken-Burns Visual Theater + Live Telemetry HUD -->
-          <div class="lg:col-span-7 relative rounded-3xl overflow-hidden border border-brand-cyan/50 shadow-2xl min-h-[390px] sm:min-h-[440px] bg-slate-950 flex flex-col justify-between p-6">
-            
-            <!-- Background 8K High-Contrast Sector Imagery with Slow Motion Pan/Zoom -->
-            <img [src]="getActiveSectorMedia().mainImage" alt="Sector AI Visualization" class="absolute inset-0 w-full h-full object-cover animate-ken-burns opacity-50" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/30"></div>
-            
-            <!-- Active Laser Scanner Beam -->
-            <div class="laser-scanner-line"></div>
-
-            <!-- Top HUD Telemetry Header -->
-            <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
-              <div class="flex items-center space-x-2 font-mono text-xs text-brand-neonCyan font-bold">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>{{ getActiveSectorMedia().hudTitle }}</span>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-slate-900/90 border border-brand-cyan/40 text-[10px] font-mono text-cyan-300">
-                {{ getActiveSectorMedia().liveFeedTag }}
-              </span>
-            </div>
-
-            <!-- Middle Floating Metric + Animated Video-Simulation "Active Node View" Small Window -->
-            <div class="relative z-20 my-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4">
-              <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-700/80 backdrop-blur-xl max-w-xs shadow-xl">
-                <span class="text-[10px] font-mono uppercase text-slate-400 block">{{ getActiveSectorMedia().hudMetricLabel }}</span>
-                <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono mt-0.5">{{ getActiveSectorMedia().hudMetricValue }}</div>
-                <div class="mt-2 flex items-center space-x-1.5 text-[11px] text-cyan-300 font-mono">
-                  <i class="fa-solid fa-wave-square animate-pulse"></i>
-                  <span>Autonomous Swarm Verified</span>
-                </div>
-              </div>
-
-              <!-- Animated Video Simulation "Active Node View" Small Window -->
-              <div class="w-60 h-36 rounded-2xl overflow-hidden border-2 border-brand-cyan/80 shadow-[0_0_25px_rgba(34,211,238,0.35)] relative bg-slate-950 shrink-0">
-                <img [src]="getActiveSectorMedia().secondaryImage" alt="Sub-system Telemetry" class="absolute inset-0 w-full h-full object-cover animate-ken-burns opacity-35" />
-                <canvas #pipNodeCanvas class="absolute inset-0 w-full h-full block z-10"></canvas>
-                <div class="absolute inset-0 pip-scanlines pointer-events-none z-20"></div>
-
-                <div class="absolute top-2 left-2.5 right-2.5 z-30 flex items-center justify-between font-mono text-[9px]">
-                  <span class="px-1.5 py-0.5 rounded bg-slate-950/90 border border-cyan-500/40 text-cyan-300 font-bold">
-                    {{ getActiveSectorMedia().nodeStreamCode }}
-                  </span>
-                  <span class="flex items-center text-emerald-400 font-bold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-1"></span> LIVE
-                  </span>
-                </div>
-
-                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-2 z-30 flex items-center justify-between">
-                  <span class="text-[10px] font-mono text-white font-bold uppercase tracking-wider flex items-center">
-                    <i class="fa-solid fa-video text-brand-neonCyan text-[9px] mr-1.5 animate-pulse"></i> Active Node View
-                  </span>
-                  <span class="text-[9px] font-mono text-emerald-400">SYNCED</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bottom Live Telemetry Node Stream -->
-            <div class="relative z-20 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-800/80">
-              <div *ngFor="let node of getActiveSectorMedia().telemetryNodes" class="p-2.5 rounded-xl bg-slate-950/85 border border-slate-800/90 backdrop-blur-md font-mono">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-slate-400 truncate">{{ node.label }}</span>
-                  <span class="text-emerald-400 font-bold">{{ node.status }}</span>
-                </div>
-                <div class="text-xs font-bold text-white mt-1">{{ node.value }}</div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right 5 Cols: Unique Client Success & Profit Transformation Callout (Single Place for Action Buttons) -->
-          <div class="lg:col-span-5 flex">
-            <div class="p-6 sm:p-8 rounded-3xl gradient-border-card shadow-2xl flex flex-col justify-between w-full">
-              <div>
-                <div class="inline-flex items-center space-x-1.5 text-emerald-400 font-mono text-xs font-bold uppercase mb-2">
-                  <i class="fa-solid fa-circle-check"></i>
-                  <span>Verified Client Operations &amp; Profit Impact</span>
-                </div>
-
-                <!-- 1. Healthcare Unique Success Message -->
-                <div *ngIf="currentPage() === 'healthcare'">
-                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
-                    $4.2M Annual Clinic Profit Expansion &amp; 52% Faster Charting
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                    Deployed across a premier 42-facility outpatient healthcare network, our HIPAA-compliant Clinical RAG &amp; Ambient Voice Swarms automated Epic/Cerner EHR charting, eliminated physician burnout, and increased daily patient appointment capacity by <strong>+31%</strong>—driving <strong>$4.2M in net new clinical revenue</strong>.
-                  </p>
-                </div>
-
-                <!-- 2. FinTech Unique Success Message -->
-                <div *ngIf="currentPage() === 'fintech'">
-                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
-                    $6.8M Fraud Losses Prevented &amp; Sub-14ms Settlement Speed
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                    Implemented for a tier-1 multi-gateway payment processor handling 4M+ daily transactions. Our Kafka-native Fraud Sentinels intercepted <strong>96.4% of anomalous ledger mutations</strong> before settlement and automated multi-currency reconciliation—recovering <strong>$6.8M in bottom-line profit</strong> within 6 months.
-                  </p>
-                </div>
-
-                <!-- 3. E-Commerce & Logistics Unique Success Message -->
-                <div *ngIf="currentPage() === 'ecommerce'">
-                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
-                    +28% Checkout Lift, -24% Fleet Logistics Cost &amp; 64% Deflection
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                    Engineered for a global omnichannel retail &amp; 3PL logistics enterprise across 8 fulfillment hubs. By unifying 450,000+ SKUs into an Informatica MDM Golden Store paired with autonomous fleet route optimization and buyer action bots, we boosted checkout velocity by <strong>+28%</strong>, cut transit fuel costs by <strong>24%</strong>, and added <strong>$3.9M in incremental net profit</strong>.
-                  </p>
-                </div>
-
-                <!-- 4. Real Estate & High-Rise BMS Unique Success Message -->
-                <div *ngIf="currentPage() === 'realestate'">
-                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
-                    34% High-Rise Energy Savings &amp; $5.1M BIM Rework Avoided
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                    Partnered with flagship commercial high-rise developers to automate 4D/5D BIM structural/MEP clash detection prior to pouring concrete, while our IoT Building Management System (BMS) swarms optimized HVAC and elevator telemetry—saving <strong>$5.1M in construction rework and operating expenses</strong>.
-                  </p>
-                </div>
-
-                <!-- 5. Cybercrime Defense Unique Success Message -->
-                <div *ngIf="currentPage() === 'cybercrime'">
-                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
-                    Sub-12ms Zero-Day Quarantine &amp; 100% Ransomware Immunity
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                    Deployed for high-security financial and critical infrastructure institutions, our autonomous forensic swarms decompiled kernel memory artifacts in real time and neutralized lateral ransomware intrusions in <strong>under 12ms</strong>—preventing <strong>$10M+ in catastrophic breach downtime and regulatory penalties</strong>.
-                  </p>
-                </div>
-              </div>
-
-              <!-- SINGLE KEPT LOCATION FOR FINANCIAL YIELD & REQUEST ARCHITECTURE BUTTONS -->
-              <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
-                <button type="button" (click)="navigateWithReturn('calculator', currentPage(), $event)" class="nav-btn-interactive flex-1 py-3 px-4 rounded-xl bg-slate-900 border border-slate-700 hover:border-brand-cyan text-cyan-300 font-mono text-xs font-bold">
-                  Model Financial Yield
-                </button>
-                <button type="button" (click)="navigateWithReturn('contact', currentPage(), $event)" class="nav-btn-interactive flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-mono text-xs font-bold shadow-lg">
-                  Request Architecture
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- ================= END-TO-END CAPABILITIES GRID PER SECTOR ================= -->
-        <div class="mt-14">
-          <h3 class="text-xl font-bold text-white font-mono uppercase tracking-wider mb-6">
-            End-to-End Sector Capabilities
-          </h3>
-
-          <!-- Healthcare Capabilities -->
-          <div *ngIf="currentPage() === 'healthcare'" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-file-medical"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Ambient EHR Chart Summarization</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Real-time clinical voice-to-FHIR structured notes integrated directly with Epic and Cerner with zero external data egress.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-stethoscope"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Deterministic Patient Triage RAG</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">98.6% routing precision cross-referencing patient history, lab telemetry, and clinical guidelines in sub-50ms.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-pills"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Adverse Drug Interaction Sentinels</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Autonomous multi-agent verification of complex polypharmacy contraindications prior to prescription sign-off.</p>
-            </div>
-          </div>
-
-          <!-- FinTech Capabilities -->
-          <div *ngIf="currentPage() === 'fintech'" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-brand-neonCyan flex items-center justify-center text-xl mb-4 shadow-lg shadow-cyan-500/10">
-                <i class="fa-solid fa-bolt-lightning"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Sub-15ms Fraud Interception</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Streaming Apache Kafka &amp; Flink neural swarms that score and quarantine anomalous payment vectors before settlement.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-brand-neonCyan flex items-center justify-center text-xl mb-4 shadow-lg shadow-cyan-500/10">
-                <i class="fa-solid fa-scale-balanced"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Multi-Gateway Ledger Reconciliation</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Autonomous three-way matching across Stripe, Adyen, SWIFT, and core banking ERP ledgers with automated exception resolution.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-brand-neonCyan flex items-center justify-center text-xl mb-4 shadow-lg shadow-cyan-500/10">
-                <i class="fa-solid fa-file-shield"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Automated AML &amp; KYC Compliance</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Continuous entity resolution and sanctions screening with PCI-DSS Level 1 zero plain-text token exposure.</p>
-            </div>
-          </div>
-
-          <!-- E-Commerce, Logistics & Supply Chain Capabilities -->
-          <div *ngIf="currentPage() === 'ecommerce'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-database"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Informatica MDM Golden Catalog</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Automated deduplication, taxonomy harmonization, and attribute enrichment across 450,000+ multi-vendor SKUs.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-truck-fast"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Autonomous Fleet &amp; Last-Mile Routing</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Real-time AI route optimization across 3PL delivery fleets, dynamically adjusting for traffic, weather, and dock congestion to cut fuel costs by 24%.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-boxes-packing"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Predictive Multi-Hub Inventory Rebalancing</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Demand-forecasting agent swarms that pre-position stock across regional fulfillment centers to eliminate stockouts and reduce air-freight spend.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-warehouse"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Warehouse WMS &amp; Cold-Chain Telemetry</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Automated pick-path orchestration, IoT cold-chain spoilage prevention, and autonomous dock-scheduling for high-volume distribution hubs.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-headset"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">64% Autonomous Ticket &amp; Reverse Logistics</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Action-taking conversational bots that process RMA returns, issue instant carrier labels, and resolve shipment tracking inquiries autonomously.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-file-invoice-dollar"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Automated Customs &amp; Freight Bill Audit</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Cognitive OCR and LLM validation of bills of lading, HS tariff codes, and carrier invoices to recover overcharges automatically.</p>
-            </div>
-          </div>
-
-          <!-- Real Estate & High-Rise BMS Capabilities -->
-          <div *ngIf="currentPage() === 'realestate'" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-cubes"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">BIM 4D/5D Clash Resolution</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Automated structural, mechanical, and plumbing (MEP) clash detection across Autodesk Revit/Navisworks models before construction.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-building-circle-check"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">High-Rise Smart BMS Telemetry</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Predictive HVAC load balancing and smart elevator dispatch optimization reducing commercial tower energy consumption by 34%.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-helmet-safety"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Site Safety Computer Vision</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Real-time drone and CCTV visual inspection detecting PPE compliance, crane load hazards, and structural progress.</p>
-            </div>
-          </div>
-
-          <!-- Cybercrime Defense Capabilities -->
-          <div *ngIf="currentPage() === 'cybercrime'" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 flex items-center justify-center text-xl mb-4 shadow-lg shadow-red-500/15 relative">
-                <span class="absolute inset-1.5 rounded-lg border border-red-400/30 animate-ping"></span>
-                <i class="fa-solid fa-shield-virus relative z-10"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Sub-12ms Zero-Day Quarantine</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Autonomous endpoint and VPC micro-segmentation swarms that sever lateral ransomware movement instantaneously.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 flex items-center justify-center text-xl mb-4 shadow-lg shadow-red-500/15">
-                <i class="fa-solid fa-microchip"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Memory Artifact Digital Forensics</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Automated kernel dump decompilation and reverse attack-graph reconstruction for rapid post-incident root-cause analysis.</p>
-            </div>
-            <div class="p-6 rounded-2xl gradient-border-card">
-              <div class="w-12 h-12 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 flex items-center justify-center text-xl mb-4 shadow-lg shadow-red-500/15">
-                <i class="fa-solid fa-user-shield"></i>
-              </div>
-              <h4 class="font-bold text-white text-base mb-2">Dark-Web Threat Surface Hunting</h4>
-              <p class="text-xs text-slate-400 leading-relaxed">Continuous autonomous reconnaissance identifying leaked corporate credentials, API keys, and supply-chain vulnerabilities.</p>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ======================================================================= -->
-      <!-- PAGE: VISUAL TECH STACK & DEPLOYABLE TALENT MATRIX -->
-      <!-- ======================================================================= -->
-      <section *ngIf="currentPage() === 'talent'" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-4xl mx-auto mb-14">
-          <span class="text-xs font-bold text-brand-cyan uppercase tracking-widest font-mono">
-            End-to-End Solution Architecture &bull; Rapid Client Deployment
-          </span>
-          <h1 class="text-3xl sm:text-5xl font-black text-white mt-2">
-            Elite Solution Engineering &amp; Deployable Talent Matrix
-          </h1>
-          <p class="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed">
-            Whether you require turnkey <strong>End-to-End Solution Design &amp; Delivery</strong> or <strong>Deployable Senior Engineering Specialists (6+ Years Experience)</strong> integrated directly into your workflows within 5 days, our talent pool commands the complete global enterprise technology stack.
-          </p>
-        </div>
-
-        <!-- VISUAL ICON-DRIVEN TECH STACK MATRIX (18 CARDS) -->
-        <div class="mb-16">
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4 border-b border-slate-800 pb-4">
+          <!-- Consistent Headline Metrics -->
+          <div class="mt-10 pt-6 border-t border-slate-800 grid grid-cols-3 gap-4 font-mono">
             <div>
-              <h2 class="text-2xl font-extrabold text-white font-mono">Verified Enterprise Technology Ecosystem</h2>
-              <p class="text-xs text-slate-400 mt-1">Each practice area is backed by principal architects and deployable senior engineers.</p>
+              <div class="text-xl sm:text-2xl font-extrabold text-cyan-300">40–60%</div>
+              <div class="text-xs text-slate-300 font-sans">Less Manual Work</div>
             </div>
-            <span class="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold">
-              5-Day Deployment SLA &bull; 4+ Hrs US/UK Overlap
-            </span>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-emerald-300">~40%</div>
+              <div class="text-xs text-slate-300 font-sans">Annual Cost Savings</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-sky-300">5 Days</div>
+              <div class="text-xs text-slate-300 font-sans">Senior Pod Kickoff</div>
+            </div>
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            
-            <div *ngFor="let item of visualTechStack" class="tech-card rounded-2xl p-5 flex flex-col items-center text-center justify-between">
-              
-              <!-- Custom Multi-Color Vector Icon Badges -->
-              <div class="w-16 h-16 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-center mb-4 shadow-inner">
-                
-                <!-- Python Dual-Tone SVG -->
-                <svg *ngIf="item.iconType === 'python'" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
-                  <path d="M23.8 4C15.5 4 16 7.6 16 7.6V12H24V13.5H12.5C12.5 13.5 7 12.9 7 21.4C7 29.9 11.8 29.6 11.8 29.6H14.6V25.5C14.6 25.5 14.4 20.7 19.3 20.7H27.4C27.4 20.7 31.9 20.8 31.9 16.3V8.9C31.9 8.9 32.6 4 23.8 4ZM19.5 6.8C20.4 6.8 21.1 7.5 21.1 8.4C21.1 9.3 20.4 10 19.5 10C18.6 10 17.9 9.3 17.9 8.4C17.9 7.5 18.6 6.8 19.5 6.8Z" fill="#387EB8"/>
-                  <path d="M24.2 44C32.5 44 32 40.4 32 40.4V36H24V34.5H35.5C35.5 34.5 41 35.1 41 26.6C41 18.1 36.2 18.4 36.2 18.4H33.4V22.5C33.4 22.5 33.6 27.3 28.7 27.3H20.6C20.6 27.3 16.1 27.2 16.1 31.7V39.1C16.1 39.1 15.4 44 24.2 44ZM28.5 41.2C27.6 41.2 26.9 40.5 26.9 39.6C26.9 38.7 27.6 38 28.5 38C29.4 38 30.1 38.7 30.1 39.6C30.1 40.5 29.4 41.2 28.5 41.2Z" fill="#FFE052"/>
+        <!-- Right Interactive Architecture Preview -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl border border-slate-700/80 bg-slate-900/90 p-5 sm:p-6 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5 mb-5">
+              <span class="text-xs font-mono text-cyan-300 font-bold uppercase">How the Overlay Works</span>
+              <div class="p-1 rounded-xl bg-slate-950 border border-slate-800 flex items-center text-xs font-mono">
+                <button (click)="setHeroTab('automation')"
+                        [ngClass]="heroTab() === 'automation' ? 'bg-cyan-400 text-slate-950 font-bold' : 'text-slate-300'"
+                        class="px-3 py-1 rounded-lg transition-all cursor-pointer">
+                  Existing Stack AI
+                </button>
+                <button (click)="setHeroTab('erp')"
+                        [ngClass]="heroTab() === 'erp' ? 'bg-blue-500 text-white font-bold' : 'text-slate-300'"
+                        class="px-3 py-1 rounded-lg transition-all cursor-pointer">
+                  Custom AI-ERP
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB A: OVERLAY ARCHITECTURE -->
+            <div *ngIf="heroTab() === 'automation'" class="space-y-4">
+              <div class="hidden sm:block p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                <svg viewBox="0 0 520 150" class="w-full h-auto">
+                  <defs>
+                    <linearGradient id="flowLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#3B82F6"/>
+                      <stop offset="50%" stop-color="#22D3EE"/>
+                      <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 140 45 C 185 45, 185 75, 212 75" fill="none" stroke="url(#flowLineGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+                  <path d="M 140 105 C 185 105, 185 75, 212 75" fill="none" stroke="url(#flowLineGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+                  <path d="M 318 75 L 382 75" fill="none" stroke="url(#flowLineGrad)" stroke-width="3" stroke-dasharray="6 4"/>
+
+                  <rect x="8" y="22" width="132" height="44" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+                  <text x="74" y="41" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">YOUR CURRENT TOOLS</text>
+                  <text x="74" y="55" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="10.5">ERP / CRM / SQL</text>
+
+                  <rect x="8" y="84" width="132" height="44" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+                  <text x="74" y="103" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">DAILY INPUTS</text>
+                  <text x="74" y="117" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="10.5">WhatsApp / PDFs / Email</text>
+
+                  <rect x="212" y="38" width="106" height="74" rx="14" fill="#0C4A6E" stroke="#22D3EE" stroke-width="2"/>
+                  <text x="265" y="64" text-anchor="middle" fill="#67E8F9" font-family="monospace" font-weight="700" font-size="9">TRIOVATE AI</text>
+                  <text x="265" y="80" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="11">Workflow Layer</text>
+                  <text x="265" y="95" text-anchor="middle" fill="#BAE6FD" font-family="monospace" font-size="8.5">Cited RAG + Agents</text>
+
+                  <rect x="382" y="35" width="130" height="80" rx="12" fill="#065F46" stroke="#34D399" stroke-width="1.8"/>
+                  <text x="447" y="58" text-anchor="middle" fill="#A7F3D0" font-family="monospace" font-size="9">MEASURED RESULT</text>
+                  <text x="447" y="76" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="11.5">40–60% Less</text>
+                  <text x="447" y="92" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="9">Manual Data Entry</text>
                 </svg>
-
-                <!-- SQL Cylinder SVG -->
-                <svg *ngIf="item.iconType === 'sql'" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
-                  <ellipse cx="24" cy="11" rx="14" ry="5" fill="#38BDF8"/>
-                  <path d="M10 11V24C10 26.8 16.3 29 24 29C31.7 29 38 26.8 38 24V11" stroke="#0284C7" stroke-width="3"/>
-                  <path d="M10 24V37C10 39.8 16.3 42 24 42C31.7 42 38 39.8 38 37V24" stroke="#38BDF8" stroke-width="3"/>
-                </svg>
-
-                <!-- Control-M Infinity Loop SVG -->
-                <i *ngIf="item.iconType === 'controlm'" class="fa-solid fa-infinity text-3xl text-cyan-400"></i>
-
-                <!-- Databricks Stacked Layers SVG -->
-                <svg *ngIf="item.iconType === 'databricks'" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
-                  <path d="M24 6L8 15L24 24L40 15L24 6Z" stroke="#F43F5E" stroke-width="3" fill="rgba(244,63,94,0.2)"/>
-                  <path d="M8 24L24 33L40 24" stroke="#FB7185" stroke-width="3"/>
-                  <path d="M8 33L24 42L40 33" stroke="#F43F5E" stroke-width="3"/>
-                </svg>
-
-                <!-- Data Engineering Gear + DB -->
-                <i *ngIf="item.iconType === 'dataeng'" class="fa-solid fa-gears text-3xl text-sky-400"></i>
-
-                <!-- Multi-Cloud GCP | AWS | Azure -->
-                <div *ngIf="item.iconType === 'multicloud'" class="flex items-center space-x-1">
-                  <i class="fa-solid fa-cloud text-xl text-emerald-400"></i>
-                  <i class="fa-brands fa-aws text-xl text-amber-400"></i>
-                  <i class="fa-brands fa-microsoft text-lg text-blue-400"></i>
-                </div>
-
-                <!-- DevOps Loop -->
-                <i *ngIf="item.iconType === 'devops'" class="fa-solid fa-arrows-spin text-3xl text-indigo-400"></i>
-
-                <!-- SAP Badge -->
-                <div *ngIf="item.iconType === 'sap'" class="px-2 py-1 rounded bg-[#008FD3] text-white font-black text-sm tracking-tighter">
-                  SAP
-                </div>
-
-                <!-- AI / GenAI Brain Node -->
-                <i *ngIf="item.iconType === 'genai'" class="fa-solid fa-brain text-3xl text-brand-neonCyan"></i>
-
-                <!-- Power BI Bars -->
-                <i *ngIf="item.iconType === 'powerbi'" class="fa-solid fa-chart-column text-3xl text-yellow-400"></i>
-
-                <!-- Tableau Sparkles -->
-                <i *ngIf="item.iconType === 'tableau'" class="fa-solid fa-bahai text-3xl text-orange-400"></i>
-
-                <!-- QuickSight Trend -->
-                <i *ngIf="item.iconType === 'quicksight'" class="fa-solid fa-chart-area text-3xl text-sky-400"></i>
-
-                <!-- Workday Arc -->
-                <div *ngIf="item.iconType === 'workday'" class="flex flex-col items-center">
-                  <div class="w-7 h-2.5 border-t-4 border-amber-400 rounded-t-full"></div>
-                  <span class="text-[11px] font-black text-blue-400 tracking-tight">workday</span>
-                </div>
-
-                <!-- Cyber Security Shield Lock -->
-                <i *ngIf="item.iconType === 'cyber'" class="fa-solid fa-shield-halved text-3xl text-red-400"></i>
-
-                <!-- Salesforce Cloud -->
-                <i *ngIf="item.iconType === 'salesforce'" class="fa-brands fa-salesforce text-4xl text-sky-400"></i>
-
-                <!-- Azure Cloud Administration -->
-                <svg *ngIf="item.iconType === 'azureadmin'" class="w-10 h-10" viewBox="0 0 48 48" fill="none">
-                  <path d="M22 8L10 36H19L26 20L31 32H23L20 38H39L26 8H22Z" fill="#38BDF8"/>
-                </svg>
-
-                <!-- Modern Frontend React/Angular -->
-                <div *ngIf="item.iconType === 'frontend'" class="flex items-center space-x-1.5">
-                  <i class="fa-brands fa-react text-2xl text-cyan-400"></i>
-                  <i class="fa-brands fa-angular text-2xl text-rose-500"></i>
-                </div>
-
-                <!-- Informatica MDM & Snowflake -->
-                <i *ngIf="item.iconType === 'mdm'" class="fa-regular fa-snowflake text-3xl text-teal-400"></i>
-
               </div>
 
-              <div>
-                <span [ngClass]="item.badgeColor" class="px-2 py-0.5 rounded-full border text-[9px] font-mono uppercase font-bold">
-                  {{ item.category }}
-                </span>
-                <h3 class="text-sm font-extrabold text-white mt-2">{{ item.title }}</h3>
-                <p class="text-[11px] text-slate-400 mt-1 leading-snug">{{ item.subtitle }}</p>
+              <!-- Mobile-Readable Vertically Stacked Diagram -->
+              <div class="sm:hidden space-y-2.5 text-left">
+                <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-700">
+                  <div class="text-[11px] font-mono text-slate-300">STEP 1 &bull; YOUR CURRENT SYSTEMS</div>
+                  <div class="text-sm font-bold text-white mt-0.5">Existing ERP, CRM, Databases &amp; WhatsApp</div>
+                </div>
+                <div class="text-center text-cyan-300 text-xs font-mono">&darr; Connects via Secure APIs (No Rip-and-Replace)</div>
+                <div class="p-3.5 rounded-xl bg-sky-950/80 border border-cyan-400">
+                  <div class="text-[11px] font-mono text-cyan-300">STEP 2 &bull; TRIOVATE AI LAYER</div>
+                  <div class="text-sm font-bold text-white mt-0.5">Private Document Search (with Citations) &amp; Workflow Agents</div>
+                </div>
+                <div class="text-center text-emerald-300 text-xs font-mono">&darr; Delivers Measured Efficiency</div>
+                <div class="p-3.5 rounded-xl bg-emerald-950/80 border border-emerald-400">
+                  <div class="text-[11px] font-mono text-emerald-300">STEP 3 &bull; OUTCOME</div>
+                  <div class="text-sm font-bold text-white mt-0.5">40–60% Reduction in Repetitive Manual Effort</div>
+                </div>
               </div>
 
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Answers are grounded strictly in your internal documents and databases with source citations—keeping sensitive data inside your controlled cloud environment.
+              </p>
+            </div>
+
+            <!-- TAB B: CUSTOM AI-ERP VERTICAL PREVIEW -->
+            <div *ngIf="heroTab() === 'erp'" class="space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+                <button (click)="setErpTab('education')" [ngClass]="activeErpTab() === 'education' ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-200'" class="py-1.5 px-2 rounded-xl cursor-pointer">Education</button>
+                <button (click)="setErpTab('construction')" [ngClass]="activeErpTab() === 'construction' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-200'" class="py-1.5 px-2 rounded-xl cursor-pointer">Construction</button>
+                <button (click)="setErpTab('hospital')" [ngClass]="activeErpTab() === 'hospital' ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-200'" class="py-1.5 px-2 rounded-xl cursor-pointer">Hospitals</button>
+                <button (click)="setErpTab('corporate')" [ngClass]="activeErpTab() === 'corporate' ? 'bg-blue-500 text-white font-bold' : 'bg-slate-800 text-slate-200'" class="py-1.5 px-2 rounded-xl cursor-pointer">Offices</button>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 text-left">
+                <span class="text-xs font-mono text-cyan-300 uppercase">{{ erpModules[activeErpTab()].badge }}</span>
+                <h3 class="text-base sm:text-lg font-bold text-white">{{ erpModules[activeErpTab()].title }}</h3>
+                <div class="grid grid-cols-3 gap-2">
+                  <div *ngFor="let kpi of erpModules[activeErpTab()].kpis" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                    <div class="text-[11px] text-slate-300">{{ kpi.label }}</div>
+                    <div class="text-base sm:text-lg font-extrabold mt-0.5 font-mono" [ngClass]="kpi.color">{{ kpi.value }}</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
           </div>
         </div>
 
-        <!-- 3 Flexible Engagement & Deployment Tracks -->
+      </div>
+    </section>
+
+    <!-- 2. THREE FOCUSED CORE OFFERINGS -->
+    <section id="offerings" class="py-20 bg-slate-50 text-slate-900 border-t border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <span class="text-xs font-bold text-blue-700 uppercase tracking-widest font-mono">What We Do Best</span>
+          <h2 class="text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-slate-900 mt-2 leading-tight">
+            Three Focused Ways We Help Your Team Ship &amp; Automate
+          </h2>
+          <p class="text-base text-slate-700 mt-3 leading-relaxed">
+            Clear, plain-spoken engineering engagements designed to eliminate repetitive work without disrupting your daily operations.
+          </p>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-blue-600/10 text-blue-700 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-3">1. AI Automation on Existing Systems</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Your team stops copying data between emails, PDFs, WhatsApp, and your ERP/CRM. We build cited document search and automated approval workflows right on top of your current tools.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 text-xs font-mono text-blue-700 font-semibold">
+              Typical Pilot: 3–5 Weeks &bull; From ~$3,500 (₹3L)
+            </div>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border-2 border-blue-600 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-600/10 text-cyan-700 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-3">2. Dedicated Senior Engineering Pods</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Onboard senior engineers (6+ years experience) in 5 business days across React, Angular, Next.js, Node.js, Python, AI, MDM, and Salesforce—with 4+ hours daily US/UK overlap and 100% IP ownership.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 text-xs font-mono text-cyan-800 font-semibold">
+              5-Day Onboarding &bull; From ~$3,800/mo per Engineer
+            </div>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-600/10 text-emerald-700 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-building"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-3">3. Custom AI-ERP for Institutions</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                Purpose-built ERP platforms for schools, colleges, hospitals, and construction firms—combining 24/7 WhatsApp enquiry handling, fee/billing ledgers, and plain-English management reports.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 text-xs font-mono text-emerald-800 font-semibold">
+              Tailored Rollout &bull; Starting ~₹1.5L–₹3L
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PILOT OUTCOMES & PROOF -->
+    <section id="proof" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest font-mono">Practical Proof &amp; Pilot Scenarios</span>
+        <h2 class="text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-white mt-2 leading-tight">
+          How Organizations Use TriovateAI in Practice
+        </h2>
+        <p class="text-base text-slate-200 mt-3 leading-relaxed">
+          Every workflow we deploy includes source citations, human-in-the-loop escalation for sensitive cases, and clear before-and-after time tracking.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-8 rounded-2xl border border-slate-700 bg-slate-900/90 space-y-4">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 font-bold">EDUCATIONAL INSTITUTION (INDIA)</span>
+            <span class="text-slate-300">Pilot Architecture</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">24/7 WhatsApp Admissions &amp; Fee Enquiry Assistant</h3>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            <strong class="text-white">Problem:</strong> Admissions staff spent hours answering repetitive parent questions on fee structures, transport routes, and eligibility while missing after-hours enquiries.
+          </p>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            <strong class="text-white">Approach &amp; Outcome:</strong> Connected a multilingual WhatsApp assistant grounded in the school's official prospectus, automatically escalating special-needs or fee-waiver cases to counselors—cutting routine front-desk call volume by <strong class="text-cyan-300">~50%</strong>.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-2xl border border-slate-700 bg-slate-900/90 space-y-4">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-200 font-bold">B2B SAAS &amp; ENTERPRISE OPERATIONS</span>
+            <span class="text-slate-300">Delivery Pod + RAG</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Cited Internal Knowledge Search &amp; CRM Sync</h3>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            <strong class="text-white">Problem:</strong> Support and operations teams searched across SOP PDFs, Jira tickets, and CRM records manually to resolve customer escalations.
+          </p>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            <strong class="text-white">Approach &amp; Outcome:</strong> Deployed a 3-engineer Senior Pod in 5 days to build a private VPC search assistant with direct document citations and automated CRM ticket summaries—reducing lookup time by <strong class="text-emerald-300">45%</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE AI-ERP EXPLORER -->
+    <section id="erp-suite" class="py-20 bg-slate-900/70 border-t border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest font-mono">Custom ERP Platforms</span>
+            <h2 class="text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-white mt-2 leading-tight">
+              Tailored AI-ERP Modules by Sector
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <button (click)="setErpTab('education')" [ngClass]="activeErpTab() === 'education' ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-200 border border-slate-700'" class="px-4 py-2 rounded-full cursor-pointer">Education</button>
+            <button (click)="setErpTab('construction')" [ngClass]="activeErpTab() === 'construction' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-200 border border-slate-700'" class="px-4 py-2 rounded-full cursor-pointer">Construction</button>
+            <button (click)="setErpTab('hospital')" [ngClass]="activeErpTab() === 'hospital' ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-200 border border-slate-700'" class="px-4 py-2 rounded-full cursor-pointer">Hospitals</button>
+            <button (click)="setErpTab('corporate')" [ngClass]="activeErpTab() === 'corporate' ? 'bg-blue-500 text-white font-bold' : 'bg-slate-800 text-slate-200 border border-slate-700'" class="px-4 py-2 rounded-full cursor-pointer">Corporate Offices</button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-10 rounded-3xl border border-slate-700 bg-slate-950/90 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-mono text-cyan-300 uppercase font-bold">{{ erpModules[activeErpTab()].badge }}</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">{{ erpModules[activeErpTab()].title }}</h3>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">{{ erpModules[activeErpTab()].subtitle }}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-slate-100">
+              <div *ngFor="let feat of erpModules[activeErpTab()].aiFeatures" class="flex items-start space-x-2.5">
+                <i class="fa-solid fa-circle-check text-cyan-300 mt-1 text-xs"></i>
+                <span>{{ feat }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 font-mono">
+            <div *ngFor="let kpi of erpModules[activeErpTab()].kpis" class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
+              <div class="text-xs text-slate-300">{{ kpi.label }}</div>
+              <div class="text-2xl font-extrabold mt-0.5" [ngClass]="kpi.color">{{ kpi.value }}</div>
+              <div class="text-xs text-slate-400 font-sans mt-0.5">{{ kpi.delta }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAVINGS ESTIMATOR -->
+    <section id="calculator" class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-6 sm:p-12 rounded-3xl border border-slate-700 bg-slate-900/90 shadow-xl">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest font-mono">Cost &amp; Effort Estimator</span>
+          <h2 class="text-[clamp(1.6rem,3.8vw,2.5rem)] font-extrabold text-white mt-1 leading-tight">
+            Estimate Your Annual Operations &amp; Pod Savings
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <label class="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-2 font-mono">
+              Current Monthly Ops / Engineering Spend: <span class="text-cyan-300 text-base">${{ monthlySpend() | number }}</span>
+            </label>
+            <input type="range" min="15000" max="250000" step="5000" [ngModel]="monthlySpend()" (ngModelChange)="monthlySpend.set($event)" 
+                   class="w-full h-2.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
+            <div class="flex justify-between text-xs text-slate-300 font-mono mt-2">
+              <span>$15,000</span>
+              <span>$125,000</span>
+              <span>$250,000</span>
+            </div>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li><i class="fa-solid fa-check text-cyan-300 mr-2"></i> ~40% average annual savings vs. traditional vendor models</li>
+              <li><i class="fa-solid fa-check text-cyan-300 mr-2"></i> 100% client intellectual property ownership</li>
+              <li><i class="fa-solid fa-check text-cyan-300 mr-2"></i> 4+ hours daily US/UK or IST working overlap</li>
+            </ul>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-700 bg-slate-950 text-center font-mono">
+            <span class="text-xs uppercase tracking-widest text-slate-300">Estimated Annual Savings (~40%)</span>
+            <div class="text-3xl sm:text-5xl font-extrabold text-emerald-300 my-2">${{ projectedSavings() | number }}</div>
+            <div class="text-sm text-slate-200 font-sans">Delivery Speedup: <strong class="text-white">{{ velocityMultiplier() }} Faster</strong></div>
+            <button type="button" (click)="openDiscoveryCallModal('TriovateAI Discovery Call — Savings & Pod Scope', $event)" class="mt-6 w-full py-3.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:opacity-95 cursor-pointer flex items-center justify-center space-x-2">
+              <i class="fa-brands fa-microsoft"></i>
+              <span>Book a Discovery Call</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LEADERSHIP & 25+ YEARS ENTERPRISE EXPERIENCE SECTION -->
+    <section id="about" class="py-20 bg-slate-50 text-slate-900 border-t border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          <div class="p-8 rounded-2xl border border-brand-border bg-brand-surface/60 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-bold uppercase text-brand-blue font-mono mb-1">Track 01 &bull; Client-Embedded Talent</div>
-              <h3 class="text-xl font-bold text-white mb-3">Deployable Senior Specialists</h3>
-              <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                Pre-vetted senior engineers and domain architects (6+ years production experience) deployed directly into your Jira, GitHub, and Slack channels within 5 business days.
-              </p>
-              <ul class="space-y-2 text-xs text-slate-400 font-mono">
-                <li>&bull; 160 Dedicated Hours / Month per Engineer</li>
-                <li>&bull; Guaranteed 4+ Hours Daily US/UK Overlap</li>
-                <li>&bull; Zero Agency Recruitment Markup</li>
-              </ul>
+          <!-- Left Detailed Narrative -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-blue-600/10 border border-blue-600/20 text-xs font-bold text-blue-700 uppercase tracking-widest font-mono">
+              Leadership &amp; Engineering Pedigree
+            </span>
+            <h2 class="text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold text-slate-900 leading-tight break-words">
+              Founded by Senior IT Leaders with 25+ Years at Top-Tier Global Organizations
+            </h2>
+            <p class="text-base text-slate-700 leading-relaxed">
+              TriovateAI Technologies Private Limited was built from the ground up by <strong class="text-slate-900">veteran enterprise technology leaders and principal architects with over 25 years of hands-on experience</strong> across premier global IT organizations, Fortune 500 delivery programs, and complex digital transformation initiatives.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Having spent more than two and a half decades architecting mission-critical ERP ecosystems, master data platforms, cloud infrastructure, and large-scale engineering teams across North America, Europe, and India, our leadership team founded TriovateAI with a clear conviction: organizations shouldn't have to rip out working software or navigate layers of junior intermediaries to adopt practical AI.
+            </p>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Every client engagement is governed directly by senior architects—combining <strong class="text-slate-900">25+ years of enterprise discipline, security governance, and predictable delivery</strong> with modern AI automation and senior-only engineering pods.
+            </p>
+
+            <div class="pt-3 flex flex-wrap gap-3 text-xs font-mono">
+              <a href="https://www.linkedin.com/company/triovateai-technologies-pvt-ltd" target="_blank"
+                 class="px-4 py-2.5 rounded-full bg-[#0A66C2] text-white font-bold inline-flex items-center space-x-2 hover:opacity-95">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>TriovateAI on LinkedIn</span>
+              </a>
+              <a href="mailto:contact@triovateai.com"
+                 class="px-4 py-2.5 rounded-full bg-slate-900 text-white font-bold inline-flex items-center space-x-2 hover:bg-slate-800">
+                <i class="fa-solid fa-envelope"></i>
+                <span>contact&#64;triovateai.com</span>
+              </a>
             </div>
-            <button type="button" (click)="navigateWithReturn('contact', 'talent', $event)" class="nav-btn-interactive mt-8 py-3 rounded-full text-xs font-bold border border-slate-700 bg-slate-900 text-white hover:border-brand-blue font-mono">
-              Request Candidate Dossiers
-            </button>
           </div>
 
-          <div class="p-8 rounded-2xl border-2 border-brand-cyan bg-brand-surface flex flex-col justify-between shadow-2xl shadow-cyan-500/20 relative">
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-blue to-brand-cyan text-white text-[10px] font-extrabold uppercase px-4 py-1 rounded-full tracking-widest font-mono">
-              Most Selected Enterprise Model
-            </div>
-            <div>
-              <div class="text-xs font-bold uppercase text-brand-neonCyan font-mono mb-1">Track 02 &bull; Turnkey Squad</div>
-              <h3 class="text-xl font-bold text-white mb-3">Autonomous Solution Engineering Unit</h3>
-              <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                A cohesive cross-functional unit (Principal Solution Architect + Senior Full-Stack/AI Engineers + QA/DevSecOps) equipped with proprietary <strong>AI-Crew™</strong> accelerators to own end-to-end product delivery.
-              </p>
-              <ul class="space-y-2 text-xs text-slate-400 font-mono">
-                <li>&bull; 480+ Engineering Hours / Month</li>
-                <li>&bull; Full Architecture Design to Production Release</li>
-                <li>&bull; 3.4x Faster Sprint Velocity</li>
-              </ul>
-            </div>
-            <button type="button" (click)="navigateWithReturn('contact', 'talent', $event)" class="nav-btn-interactive mt-8 py-3 rounded-full text-xs font-bold bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-mono shadow-lg">
-              Deploy Solution Unit
-            </button>
-          </div>
-
-          <div class="p-8 rounded-2xl border border-brand-border bg-brand-surface/60 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-bold uppercase text-emerald-400 font-mono mb-1">Track 03 &bull; Custom Blueprints</div>
-              <h3 class="text-xl font-bold text-white mb-3">Bespoke AI &amp; MDM Architecture</h3>
-              <p class="text-xs text-slate-300 leading-relaxed mb-4">
-                Milestone-driven solution design and implementation for complex enterprise initiatives—including localized Clinical RAG, Informatica Golden Stores, 3PL Logistics, High-Rise BMS, and Cyber Forensics.
-              </p>
-              <ul class="space-y-2 text-xs text-slate-400 font-mono">
-                <li>&bull; Fixed-Scope or Milestone-Based SOW</li>
-                <li>&bull; 100% Worldwide IP &amp; Weight Ownership</li>
-                <li>&bull; Executive Technical Governance</li>
-              </ul>
-            </div>
-            <button type="button" (click)="navigateWithReturn('contact', 'talent', $event)" class="nav-btn-interactive mt-8 py-3 rounded-full text-xs font-bold border border-slate-700 bg-slate-900 text-white hover:border-emerald-400 font-mono">
-              Commission Custom Solution
-            </button>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ======================================================================= -->
-      <!-- PAGE: FINANCIAL YIELD ROI ENGINE (WITH STATEFUL RETURN BUTTON) -->
-      <!-- ======================================================================= -->
-      <section *ngIf="currentPage() === 'calculator'" class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div *ngIf="previousPage()" class="mb-6 flex justify-between items-center">
-          <button type="button" (click)="returnToOriginPage($event)" class="nav-btn-interactive px-5 py-2.5 rounded-full bg-cyan-500/15 border border-brand-cyan text-brand-neonCyan hover:bg-cyan-500/25 font-mono text-xs font-bold flex items-center shadow-lg shadow-cyan-500/10">
-            <i class="fa-solid fa-arrow-left mr-2"></i> Return to {{ getPageTitle(previousPage()) }}
-          </button>
-          <span class="text-[11px] font-mono text-slate-400">Context preserved from {{ getPageTitle(previousPage()) }}</span>
-        </div>
-
-        <div class="p-8 sm:p-12 rounded-3xl gradient-border-card shadow-2xl">
-          <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-bold text-brand-cyan uppercase tracking-widest font-mono">Dynamic Financial Yield Estimator</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Model Your Cost Avoidance &amp; Profit Lift</h1>
-            <p class="text-xs text-slate-400 mt-2">Slide your current monthly engineering and operational budget to quantify annual savings and revenue impact.</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <div>
-              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 font-mono">
-                Monthly Engineering &amp; Ops Spend: <span class="text-brand-neonCyan text-base font-bold">${{ monthlySpend() | number }}</span>
-              </label>
-              <input type="range" min="15000" max="250000" step="5000" [ngModel]="monthlySpend()" (ngModelChange)="monthlySpend.set($event)" 
-                     class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
-              
-              <div class="flex justify-between text-[11px] text-slate-500 font-mono mt-2">
-                <span>$15,000 / mo</span>
-                <span>$125,000 / mo</span>
-                <span>$250,000 / mo</span>
+          <!-- Right Leadership Governance & Registered Entity Card -->
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
+            <div class="flex items-center space-x-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white font-extrabold text-xl flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-award"></i>
               </div>
-
-              <div class="mt-8 space-y-2.5 text-xs text-slate-300">
-                <div><i class="fa-solid fa-circle-check text-brand-neonCyan mr-2"></i> Autonomous AI-Crew™ Task &amp; QA Deflection</div>
-                <div><i class="fa-solid fa-circle-check text-brand-neonCyan mr-2"></i> Elimination of Multi-Tier Sub-Vendor Markups</div>
-                <div><i class="fa-solid fa-circle-check text-brand-neonCyan mr-2"></i> Faster Product Releases Driving Earlier Revenue Capture</div>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-2xl border border-brand-border bg-slate-950/80 text-center font-mono space-y-4">
               <div>
-                <span class="text-[11px] uppercase tracking-widest text-slate-400 block">Projected Annual Cost Avoidance</span>
-                <div class="text-4xl sm:text-5xl font-black text-emerald-400 mt-1">${{ projectedSavings() | number }}</div>
-              </div>
-
-              <div class="pt-4 border-t border-slate-800">
-                <span class="text-[11px] uppercase tracking-widest text-slate-400 block">Estimated Annual Revenue Profit Lift</span>
-                <div class="text-2xl sm:text-3xl font-black text-brand-neonCyan mt-1">+${{ revenueLiftEstimate() | number }}</div>
-                <div class="text-[11px] text-slate-400 font-sans mt-1">Delivery Velocity: <strong class="text-white">{{ velocityMultiplier() }} Faster Time-to-Market</strong></div>
-              </div>
-
-              <div class="pt-2 flex flex-col gap-2.5">
-                <button type="button" (click)="navigateWithReturn('contact', previousPage() || 'calculator', $event)" class="nav-btn-interactive w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-blue to-brand-cyan text-white shadow-lg">
-                  Lock In This Custom Architecture SOW
-                </button>
-                <button *ngIf="previousPage()" type="button" (click)="returnToOriginPage($event)" class="nav-btn-interactive w-full py-2.5 rounded-full text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:text-white">
-                  &larr; Return to {{ getPageTitle(previousPage()) }}
-                </button>
+                <h3 class="text-lg font-extrabold text-slate-900">Principal Leadership &amp; Governance</h3>
+                <p class="text-xs font-mono text-blue-700 font-semibold">25+ Years Global Enterprise IT Experience</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ======================================================================= -->
-      <!-- PAGE: REQUEST CUSTOM ARCHITECTURE / SOW (WITH STATEFUL RETURN BUTTON) -->
-      <!-- ======================================================================= -->
-      <section *ngIf="currentPage() === 'contact'" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div *ngIf="previousPage()" class="mb-6 flex justify-between items-center">
-          <button type="button" (click)="returnToOriginPage($event)" class="nav-btn-interactive px-5 py-2.5 rounded-full bg-cyan-500/15 border border-brand-cyan text-brand-neonCyan hover:bg-cyan-500/25 font-mono text-xs font-bold flex items-center shadow-lg shadow-cyan-500/10">
-            <i class="fa-solid fa-arrow-left mr-2"></i> Return to {{ getPageTitle(previousPage()) }}
-          </button>
-          <span class="text-[11px] font-mono text-slate-400">Architecture context: {{ getPageTitle(previousPage()) }}</span>
-        </div>
-
-        <div class="p-8 sm:p-10 rounded-3xl gradient-border-card shadow-2xl">
-          <div class="text-center max-w-xl mx-auto mb-10">
-            <span class="text-xs font-bold text-brand-cyan uppercase tracking-widest font-mono">Direct Principal Architecture Channel</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Request Custom Architecture &amp; Talent SOW</h1>
-            <p class="text-xs text-slate-400 mt-2">Our engineering leadership responds within 24 hours with a tailored technical blueprint.</p>
-          </div>
-
-          <form action="mailto:contact@triovateai.com" method="POST" enctype="text/plain" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <input type="text" name="FullName" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-700 bg-slate-900 text-white focus:outline-none focus:border-brand-cyan" />
-              <input type="email" name="CorporateEmail" required placeholder="Corporate Work Email *" class="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-700 bg-slate-900 text-white focus:outline-none focus:border-brand-cyan" />
+            <div class="grid grid-cols-2 gap-3 font-mono">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xl font-extrabold text-blue-700">25+ Yrs</div>
+                <div class="text-xs text-slate-600 font-sans mt-0.5">Global IT Leadership</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xl font-extrabold text-emerald-700">Tier-1</div>
+                <div class="text-xs text-slate-600 font-sans mt-0.5">Enterprise Org Pedigree</div>
+              </div>
             </div>
-            <input type="text" name="CompanyName" required placeholder="Organization / Enterprise Name *" class="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-700 bg-slate-900 text-white focus:outline-none focus:border-brand-cyan" />
-            
+
+            <div class="border-t border-slate-200 pt-4 space-y-2.5 text-sm text-slate-700">
+              <div><strong class="text-slate-900">Direct Architect Oversight:</strong> Every AI automation, pod, and ERP rollout is reviewed by our founding principal architects.</div>
+              <div><strong class="text-slate-900">Registered Office:</strong> Plot #901, Flat #302, DSR Tranquil, Ayyappa Society Main Road, Madhapur, Hyderabad 500081, Telangana, India</div>
+              <div><strong class="text-slate-900">Direct Email:</strong> <a href="mailto:contact@triovateai.com" class="text-blue-700 underline">contact&#64;triovateai.com</a></div>
+              <div><strong class="text-slate-900">Phone / WhatsApp:</strong> <a href="https://wa.me/918309350392" target="_blank" class="text-emerald-700 underline">+91 83093 50392</a></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT & OUTLOOK DISCOVERY CALL SCHEDULER -->
+    <section id="contact" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="p-6 sm:p-10 rounded-3xl border border-slate-700 bg-slate-900/95 shadow-2xl">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest font-mono">
+            Outlook Calendar Sync &bull; contact&#64;triovateai.com
+          </span>
+          <h2 class="text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold text-white mt-2">Book a Discovery Call</h2>
+          <p class="text-sm text-slate-200 mt-2">
+            Pick your preferred date and time, share your work email and purpose, and schedule the meeting directly with <strong class="text-cyan-300">contact&#64;triovateai.com</strong> in Outlook.
+          </p>
+        </div>
+
+        <form (ngSubmit)="scheduleOutlookCalendarEvent()" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" [(ngModel)]="discoveryBooking.fullName" name="inlineName" required placeholder="Your Name *" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white focus:outline-none focus:border-cyan-400" />
+            <input type="email" [(ngModel)]="discoveryBooking.workEmail" name="inlineEmail" required placeholder="Work Email *" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" [(ngModel)]="discoveryBooking.company" name="inlineCompany" required placeholder="Company or Institution Name *" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white focus:outline-none focus:border-cyan-400" />
+            <input type="text" [(ngModel)]="discoveryBooking.subject" name="inlineSubject" required placeholder="Meeting Subject *" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1">Selected Solution Line or Talent Track</label>
-              <select name="DomainFocus" [ngModel]="selectedSOWDomain()" (ngModelChange)="selectedSOWDomain.set($event)" class="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-700 bg-slate-900 text-white focus:outline-none focus:border-brand-cyan">
-                <option value="Healthcare Clinical AI & EHR RAG">Healthcare Clinical AI &amp; EHR RAG</option>
-                <option value="FinTech Fraud Swarms & Ledger Reconciliation">FinTech Fraud Swarms &amp; Ledger Reconciliation</option>
-                <option value="E-Commerce, Logistics & Omnichannel MDM">E-Commerce, 3PL Logistics &amp; Omnichannel MDM</option>
-                <option value="Real Estate, Construction & High-Rise BMS">Real Estate, Construction &amp; High-Rise BMS</option>
-                <option value="Cybercrime Defense & Digital Forensics">Cybercrime Defense &amp; Digital Forensics</option>
-                <option value="Elite Solution Engineering & Talent Deployment">Elite Solution Engineering &amp; Deployable Talent</option>
+              <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Date *</label>
+              <input type="date" [(ngModel)]="discoveryBooking.date" name="inlineDate" required class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white font-mono focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Time ({{ discoveryBooking.timezone }}) *</label>
+              <input type="time" [(ngModel)]="discoveryBooking.time" name="inlineTime" required class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white font-mono focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Duration</label>
+              <select [(ngModel)]="discoveryBooking.durationMinutes" name="inlineDuration" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-slate-200 font-mono focus:outline-none focus:border-cyan-400">
+                <option [ngValue]="15">15 Minutes</option>
+                <option [ngValue]="30">30 Minutes</option>
+                <option [ngValue]="45">45 Minutes</option>
+                <option [ngValue]="60">60 Minutes</option>
               </select>
             </div>
-
-            <textarea name="ProjectScope" rows="4" required placeholder="Outline your architectural goals, target tech stack, or deployable engineering talent requirements..." class="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-700 bg-slate-900 text-white focus:outline-none focus:border-brand-cyan"></textarea>
-            
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <button *ngIf="previousPage()" type="button" (click)="returnToOriginPage($event)" class="nav-btn-interactive sm:w-1/3 py-3 rounded-full border border-slate-700 bg-slate-900 text-slate-300 hover:text-white font-mono text-xs font-bold">
-                &larr; Back to {{ getPageTitle(previousPage()) }}
-              </button>
-              <button type="submit" class="nav-btn-interactive flex-1 py-3 rounded-full bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-bold text-xs uppercase tracking-wider font-mono shadow-lg shadow-blue-500/30">
-                Dispatch Custom Architecture Request
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- ================= MULTI-COLUMN GLOBAL FOOTER ================= -->
-  <footer class="relative z-10 bg-slate-950/95 text-slate-400 py-16 border-t border-brand-border mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-        
-        <div class="lg:col-span-2">
-          <div class="text-xl font-black text-white tracking-wider font-mono">
-            TRIOVATE<span class="text-brand-cyan">AI</span>
           </div>
-          <p class="text-xs text-slate-400 mt-4 leading-relaxed max-w-sm">
-            TriovateAI Technologies Private Limited delivers autonomous multi-agent swarms, deterministic RAG architectures, and elite deployable solution engineering talent globally.
-          </p>
-          <div class="mt-4 text-xs text-slate-400 font-mono space-y-1">
-            <div class="text-slate-300 font-semibold"><i class="fa-solid fa-building text-brand-cyan mr-1.5"></i> Registered Corporate Office:</div>
-            <div>Plot #901, Flat #302, DSR Tranquil, Ayyappa Society Main Road, Madhapur, Hyderabad-500081, Telangana, India.</div>
-            <div class="pt-1 text-emerald-400"><i class="fa-solid fa-shield-check mr-1.5"></i> GSTIN &amp; LUT Zero-Rated Export Entity</div>
+
+          <textarea [(ngModel)]="discoveryBooking.purpose" name="inlinePurpose" rows="4" required placeholder="Purpose of meeting — tell us what manual work you want to automate, pod requirements, or fixed-bid scope..." class="w-full px-4 py-3 text-sm rounded-xl border border-slate-600 bg-slate-950 text-white focus:outline-none focus:border-cyan-400"></textarea>
+
+          <div *ngIf="discoveryStatusMessage()" class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/40 text-emerald-200 text-xs font-mono">
+            {{ discoveryStatusMessage() }}
           </div>
-        </div>
 
-        <div>
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3 font-mono">AI Solutions</h4>
-          <ul class="space-y-2 text-xs">
-            <li><button type="button" (click)="navigateTo('healthcare', true, $event)" class="nav-btn-interactive hover:text-white">Healthcare Clinical AI</button></li>
-            <li><button type="button" (click)="navigateTo('fintech', true, $event)" class="nav-btn-interactive hover:text-white">FinTech &amp; Fraud Swarms</button></li>
-            <li><button type="button" (click)="navigateTo('ecommerce', true, $event)" class="nav-btn-interactive hover:text-white">E-Commerce &amp; Logistics</button></li>
-            <li><button type="button" (click)="navigateTo('realestate', true, $event)" class="nav-btn-interactive hover:text-white">Real Estate &amp; High-Rise BMS</button></li>
-            <li><button type="button" (click)="navigateTo('cybercrime', true, $event)" class="nav-btn-interactive hover:text-white">Cybercrime &amp; Forensics</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3 font-mono">Engineering &amp; ROI</h4>
-          <ul class="space-y-2 text-xs">
-            <li><button type="button" (click)="navigateTo('talent', true, $event)" class="nav-btn-interactive hover:text-white">Visual Tech Stack Matrix</button></li>
-            <li><button type="button" (click)="navigateTo('talent', true, $event)" class="nav-btn-interactive hover:text-white">Deployable Senior Talent</button></li>
-            <li><button type="button" (click)="navigateTo('calculator', true, $event)" class="nav-btn-interactive hover:text-white">Financial Yield Engine</button></li>
-            <li><button type="button" (click)="navigateTo('contact', true, $event)" class="nav-btn-interactive hover:text-white">Request Custom Architecture</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3 font-mono">Connect</h4>
-          <div class="mb-4">
-            <a href="https://www.linkedin.com/company/triovateai-technologies-pvt-ltd" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-bold transition-all shadow-md">
-              <i class="fa-brands fa-linkedin text-sm"></i>
-              <span>Follow on LinkedIn</span>
-            </a>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" class="flex-1 py-4 px-6 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-sm tracking-wide shadow-lg hover:opacity-95 transition-opacity cursor-pointer flex items-center justify-center space-x-2">
+              <i class="fa-brands fa-microsoft"></i>
+              <span>Schedule in Outlook Calendar</span>
+            </button>
+            <button type="button" (click)="downloadDiscoveryIcsInvite()" class="py-4 px-6 rounded-full border border-slate-600 bg-slate-950 hover:border-cyan-400 text-slate-100 font-bold text-sm tracking-wide transition-colors cursor-pointer flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-calendar-plus text-cyan-400"></i>
+              <span>Download .ICS Invite</span>
+            </button>
           </div>
-          <div class="text-xs font-mono space-y-1">
-            <a href="mailto:contact@triovateai.com" class="text-slate-400 hover:text-brand-cyan block">contact@triovateai.com</a>
-            <a href="mailto:careers@triovateai.com" class="text-slate-400 hover:text-brand-cyan block">careers@triovateai.com</a>
-          </div>
-        </div>
+        </form>
+      </div>
+    </section>
 
+  </main>
+
+  <!-- ================= COMPLETE FOOTER WITH DIRECT CONTACT DETAILS ================= -->
+  <footer class="relative z-10 bg-[#0B132B] text-slate-200 py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <div class="text-xl font-extrabold text-white font-mono">TRIOVATE<span class="text-cyan-400">AI</span></div>
+        <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+          TriovateAI Technologies Private Limited — Founded by senior IT leaders with 25+ years of enterprise experience. AI workflow automation on existing systems, 5-day senior engineering pods, and custom AI-ERP platforms.
+        </p>
       </div>
 
-      <div class="mt-12 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-        <div>&copy; 2026 TriovateAI Technologies Private Limited. All Rights Reserved.</div>
-        <div class="flex space-x-6">
-          <a href="https://www.linkedin.com/company/triovateai-technologies-pvt-ltd" target="_blank" class="hover:text-white"><i class="fa-brands fa-linkedin mr-1"></i> LinkedIn</a>
-          <button type="button" (click)="navigateTo('contact', true, $event)" class="nav-btn-interactive hover:text-white">Contact</button>
-        </div>
+      <div class="space-y-2 text-sm">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300 font-mono">Registered Office</h3>
+        <p class="text-slate-300">Plot #901, Flat #302, DSR Tranquil, Ayyappa Society Main Road, Madhapur, Hyderabad 500081, Telangana, India.</p>
       </div>
+
+      <div class="space-y-2.5 text-sm">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300 font-mono">Direct Contact &amp; Booking</h3>
+        <div><a href="mailto:contact@triovateai.com" class="hover:text-cyan-300"><i class="fa-solid fa-envelope mr-2 text-cyan-400"></i>contact&#64;triovateai.com</a></div>
+        <div><a href="https://wa.me/918309350392" target="_blank" class="hover:text-emerald-300"><i class="fa-brands fa-whatsapp mr-2 text-emerald-400"></i>+91 83093 50392 (WhatsApp &amp; Phone)</a></div>
+        <div><a href="https://www.linkedin.com/company/triovateai-technologies-pvt-ltd" target="_blank" class="hover:text-cyan-300"><i class="fa-brands fa-linkedin mr-2 text-sky-400"></i>LinkedIn Company Page</a></div>
+        <div><button (click)="openVoiceDemo()" class="text-emerald-300 hover:underline font-semibold cursor-pointer"><i class="fa-solid fa-microphone mr-2"></i>Book via Trio Voice Assistant</button></div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+      <div>&copy; 2026 TriovateAI Technologies Private Limited. All Rights Reserved.</div>
+      <div>Careers: <a href="mailto:careers@triovateai.com" class="text-slate-300 hover:text-white">careers&#64;triovateai.com</a></div>
     </div>
   </footer>
 
-  <!-- ================= FLOATING LAUNCHERS: VERTICAL STACK ================= -->
-  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end space-y-3 pointer-events-none">
-    
-    <div *ngIf="isChatOpen()" class="pointer-events-auto w-[340px] sm:w-[410px] rounded-3xl border border-brand-cyan/40 bg-slate-950/95 backdrop-blur-2xl shadow-2xl p-5 font-sans text-xs mb-1">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-        <div class="flex items-center space-x-2 font-mono">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-          <span class="font-bold text-white">Triovate AI Copilot v4.8</span>
+  <!-- ================= OUTLOOK DISCOVERY CALL MODAL ================= -->
+  <div *ngIf="isDiscoveryModalOpen()" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-xl rounded-3xl border border-cyan-400/50 bg-[#0F172A] shadow-2xl p-6 sm:p-8 text-xs relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-4 mb-5">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-300 font-bold">
+            Outlook Calendar Sync &bull; contact&#64;triovateai.com
+          </span>
+          <h3 class="text-xl font-extrabold text-white mt-1">Book a Discovery Call</h3>
         </div>
-        <button type="button" (click)="toggleChat()" class="nav-btn-interactive text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
+        <button type="button" (click)="closeDiscoveryCallModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
       </div>
 
-      <div class="flex flex-wrap gap-1.5 pb-2.5 mb-2 border-b border-slate-900 font-mono text-[10px]">
-        <button type="button" (click)="handleQuickChip('Explain Healthcare Clinical AI')" class="nav-btn-interactive px-2 py-1 rounded bg-slate-900 border border-slate-800 text-emerald-300 hover:border-emerald-500">Healthcare</button>
-        <button type="button" (click)="handleQuickChip('Explain E-Commerce & Logistics AI')" class="nav-btn-interactive px-2 py-1 rounded bg-slate-900 border border-slate-800 text-purple-300 hover:border-purple-500">E-Comm &amp; Logistics</button>
-        <button type="button" (click)="handleQuickChip('Explain High-Rise & Construction AI')" class="nav-btn-interactive px-2 py-1 rounded bg-slate-900 border border-slate-800 text-amber-300 hover:border-amber-500">High-Rise</button>
-        <button type="button" (click)="handleQuickChip('Explain Visual Tech Stack & Talent')" class="nav-btn-interactive px-2 py-1 rounded bg-slate-900 border border-slate-800 text-cyan-300 hover:border-cyan-500">Tech Stack</button>
+      <form (ngSubmit)="scheduleOutlookCalendarEvent()" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Your Name *</label>
+            <input type="text" [(ngModel)]="discoveryBooking.fullName" name="modalName" required placeholder="Jane Doe"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Work Email *</label>
+            <input type="email" [(ngModel)]="discoveryBooking.workEmail" name="modalEmail" required placeholder="name@company.com"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Organization</label>
+            <input type="text" [(ngModel)]="discoveryBooking.company" name="modalCompany" placeholder="Company or Institution"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Duration</label>
+            <select [(ngModel)]="discoveryBooking.durationMinutes" name="modalDuration"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-400">
+              <option [ngValue]="15">15 min</option>
+              <option [ngValue]="30">30 min</option>
+              <option [ngValue]="45">45 min</option>
+              <option [ngValue]="60">60 min</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Date *</label>
+            <input type="date" [(ngModel)]="discoveryBooking.date" name="modalDate" required
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Time ({{ discoveryBooking.timezone }}) *</label>
+            <input type="time" [(ngModel)]="discoveryBooking.time" name="modalTime" required
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Meeting Subject *</label>
+          <input type="text" [(ngModel)]="discoveryBooking.subject" name="modalSubject" required
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-slate-300 mb-1">Purpose of Meeting</label>
+          <textarea [(ngModel)]="discoveryBooking.purpose" name="modalPurpose" rows="3"
+                    placeholder="Share your workflow, engineering pod, or AI-ERP requirements..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400"></textarea>
+        </div>
+
+        <div *ngIf="discoveryStatusMessage()" class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/40 text-emerald-200 font-mono text-[11px]">
+          {{ discoveryStatusMessage() }}
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="submit"
+                  class="flex-1 py-3 px-4 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-mono text-xs font-bold shadow-lg flex items-center justify-center space-x-2 cursor-pointer">
+            <i class="fa-brands fa-microsoft"></i>
+            <span>Schedule in Outlook</span>
+          </button>
+          <button type="button" (click)="downloadDiscoveryIcsInvite()"
+                  class="py-3 px-4 rounded-full border border-slate-600 bg-slate-950 text-slate-100 hover:border-cyan-400 font-mono text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer">
+            <i class="fa-solid fa-calendar-plus text-cyan-400"></i>
+            <span>Download .ICS</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SINGLE COMPACT FLOATING LAUNCHER ================= -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end space-y-2.5">
+    
+    <!-- Knowledge Copilot Drawer -->
+    <div *ngIf="isChatOpen()" class="w-[calc(100vw-2rem)] sm:w-[390px] rounded-2xl border border-cyan-400/50 bg-[#0F172A] shadow-2xl p-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-2.5">
+        <span class="font-mono font-bold text-white">TriovateAI Quick Assistant</span>
+        <button (click)="toggleChat()" class="text-slate-300 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark text-base"></i></button>
       </div>
 
-      <div id="chatMessages" class="h-56 overflow-y-auto space-y-3 pr-1 text-slate-200">
-        <div *ngFor="let msg of chatMessages()" [ngClass]="msg.sender === 'user' ? 'bg-brand-blue/30 border-brand-blue/40 text-right ml-6' : 'bg-slate-900 border-slate-800 mr-4'" class="p-3 rounded-2xl border text-xs leading-relaxed">
+      <div id="chatMessages" class="h-52 overflow-y-auto space-y-2.5 pr-1 text-slate-100">
+        <div *ngFor="let msg of chatMessages()"
+             [ngClass]="msg.sender === 'user' ? 'bg-blue-600/30 border-blue-400/40 text-right ml-8' : 'bg-slate-800 border-slate-700 mr-4'"
+             class="p-2.5 rounded-xl border text-xs leading-relaxed">
           <div>{{ msg.text }}</div>
-          <button *ngIf="msg.linkText && msg.targetPage" type="button" (click)="navigateTo(msg.targetPage, true, $event); toggleChat()" class="nav-btn-interactive text-brand-neonCyan underline mt-1.5 inline-block font-mono">
+          <button *ngIf="msg.linkText && msg.targetSection"
+                  (click)="smoothNavigateTo(msg.targetSection); toggleChat()"
+                  class="text-cyan-300 underline mt-1.5 inline-block font-mono cursor-pointer">
             {{ msg.linkText }}
           </button>
         </div>
       </div>
 
-      <div class="mt-3.5 flex space-x-2">
-        <input type="text" [(ngModel)]="chatInput" (keyup.enter)="sendChatMessage()" placeholder="Ask about Logistics, BMS, Tech Stack..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-brand-cyan font-mono" />
-        <button type="button" (click)="sendChatMessage()" class="nav-btn-interactive px-4 py-2.5 rounded-xl bg-brand-blue text-white hover:bg-blue-600 shrink-0">
-          <i class="fa-solid fa-paper-plane text-xs"></i>
+      <div class="mt-3 flex space-x-2">
+        <input type="text" [(ngModel)]="chatInput" (keyup.enter)="sendChatMessage()" placeholder="Ask a question..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs focus:outline-none" />
+        <button (click)="sendChatMessage()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold cursor-pointer">
+          <i class="fa-solid fa-paper-plane"></i>
         </button>
       </div>
     </div>
 
-    <div class="flex flex-col items-end space-y-3 pointer-events-auto">
-      <button type="button" (click)="toggleChat()" class="nav-btn-interactive h-12 px-4 rounded-full bg-slate-900/95 border border-brand-cyan/60 text-brand-neonCyan shadow-2xl hover:scale-105 flex items-center space-x-2.5 backdrop-blur-xl">
-        <span class="w-2 h-2 rounded-full bg-brand-neonCyan animate-ping"></span>
-        <i class="fa-solid fa-robot text-base text-brand-neonCyan"></i>
-        <span class="text-xs font-bold font-mono">AI Copilot</span>
+    <!-- Compact Expandable Menu -->
+    <div *ngIf="launcherMenuOpen()" class="flex flex-col items-end space-y-2 bg-slate-900/95 border border-slate-700 p-2.5 rounded-2xl shadow-2xl">
+      <button (click)="openVoiceDemo()" class="w-full px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-bold flex items-center space-x-2 cursor-pointer">
+        <i class="fa-solid fa-microphone"></i>
+        <span>Talk to Trio (Live Voice)</span>
       </button>
-
-      <a href="https://wa.me/918309350392?text=Hello%20TriovateAI%2C%20I%20would%20like%20to%20discuss%20an%20enterprise%20AI%20project." target="_blank" 
-         title="Direct WhatsApp Communication"
-         class="nav-btn-interactive w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-500/30 hover:scale-105 flex items-center justify-center border border-emerald-400/40">
-        <i class="fa-brands fa-whatsapp text-2xl"></i>
+      <button type="button" (click)="openDiscoveryCallModal('TriovateAI Discovery Call — Quick Assistant', $event)" class="w-full px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center space-x-2 cursor-pointer">
+        <i class="fa-brands fa-microsoft"></i>
+        <span>Book Outlook Call</span>
+      </button>
+      <button (click)="toggleChat()" class="w-full px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 text-xs font-semibold flex items-center space-x-2 cursor-pointer">
+        <i class="fa-solid fa-comments"></i>
+        <span>Text Chat Assistant</span>
+      </button>
+      <a href="https://wa.me/918309350392?text=Hello%20TriovateAI%2C%20I%20would%20like%20to%20book%20a%20discovery%20call." target="_blank"
+         class="w-full px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center space-x-2">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp Team</span>
       </a>
     </div>
 
+    <!-- Single Compact Floating Button -->
+    <button (click)="launcherMenuOpen.set(!launcherMenuOpen())"
+            class="h-12 px-4 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-xl hover:scale-105 transition-all flex items-center space-x-2 cursor-pointer">
+      <i class="fa-solid" [ngClass]="launcherMenuOpen() ? 'fa-xmark' : 'fa-microphone'"></i>
+      <span class="text-xs font-bold font-mono">{{ launcherMenuOpen() ? 'Close' : 'Ask Trio' }}</span>
+    </button>
   </div>
 
 </div>
